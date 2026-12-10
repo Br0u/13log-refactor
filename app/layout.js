@@ -1,4 +1,5 @@
 ﻿import "./globals.css";
+import "./site-atmosphere.css";
 import Link from "next/link";
 import ClientEnhancements from "./components/ClientEnhancements";
 import HeaderNav from "./components/HeaderNav";

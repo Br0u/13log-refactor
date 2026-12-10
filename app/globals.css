@@ -51,9 +51,10 @@
 
 .post-tags li span {
   display: inline-flex;
-  border: 1px solid var(--border);
-  border-radius: 999px;
+  border: 1px solid var(--frame-border);
+  border-radius: var(--control-radius);
   padding: 4px 10px;
+  font-family: var(--latin-font);
   font-size: 0.82rem;
   color: var(--secondary);
   background: var(--entry);
@@ -125,12 +126,12 @@
   gap: 18px;
   align-content: start;
   padding: 18px 16px;
-  border: 1px solid color-mix(in srgb, var(--border) 78%, transparent);
-  border-radius: 20px;
+  border: 1px solid var(--frame-border);
+  border-radius: var(--frame-radius);
   background: color-mix(in srgb, var(--entry) 88%, var(--theme));
   position: sticky;
   top: 20px;
-  box-shadow: 0 14px 32px rgba(28, 31, 34, 0.045);
+  box-shadow: var(--frame-shadow);
 }
 
 .admin-shell__rail-header {
@@ -140,6 +141,7 @@
 }
 
 .admin-shell__brand {
+  font-family: var(--latin-font);
   font-size: 1rem;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -170,7 +172,8 @@
   min-height: 38px;
   padding: 0 12px;
   border: 1px solid transparent;
-  border-radius: 12px;
+  border-radius: var(--control-radius);
+  font-family: var(--latin-font);
   background: transparent;
   color: color-mix(in srgb, var(--secondary) 92%, var(--content));
   text-decoration: none;
@@ -355,6 +358,7 @@
 .admin-eyebrow {
   margin: 0 0 6px;
   font-size: 0.72rem;
+  font-family: var(--latin-font);
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--secondary);
@@ -371,12 +375,12 @@
   display: grid;
   gap: 18px;
   padding: 22px;
-  border: 1px solid color-mix(in srgb, var(--border) 78%, transparent);
-  border-radius: 22px;
+  border: 1px solid var(--frame-border);
+  border-radius: var(--frame-radius);
   background:
     linear-gradient(180deg, color-mix(in srgb, var(--entry) 96%, transparent), color-mix(in srgb, var(--theme) 96%, transparent)),
     var(--entry);
-  box-shadow: 0 16px 34px rgba(28, 31, 34, 0.04);
+  box-shadow: var(--frame-shadow);
 }
 
 .admin-page__panel--stacked {
@@ -388,7 +392,8 @@
   align-items: center;
   min-height: 42px;
   padding: 0 16px;
-  border-radius: 999px;
+  border-radius: var(--control-radius);
+  font-family: var(--latin-font);
   border: 1px solid color-mix(in srgb, var(--primary) 20%, transparent);
   background: var(--primary);
   color: var(--theme);
@@ -416,6 +421,7 @@
 
 .admin-form label span {
   font-size: 0.8rem;
+  font-family: var(--latin-font);
   letter-spacing: 0.04em;
   color: var(--secondary);
 }
@@ -426,7 +432,7 @@
   width: 100%;
   padding: 11px 13px;
   border: 1px solid color-mix(in srgb, var(--border) 82%, transparent);
-  border-radius: 12px;
+  border-radius: var(--control-radius);
   background: color-mix(in srgb, var(--theme) 88%, var(--entry));
   color: var(--primary);
 }
@@ -443,7 +449,8 @@
   min-height: 40px;
   padding: 0 16px;
   border: 1px solid color-mix(in srgb, var(--primary) 18%, transparent);
-  border-radius: 999px;
+  border-radius: var(--control-radius);
+  font-family: var(--latin-font);
   background: var(--primary);
   color: var(--theme);
   cursor: pointer;
@@ -879,8 +886,8 @@
   display: grid;
   gap: 10px;
   padding: 20px 18px;
-  border: 1px solid color-mix(in srgb, var(--border) 72%, transparent);
-  border-radius: 18px;
+  border: 1px solid var(--frame-border);
+  border-radius: var(--frame-radius);
   background: color-mix(in srgb, var(--theme) 76%, var(--entry));
 }
 
@@ -890,6 +897,7 @@
 }
 
 .admin-overview-card__label {
+  font-family: var(--latin-font);
   font-size: 0.75rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -944,10 +952,10 @@
   display: grid;
   gap: 18px;
   padding: 22px;
-  border: 1px solid color-mix(in srgb, var(--border) 78%, transparent);
-  border-radius: 22px;
+  border: 1px solid var(--frame-border);
+  border-radius: var(--frame-radius);
   background: color-mix(in srgb, var(--entry) 94%, var(--theme));
-  box-shadow: 0 16px 34px rgba(28, 31, 34, 0.05);
+  box-shadow: var(--frame-shadow);
 }
 
 .admin-login-shell__header {
@@ -1046,7 +1054,7 @@
   width: 100%;
   padding: 10px 12px;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--control-radius);
   background: var(--theme);
   color: var(--primary);
 }

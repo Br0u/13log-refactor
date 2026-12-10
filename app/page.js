@@ -1,7 +1,6 @@
 ﻿import Link from "next/link";
 import HomeAvatar from "./components/HomeAvatar";
-import HomeBackgroundDepth from "./components/HomeBackgroundDepth";
-import HomeAtmosphereLayer from "./components/HomeAtmosphereLayer";
+import SiteAtmosphere from "./components/SiteAtmosphere";
 import {
   FileText,
   Gamepad2,
@@ -16,8 +15,7 @@ import {
 export default function HomePage() {
   return (
     <section className="profile profile--atmosphere">
-      <HomeBackgroundDepth />
-      <HomeAtmosphereLayer />
+      <SiteAtmosphere scene="home" placement="home" />
       <div className="profile_inner">
         <HomeAvatar />
         <h1>花似伊，柳似伊</h1>

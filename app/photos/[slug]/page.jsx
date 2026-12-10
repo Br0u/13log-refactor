@@ -1,6 +1,7 @@
 import React from "react";
 import { notFound } from "next/navigation";
 import BlogRail from "../../../components/blog/BlogRail";
+import SiteAtmosphere from "../../components/SiteAtmosphere";
 import { getPhotoAlbumCopy } from "../../../lib/photo-album-copy";
 import { getPublicPhotoAlbumBySlug } from "../../../lib/public-photos";
 
@@ -52,8 +53,10 @@ export default async function PhotoAlbumPage({ params }) {
 
   return (
     <div className="blog-layout blog-layout--photo-album">
+      <SiteAtmosphere scene="photos" />
       <BlogRail
         variant="detail"
+        section="photos"
         introTitle={copy.displayName}
         meta={`${album.photoCount} 张照片`}
         backHref="/photos"

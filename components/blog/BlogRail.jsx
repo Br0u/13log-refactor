@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import SiteAtmosphere from "../../app/components/SiteAtmosphere";
 
 const DEFAULT_NAV_ITEMS = [
   { href: "/posts/", label: "/ POSTS", section: "posts" },
@@ -8,11 +9,6 @@ const DEFAULT_NAV_ITEMS = [
   { href: "/playzone/", label: "/ PLAYZONE", section: "playzone" },
   { href: "/photos/", label: "/ PHOTOS", section: "photos" },
 ];
-
-function resolveActiveSection(variant) {
-  if (variant === "detail") return "posts";
-  return variant;
-}
 
 function RailLink({ activeSection, item }) {
   const isActive = item.section === activeSection;
@@ -41,6 +37,7 @@ function RailLink({ activeSection, item }) {
 
 export default function BlogRail({
   variant = "posts",
+  section = variant === "detail" ? "posts" : variant,
   introTitle = "",
   introBody = "",
   hideIntroCard = false,
@@ -50,10 +47,11 @@ export default function BlogRail({
   backHref = "/posts",
   backLabel = "返回 Posts",
 }) {
-  const activeSection = resolveActiveSection(variant);
+  const showIntro = !hideIntroCard && (introTitle || introBody);
 
   return (
     <aside className={`blog-rail blog-rail--${variant}`}>
+      {variant === "posts" && showIntro ? <SiteAtmosphere scene="rail" placement="rail-mobile" /> : null}
       <div className="blog-rail__brand">
         <Link className="blog-rail__brand-home" href="/" aria-label="13log home">
           <img className="blog-rail__brand-logo" src="/logo-avatar-transparent.png" alt="" aria-hidden="true" width="240" height="240" />
@@ -65,7 +63,7 @@ export default function BlogRail({
       </div>
 
       <nav className="blog-rail__nav" aria-label="博客导览">
-        {DEFAULT_NAV_ITEMS.map((item) => <RailLink activeSection={activeSection} item={item} key={item.href} />)}
+        {DEFAULT_NAV_ITEMS.map((item) => <RailLink activeSection={section} item={item} key={item.href} />)}
       </nav>
 
       {variant === "detail" ? (
@@ -98,9 +96,10 @@ export default function BlogRail({
             </section>
           ) : null}
         </>
-      ) : !hideIntroCard && (introTitle || introBody) ? (
+      ) : showIntro ? (
         <section className="blog-rail__section blog-rail__section--intro">
           <div className="blog-rail__intro-card">
+            <SiteAtmosphere scene="rail" placement="rail" />
             {introTitle ? <h2 className="blog-rail__heading">{introTitle}</h2> : null}
             {introBody ? (
               <p className="blog-rail__intro-text">

@@ -36,7 +36,7 @@ describe("playzone page", () => {
     expect(source).toContain("data-link-card");
     expect(source).toContain('data-preview-enabled={project.external ? "true" : "false"}');
     expect(source).toContain("data-preview-url={project.href}");
-    expect(source).toContain('className="link-essay-entry__preview is-empty"');
+    expect(source).toContain('className={project.image ? "link-essay-entry__preview" : "link-essay-entry__preview is-empty"}');
     expect(source).toContain('data-preview-container');
     expect(source).toContain('data-preview-title');
     expect(source).toContain('data-preview-desc');
@@ -64,9 +64,9 @@ describe("playzone page", () => {
 
     expect(stylesheet).toContain('image-set(url("/images/backgrounds/playzone-night-ink-bg.webp") type("image/webp"), url("/images/backgrounds/playzone-night-ink-bg.png") type("image/png")) center / cover no-repeat fixed');
     expect(stylesheet).toMatch(/body\.dark:has\(\.playzone-layout\)\s*\{[^}]*--primary:\s*#dbeaff;[^}]*playzone-night-ink-bg\.png/s);
-    expect(stylesheet).toMatch(/body\.dark:has\(\.playzone-layout\)\s+\.blog-rail\s*\{[^}]*border-color:\s*rgba\(105,\s*157,\s*226,\s*0\.34\);[^}]*background:[^}]*rgba\(5,\s*12,\s*22,\s*0\.34\);[^}]*box-shadow:[^}]*rgba\(0,\s*0,\s*0,\s*0\.62\)/s);
-    expect(stylesheet).toMatch(/body\.dark:has\(\.playzone-layout\)\s+\.link-essay-entry\s*\{[^}]*border-color:\s*rgba\(105,\s*157,\s*226,\s*0\.36\);[^}]*background:[^}]*rgba\(4,\s*12,\s*24,\s*0\.7\)[^}]*box-shadow:[^}]*rgba\(0,\s*0,\s*0,\s*0\.62\)/s);
-    expect(stylesheet).toMatch(/body\.dark:has\(\.playzone-layout\)\s+\.link-essay-entry__preview\s*\{[^}]*border-color:\s*rgba\(105,\s*157,\s*226,\s*0\.24\);[^}]*background:[^}]*rgba\(4,\s*12,\s*24,\s*0\.72\);[^}]*filter:\s*brightness\(0\.72\)\s+saturate\(0\.7\)\s+contrast\(1\.08\);/s);
+    expect(stylesheet).toMatch(/body\.dark:has\(\.playzone-layout\)\s+\.blog-rail\s*\{[^}]*border-color:\s*var\(--frame-border\);[^}]*background:[^}]*rgba\(5,\s*12,\s*22,\s*0\.34\);[^}]*box-shadow:\s*var\(--frame-shadow\)/s);
+    expect(stylesheet).toMatch(/body\.dark:has\(\.playzone-layout\)\s+\.link-essay-entry\s*\{[^}]*border-color:\s*var\(--frame-border\);[^}]*background:[^}]*rgba\(4,\s*12,\s*24,\s*0\.7\)[^}]*box-shadow:\s*var\(--frame-shadow\)/s);
+    expect(stylesheet).toMatch(/body\.dark:has\(\.playzone-layout\)\s+\.link-essay-entry__preview\s*\{[^}]*border-color:\s*var\(--frame-border\);[^}]*background:[^}]*rgba\(4,\s*12,\s*24,\s*0\.72\);[^}]*filter:\s*brightness\(0\.72\)\s+saturate\(0\.7\)\s+contrast\(1\.08\);/s);
     expect(stylesheet).toMatch(/@media\s*\(max-width:\s*960px\)\s*\{[\s\S]*body\.dark:has\(\.playzone-layout\)\s*\{[^}]*playzone-mobile-night-ink-bg\.png[^}]*no-repeat,/s);
   });
 

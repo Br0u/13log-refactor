@@ -1,5 +1,6 @@
 import HtmlContent from "../components/HtmlContent";
 import BlogRail from "../../components/blog/BlogRail";
+import SiteAtmosphere from "../components/SiteAtmosphere";
 import { getLinkEntries, getLinkPageIntro, renderMarkdown } from "../../lib/content";
 
 export const metadata = {
@@ -36,6 +37,7 @@ export default async function LinkPage() {
 
   return (
     <div className="blog-layout blog-layout--link-index">
+      <SiteAtmosphere scene="links" />
       <BlogRail variant="link" hideIntroCard />
       <section className="blog-layout__main">
         <header className="page-header">

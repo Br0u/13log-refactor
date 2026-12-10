@@ -3,31 +3,18 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 describe("home page atmosphere markup", () => {
-  it("mounts the atmosphere after the depth scene without changing homepage content", () => {
+  it("uses the full-screen photograph behind the homepage content", () => {
     const source = fs.readFileSync(path.join(process.cwd(), "app/page.js"), "utf8");
     const avatarSource = fs.readFileSync(
       path.join(process.cwd(), "app/components/HomeAvatar.jsx"),
       "utf8",
     );
-    const backgroundSource = fs.readFileSync(
-      path.join(process.cwd(), "app/components/HomeBackgroundDepth.tsx"),
-      "utf8",
-    );
-
     expect(source).toContain('className="profile profile--atmosphere"');
     expect(source).toContain('import HomeAvatar from "./components/HomeAvatar";');
-    expect(source).toContain(
-      'import HomeBackgroundDepth from "./components/HomeBackgroundDepth";',
-    );
-    expect(source).toContain(
-      'import HomeAtmosphereLayer from "./components/HomeAtmosphereLayer";',
-    );
     expect(source).toContain("<HomeAvatar />");
-    expect(source).toContain("<HomeBackgroundDepth />");
-    expect(source).toContain("<HomeAtmosphereLayer />");
-    expect(source.indexOf("<HomeBackgroundDepth />")).toBeLessThan(
-      source.indexOf("<HomeAtmosphereLayer />"),
-    );
+    expect(source).toContain('<SiteAtmosphere scene="home" placement="home" />');
+    expect(source).not.toContain("<HomeBackgroundDepth />");
+    expect(source).not.toContain("<HomeAtmosphereLayer />");
     expect(source).not.toContain("HomeRainLayer");
     expect(source).not.toContain("profile--rainy-mask");
     expect(source).not.toContain("HomeRainOverlaySlot");
@@ -44,8 +31,6 @@ describe("home page atmosphere markup", () => {
 
     expect(avatarSource).toContain('className="profile-avatar pixel-cat-summon"');
     expect(avatarSource).toContain('aria-label="叫小猫出门"');
-    expect(backgroundSource).toContain('"use client"');
-    expect(backgroundSource).not.toContain("requestPermission");
   });
 
   it("keeps the cat artwork and site-native Photos shortcut", () => {
