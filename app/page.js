@@ -3,11 +3,9 @@ import HomeAvatar from "./components/HomeAvatar";
 import SiteAtmosphere from "./components/SiteAtmosphere";
 import {
   FileText,
-  Gamepad2,
   Github,
   ImageIcon,
   Instagram,
-  Link2,
   Mail,
   UserRound,
 } from "lucide-react";
@@ -40,8 +38,6 @@ export default function HomePage() {
           <Link className="button" href="/posts/"><FileText className="button-icon" aria-hidden="true" size={26} strokeWidth={1.8} /><span className="button-inner">Posts</span></Link>
           <Link className="button" href="/about/"><UserRound className="button-icon" aria-hidden="true" size={27} strokeWidth={1.8} /><span className="button-inner">About</span></Link>
           <Link className="button" href="/photos/"><ImageIcon className="button-icon" aria-hidden="true" size={27} strokeWidth={1.8} /><span className="button-inner">Photos</span></Link>
-          <Link className="button" href="/link/"><Link2 className="button-icon" aria-hidden="true" size={27} strokeWidth={1.9} /><span className="button-inner">Link</span></Link>
-          <Link className="button button--playzone" href="/playzone/"><Gamepad2 className="button-icon" aria-hidden="true" size={27} strokeWidth={1.8} /><span className="button-inner">Playzone</span></Link>
         </div>
       </div>
     </section>

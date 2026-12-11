@@ -1712,10 +1712,6 @@ body.dark.list:has(.profile--atmosphere) .profile .button-icon {
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.32);
 }
 
-.profile .button--playzone {
-  min-width: clamp(7.5rem, 15vw, 8.35rem);
-}
-
 @media (min-height: 740px) {
   .main .profile {
     min-height: 100%;
@@ -1858,8 +1854,7 @@ body.dark.list:has(.profile--atmosphere) .profile .button-icon {
     margin-top: 1rem;
   }
 
-  .profile .button,
-  .profile .button--playzone {
+  .profile .button {
     min-width: min(100%, 8rem);
     min-height: 2.62rem;
     padding: 0.36rem 0.62rem;
@@ -5992,24 +5987,17 @@ body.dark:has(.playzone-layout) .link-essay-entry:not(:last-child)::after {
 
   .profile .buttons {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     width: min(100%, 19rem);
     gap: 0.52rem;
     margin-top: 0.72rem;
   }
 
-  .profile .button,
-  .profile .button--playzone {
+  .profile .button {
     width: 100%;
     min-width: 0;
     min-height: 2.75rem;
     padding: 0.28rem 0.44rem;
-  }
-
-  .profile .button--playzone {
-    grid-column: 1 / -1;
-    justify-self: center;
-    width: min(100%, 9.25rem);
   }
 
   .profile .button-icon {

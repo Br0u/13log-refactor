@@ -45,8 +45,7 @@ describe("mobile surface styles", () => {
 
     expect(stylesheet).toMatch(/@media\s*\(max-width:\s*720px\)\s*\{[\s\S]*\.profile-avatar\s*\{[^}]*width:\s*min\(16\.8rem,\s*72vw\);/s);
     expect(stylesheet).toMatch(/@media\s*\(max-width:\s*768px\)\s*\{\s*\.profile-avatar\s*\{[^}]*transform:\s*scale\(0\.85\);[^}]*transform-origin:\s*center bottom;/s);
-    expect(stylesheet).toMatch(/@media\s*\(max-width:\s*720px\)\s*\{[\s\S]*\.profile\s+\.buttons\s*\{[^}]*display:\s*grid;[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\);/s);
-    expect(stylesheet).toMatch(/@media\s*\(max-width:\s*720px\)\s*\{[\s\S]*\.profile\s+\.button--playzone\s*\{[^}]*grid-column:\s*1\s*\/\s*-1;/s);
+    expect(stylesheet).toMatch(/@media\s*\(max-width:\s*720px\)\s*\{[\s\S]*\.profile\s+\.buttons\s*\{[^}]*display:\s*grid;[^}]*grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\);/s);
   });
 
   it("uses mobile depth artwork, masks, and restrained parallax offsets", () => {
