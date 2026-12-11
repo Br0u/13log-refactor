@@ -32,12 +32,11 @@ import * as THREE from "three";
 import { loadImage, deriveMaps } from "/src/maps.js";
 import { buildField } from "/src/field.js";
 import { makePost } from "/src/post.js";
+import { makeLandscapeBrush } from "/landscape.mjs";
 
 const image = await loadImage("/input.png");
 const options = new URL(location.href).searchParams;
 const strength = Number(options.get("strength"));
-const washAmount = Number(options.get("washAmount"));
-const washColor = options.get("washColor");
 const transparent = options.get("transparent") === "true";
 const canvas = document.querySelector("canvas");
 const renderer = new THREE.WebGLRenderer({ canvas, preserveDrawingBuffer: true });
@@ -52,21 +51,39 @@ const field = buildField(renderer, {
   wind: maps.dominant, light: 2.27, amp: transparent ? .36 : .50, density: transparent ? 1.2 : 1,
 });
 const post = makePost(renderer, image.width, image.height, field);
-window.renderFrame = (phase) => {
-  const cycle = phase - .88 * Math.sin(2 * Math.PI * phase) / (2 * Math.PI);
-  field.update((.18 + cycle) % 1);
+function paintAscii(phase) {
+  field.update((.18 + phase) % 1);
   post.renderScene(0);
   post.output("ascii");
+}
+let landscape;
+let readAscii;
+if (!transparent) {
+  const sampler = document.createElement("canvas");
+  sampler.width = image.width;
+  sampler.height = image.height;
+  const pixels = sampler.getContext("2d", { willReadFrequently: true });
+  const read = source => {
+    pixels.drawImage(source, 0, 0);
+    return pixels.getImageData(0, 0, sampler.width, sampler.height);
+  };
+  readAscii = () => read(canvas);
+  paintAscii(0);
+  landscape = makeLandscapeBrush({ ...JSON.parse(options.get("landscape")), photo: read(image), anchor: readAscii() });
+}
+window.renderFrame = (phase) => {
+  paintAscii(phase);
+  if (landscape) {
+    brush.putImageData(landscape(readAscii(), phase), 0, 0);
+    return output.toDataURL("image/png").split(",")[1];
+  }
   brush.globalAlpha = 1;
   brush.globalCompositeOperation = "source-over";
-  if (transparent) brush.clearRect(0, 0, output.width, output.height);
+  brush.clearRect(0, 0, output.width, output.height);
   brush.drawImage(image, 0, 0);
-  brush.globalCompositeOperation = transparent ? "source-atop" : "source-over";
+  brush.globalCompositeOperation = "source-atop";
   brush.globalAlpha = strength;
   brush.drawImage(canvas, 0, 0);
-  brush.globalAlpha = washAmount;
-  brush.fillStyle = washColor;
-  brush.fillRect(0, 0, output.width, output.height);
   return output.toDataURL("image/png").split(",")[1];
 };
 </script>`;
@@ -95,25 +112,14 @@ async function prepareImage(scene, dark, mobile, inputFile) {
   const aspect = outputWidth / outputHeight;
   const cropWidth = Math.min(width, Math.round(height * aspect));
   const cropHeight = Math.min(height, Math.round(width / aspect));
+  const left = Math.round((width - cropWidth) * x);
+  const top = Math.round((height - cropHeight) * y);
   await image.extract({
-    left: Math.round((width - cropWidth) * x),
-    top: Math.round((height - cropHeight) * y),
+    left, top,
     width: cropWidth,
     height: cropHeight,
   }).resize(outputWidth, outputHeight, { fit: "fill" }).modulate({ saturation: .82 }).png().toFile(inputFile);
-}
-
-function palette(scene, dark) {
-  if (scene === "avatar") {
-    return { strength: dark ? .47 : .52, washColor: "transparent", washAmount: 0 };
-  }
-  const photo = artwork[scene];
-  const theme = Number(dark);
-  return {
-    strength: photo.strength,
-    washColor: (photo.colors || ["#f3eee2", "#091422"])[theme],
-    washAmount: photo.wash[theme],
-  };
+  return { x: left / width, y: top / height, width: cropWidth / width, height: cropHeight / height };
 }
 
 async function ffmpeg(args) {
@@ -133,11 +139,11 @@ async function encodeLoop(folder, dest) {
   // The same short encoded anchor at each end keeps decoded edge frames identical.
   await ffmpeg([
     "-loop", "1", "-framerate", String(fps), "-i", path.join(folder, "anchor.png"),
-    "-frames:v", String(anchorFrames), ...format, "-g", "1", "-bf", "0", "-qp", "25", anchor,
+    "-frames:v", String(anchorFrames), ...format, "-g", "1", "-bf", "0", "-qp", "20", anchor,
   ]);
   await ffmpeg([
     "-framerate", String(fps), "-i", path.join(folder, "%04d.png"), ...format,
-    "-bf", "0", "-crf", "24", "-maxrate", "690k", "-bufsize", "1100k", "-preset", "fast", motion,
+    "-bf", "0", "-crf", "19", "-maxrate", "690k", "-bufsize", "1100k", "-preset", "fast", motion,
   ]);
   await writeFile(list, `file anchor.mp4\nduration ${seconds}\nfile motion.mp4\nduration ${motionFrames / fps}\nfile anchor.mp4\nduration ${seconds}\n`);
   await ffmpeg(["-f", "concat", "-safe", "1", "-i", list, "-c", "copy", "-movflags", "+faststart", dest]);
@@ -162,6 +168,7 @@ try {
     if (url.origin !== origin) return route.abort();
     if (url.pathname === "/") return route.fulfill({ contentType: "text/html", body: rendererPage });
     if (url.pathname === "/input.png") return route.fulfill({ path: inputFile, contentType: "image/png" });
+    if (url.pathname === "/landscape.mjs") return route.fulfill({ path: path.join(project, "scripts/site-atmosphere-brush.mjs"), contentType: "text/javascript" });
     if (/^\/(?:src\/[a-z0-9]+\.js|node_modules\/three\/build\/[a-z.]+\.js)$/.test(url.pathname)) {
       return route.fulfill({ path: path.join(upstream, url.pathname), contentType: "text/javascript" });
     }
@@ -178,8 +185,13 @@ try {
       const folder = path.join(temporary, name);
       await mkdir(folder);
       inputFile = path.join(folder, "input.png");
-      await prepareImage(scene, dark, mobile, inputFile);
-      const options = new URLSearchParams({ asset: name, transparent: isAvatar, ...palette(scene, dark) });
+      const crop = await prepareImage(scene, dark, mobile, inputFile);
+      const options = new URLSearchParams({ asset: name, transparent: isAvatar });
+      if (isAvatar) {
+        options.set("strength", dark ? ".47" : ".52");
+      } else {
+        options.set("landscape", JSON.stringify({ scene, crop, art: artwork[scene], dark }));
+      }
       await page.goto(`${origin}/?${options}`);
       await page.waitForFunction(() => typeof window.renderFrame === "function");
       const anchor = await page.evaluate(() => window.renderFrame(0));
@@ -197,7 +209,7 @@ try {
       }
       const staged = path.join(temporary, `${name}.mp4`);
       await encodeLoop(folder, staged);
-      await sharp(anchorImage).webp({ quality: 80 }).toFile(path.join(output, name.replace(/\.mp4$/, ".webp")));
+      await sharp(anchorImage).webp({ quality: 87 }).toFile(path.join(output, name.replace(/\.mp4$/, ".webp")));
       await rename(staged, path.join(output, name));
       await rm(folder, { recursive: true });
       console.log(name);
