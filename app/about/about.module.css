@@ -38,7 +38,7 @@
 .authorNote img { width: 36px; height: 44px; object-fit: cover; filter: saturate(.5); border-radius: 1px; }
 .authorNote p { color: var(--muted); font-size: 12px; line-height: 2; margin: 0; }
 .scrollTrack { --scroll-height: clamp(500px, 64svh, 640px); position: relative; height: calc(var(--scroll-height) + 56px); width: 100%; max-width: 420px; margin-inline: auto 0; }
-.scrollStage { position: sticky; top: 32px; padding: 16px; }
+.scrollStage { padding: 16px; }
 .scrollFrame {
   --unroll: 0;
   --visible-scroll: calc(.83 + .17 * var(--unroll));
