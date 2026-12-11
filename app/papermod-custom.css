@@ -5420,7 +5420,7 @@ body.dark:has(.playzone-layout) .link-essay-entry:not(:last-child)::after {
     left: max(0.72rem, env(safe-area-inset-left));
     z-index: 90;
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.12rem;
     width: auto;
     margin: 0;
@@ -5534,7 +5534,7 @@ body.dark:has(.playzone-layout) .link-essay-entry:not(:last-child)::after {
 
   body:has(.blog-layout--posts-index) #menu {
     position: fixed;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   body:has(.blog-layout--posts-index) .blog-rail {
@@ -5651,7 +5651,7 @@ body.dark:has(.playzone-layout) .link-essay-entry:not(:last-child)::after {
     left: max(0.72rem, env(safe-area-inset-left));
     z-index: 90;
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.12rem;
     width: auto;
     margin: 0;
@@ -6125,7 +6125,7 @@ body.dark:has(.playzone-layout) .link-essay-entry:not(:last-child)::after {
 
   body:has(.blog-layout--link-index:not(.playzone-layout)) #menu {
     position: fixed;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   body:has(.blog-layout--link-index:not(.playzone-layout)) .main:has(.blog-layout--link-index:not(.playzone-layout)) {
@@ -6306,7 +6306,7 @@ body.dark:has(.playzone-layout) .link-essay-entry:not(:last-child)::after {
     left: max(0.72rem, env(safe-area-inset-left));
     z-index: 90;
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.12rem;
     width: auto;
     margin: 0;
@@ -6554,7 +6554,7 @@ body.dark:has(.playzone-layout) .link-essay-entry:not(:last-child)::after {
 
   body:has(.playzone-layout) #menu {
     position: fixed;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   body:has(.playzone-layout) .main:has(.playzone-layout) {
@@ -6768,7 +6768,7 @@ body.dark:has(.playzone-layout) .link-essay-entry:not(:last-child)::after {
     left: max(0.72rem, env(safe-area-inset-left));
     z-index: 90;
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.12rem;
     width: auto;
     margin: 0;
@@ -7053,7 +7053,7 @@ body.dark:has(.playzone-layout) .link-essay-entry:not(:last-child)::after {
     left: max(0.72rem, env(safe-area-inset-left));
     z-index: 90;
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.12rem;
     width: auto;
     margin: 0;

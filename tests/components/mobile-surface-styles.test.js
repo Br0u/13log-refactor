@@ -85,7 +85,7 @@ describe("mobile surface styles", () => {
 
     expect(fs.existsSync(path.join(process.cwd(), "public/images/backgrounds/posts-mobile-rail-bg.png"))).toBe(true);
     expect(fs.existsSync(path.join(process.cwd(), "public/images/backgrounds/posts-mobile-night-rail-bg.png"))).toBe(true);
-    expect(stylesheet).toMatch(/body\.dark:has\(\.blog-layout--posts-index\)\s+#menu\s*\{[^}]*position:\s*fixed;[^}]*grid-template-columns:\s*repeat\(5,\s*minmax\(0,\s*1fr\)\);/s);
+    expect(stylesheet).toMatch(/body\.dark:has\(\.blog-layout--posts-index\)\s+#menu\s*\{[^}]*position:\s*fixed;[^}]*grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\);/s);
     expect(stylesheet).toMatch(/body\.dark:has\(\.blog-layout--posts-index\)\s+#menu\s+\.site-nav-icon\s*\{[^}]*display:\s*block;/s);
     expect(stylesheet).toMatch(/body\.dark:has\(\.blog-layout--posts-index\)\s+\.blog-rail__nav\s*\{[^}]*display:\s*none;/s);
     expect(stylesheet).toMatch(/body\.dark:has\(\.blog-layout--posts-index\)\s+\.blog-rail\s*\{[^}]*grid-template-columns:\s*minmax\(10\.4rem,\s*0\.82fr\)\s+minmax\(0,\s*1\.18fr\);[^}]*posts-mobile-night-rail-bg\.png[^}]*center\s*\/\s*106%\s+106%\s+no-repeat,/s);
@@ -101,18 +101,18 @@ describe("mobile surface styles", () => {
   it("aligns day mobile layouts with their night mobile structure for posts about link playzone and photos", () => {
     const stylesheet = fs.readFileSync(path.join(process.cwd(), "app/papermod-custom.css"), "utf8");
 
-    expect(stylesheet).toMatch(/@media\s*\(max-width:\s*960px\)\s*\{[\s\S]*body:has\(\.blog-layout--posts-index\)\s+#menu\s*\{[^}]*position:\s*fixed;[^}]*grid-template-columns:\s*repeat\(5,\s*minmax\(0,\s*1fr\)\);/s);
+    expect(stylesheet).toMatch(/@media\s*\(max-width:\s*960px\)\s*\{[\s\S]*body:has\(\.blog-layout--posts-index\)\s+#menu\s*\{[^}]*position:\s*fixed;[^}]*grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\);/s);
     expect(stylesheet).toMatch(/body:has\(\.blog-layout--posts-index\)\s+\.blog-rail\s*\{[^}]*grid-template-columns:\s*minmax\(10\.4rem,\s*0\.82fr\)\s+minmax\(0,\s*1\.18fr\);[^}]*posts-mobile-rail-bg\.png[^}]*center\s*\/\s*106%\s+106%\s+no-repeat,/s);
     expect(stylesheet).toMatch(/body:has\(\.blog-layout--posts-index\)\s+\.blog-rail__brand\s*\{[^}]*min-height:\s*0;[^}]*border:\s*none;/s);
     expect(stylesheet).toMatch(/body:has\(\.blog-layout--posts-index\)\s+\.blog-rail__brand-home\s*\{[^}]*width:\s*100%;[^}]*min-height:\s*0;/s);
     expect(stylesheet).toMatch(/body:has\(\.blog-layout--posts-index\)\s+\.blog-rail__intro-text\s*\{[^}]*font-size:\s*clamp\(0\.78rem,\s*1\.8vw,\s*0\.94rem\);[^}]*overflow-wrap:\s*anywhere;/s);
     expect(stylesheet).toMatch(/body:has\(\.blog-layout--posts-index\)\s+\.blog-rail__intro-text\s+span\s*\{[^}]*display:\s*block;[^}]*white-space:\s*normal;/s);
-    expect(stylesheet).toMatch(/@media\s*\(max-width:\s*960px\)\s*\{[\s\S]*body:has\(\.blog-layout--photos-index\)\s+#menu,[\s\S]*\{[^}]*position:\s*fixed;[^}]*grid-template-columns:\s*repeat\(5,\s*minmax\(0,\s*1fr\)\);/s);
+    expect(stylesheet).toMatch(/@media\s*\(max-width:\s*960px\)\s*\{[\s\S]*body:has\(\.blog-layout--photos-index\)\s+#menu,[\s\S]*\{[^}]*position:\s*fixed;[^}]*grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\);/s);
     expect(stylesheet).toMatch(/@media\s*\(max-width:\s*960px\)\s*\{[\s\S]*body:has\(\.blog-layout--photos-index\)\s+#menu\s+\.site-nav-icon,[\s\S]*\{[^}]*display:\s*block;/s);
     expect(stylesheet).toMatch(/@media\s*\(max-width:\s*960px\)\s*\{[\s\S]*body:has\(\.blog-layout--posts-index\)\s+\.blog-rail__nav\s*\{[^}]*display:\s*none;/s);
-    expect(stylesheet).toMatch(/@media\s*\(max-width:\s*720px\)\s*\{[\s\S]*body:has\(\.blog-layout--link-index:not\(\.playzone-layout\)\)\s+#menu\s*\{[^}]*position:\s*fixed;[^}]*grid-template-columns:\s*repeat\(5,\s*minmax\(0,\s*1fr\)\);/s);
+    expect(stylesheet).toMatch(/@media\s*\(max-width:\s*720px\)\s*\{[\s\S]*body:has\(\.blog-layout--link-index:not\(\.playzone-layout\)\)\s+#menu\s*\{[^}]*position:\s*fixed;[^}]*grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\);/s);
     expect(stylesheet).toMatch(/@media\s*\(max-width:\s*720px\)\s*\{[\s\S]*body:has\(\.blog-layout--link-index:not\(\.playzone-layout\)\)\s+\.link-essay-entry__layout\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)\s+minmax\(5\.4rem,\s*8\.7rem\);/s);
-    expect(stylesheet).toMatch(/@media\s*\(max-width:\s*720px\)\s*\{[\s\S]*body:has\(\.playzone-layout\)\s+#menu\s*\{[^}]*position:\s*fixed;[^}]*grid-template-columns:\s*repeat\(5,\s*minmax\(0,\s*1fr\)\);/s);
+    expect(stylesheet).toMatch(/@media\s*\(max-width:\s*720px\)\s*\{[\s\S]*body:has\(\.playzone-layout\)\s+#menu\s*\{[^}]*position:\s*fixed;[^}]*grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\);/s);
     expect(stylesheet).toMatch(/@media\s*\(max-width:\s*720px\)\s*\{[\s\S]*body:has\(\.playzone-layout\)\s+\.playzone-filter\s*\{[^}]*display:\s*flex;[^}]*overflow-x:\s*auto;/s);
   });
 });

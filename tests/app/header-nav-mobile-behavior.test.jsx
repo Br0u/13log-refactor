@@ -61,6 +61,14 @@ describe("HeaderNav mobile visibility", () => {
     vi.unstubAllGlobals();
   });
 
+  it("renders only Posts, About and Photos in the primary navigation", () => {
+    const { getAllByRole } = render(<HeaderNav />);
+
+    expect(getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual([
+      "/posts", "/about", "/photos",
+    ]);
+  });
+
   it("fades out while scrolling down and returns while scrolling up", () => {
     const { container } = render(<HeaderNav />);
     const menu = container.querySelector("#menu");
