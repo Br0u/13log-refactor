@@ -28,63 +28,59 @@ export default async function AboutPage() {
   const [meHtml, blogHtml, album] = await Promise.all([
     renderMarkdown(me), renderMarkdown(blog), getPublicPhotoAlbumBySlug("random"),
   ]);
-  const photos = selections.flatMap(({ imageUrl, caption }) => {
+  const photos = selections.flatMap(({ imageUrl, caption }, index) => {
     const photo = album?.photos.find((item) => item.imageUrl === imageUrl);
-    return photo ? [{ ...photo, caption }] : [];
+    return photo ? [{ ...photo, caption, index }] : [];
   });
 
   return (
     <section className={styles.note} aria-label="关于 Brou">
       <SiteAtmosphere scene="about" />
       <AboutInkProgress />
-      <noscript><style>{`.${styles.scrollTrack}{height:auto;margin-bottom:60px}.${styles.scrollStage}{position:static;height:auto}.${styles.paper}{clip-path:none!important}.${styles.bottomRod}{top:100%!important}.${styles.paperEdge},.${styles.rollTitle},.${styles.scrollFrame}::before{display:none!important}`}</style></noscript>
+      <noscript><style>{`.${styles.scrollTrack}{height:auto;margin-bottom:60px}.${styles.scrollStage}{position:static;height:auto}.${styles.paper}{clip-path:none!important}.${styles.bottomRod}{top:100%!important}.${styles.paperEdge},.${styles.scrollFrame}::before{display:none!important}`}</style></noscript>
       <div className={styles.opening}>
-      <header className={styles.intro}>
-        <p className={styles.eyebrow}>关于 / ABOUT</p>
-        <div className={styles.identity}>
-          <h1>Brou<span aria-hidden="true">.</span></h1>
-        </div>
-        <p className={styles.subtitle}>懒，但尚未放弃。</p>
-        <div className={styles.authorNote}>
-          <Image src="/pics/about/tx.jpg" alt="Brou 的头像" width={44} height={44} />
-          <p>写字、摄影，也写代码。<br />在这里留下一些生活的痕迹。</p>
-        </div>
-        <a className={`skip-link ${styles.skip}`} href="#about-body">向下展卷 <span aria-hidden="true">↓</span></a>
-      </header>
+        <header className={styles.intro}>
+          <div className={styles.identity}>
+            <h1>Brou<span aria-hidden="true">.</span></h1>
+          </div>
+          <div className={styles.authorNote}>
+            <Image src="/pics/about/tx.jpg" alt="Brou 的头像" width={44} height={44} />
+            <p>写字、摄影，也写代码。<br />在这里留下一些生活的痕迹。</p>
+          </div>
+        </header>
 
-      <AboutScroll>
-        <div className={styles.inscription}>
-          <p><span>竹影潭下绿</span><span>荷花镜里香</span></p>
-          <span className={styles.smallSeal} aria-hidden="true">小记</span>
-        </div>
-      </AboutScroll>
+        <AboutScroll>
+          <div className={styles.inscription}>
+            <p><span>竹影潭下绿</span><span>荷花镜里香</span></p>
+            <span className={styles.smallSeal} aria-hidden="true">小记</span>
+          </div>
+        </AboutScroll>
       </div>
 
       <article id="about-body" tabIndex={-1} className={styles.body}>
-        <div className={styles.chapter} data-ink-node="壹"><span>壹</span><span>一些关于我的事 / ABOUT ME</span></div>
-        <HtmlContent html={meHtml} className={styles.prose} />
+        <section data-ink-node="about-me">
+          <HtmlContent html={meHtml} className={styles.prose} />
+        </section>
         {photos.length > 0 && (
-          <section className={styles.memories} aria-label="照片小记" data-ink-node="影">
+          <section aria-label="照片小记" data-ink-node="photos">
             <div className={styles.photos}>
-              {photos.map((photo, index) => (
-                <HangingPhoto photo={photo} index={index} key={photo.id} />
+              {photos.map((photo) => (
+                <HangingPhoto photo={photo} index={photo.index} key={photo.id} />
               ))}
             </div>
             <p className={styles.photoNote}>用镜头记录一些无意义的瞬间。<a href="/photos">翻翻相册 ↗</a></p>
           </section>
         )}
-        <div className={styles.chapter} data-ink-node="贰"><span>贰</span><span>这一方小天地 / THE BLOG</span></div>
-        <HtmlContent html={blogHtml} className={styles.prose} />
-        <section className={styles.location} aria-labelledby="about-location" data-ink-node="叁">
-          <div className={styles.chapter}><span>叁</span><span>此刻所在 / FROM</span></div>
+        <section data-ink-node="blog">
+          <HtmlContent html={blogHtml} className={styles.prose} />
+        </section>
+        <section className={styles.location} aria-labelledby="about-location" data-ink-node="location">
           <h2 id="about-location">Toronto, Ontario</h2>
           <LocationMap className={styles.map} location="Toronto, Ontario" coordinates="43.6532° N, 79.3832° W" />
         </section>
-        <footer className={styles.letter} data-ink-node="终">
-          <div className={styles.chapter}><span>终</span><span>见字如面 / A LETTER</span></div>
+        <footer className={styles.letter} data-ink-node="guestbook">
           <AboutGuestbook />
         </footer>
-        <p className={styles.endmark}>未完，待续。<span aria-hidden="true">○</span></p>
       </article>
     </section>
   );

@@ -14,7 +14,6 @@ export default function AboutScroll({ children }) {
   const openingEnd = useMotionValue(1);
   const scrollYProgress = useTransform([scrollY, openingEnd], ([position, end]) => Math.max(0, Math.min(1, position / end)));
   const progress = useSpring(scrollYProgress, { stiffness: 150, damping: 32, mass: .85 });
-  const titleOpacity = useTransform(progress, [0, .16], [1, 0]);
   useMotionValueEvent(progress, "change", (value) => setOpen(value >= .94));
   useEffect(() => {
     const track = ref.current;
@@ -46,7 +45,6 @@ export default function AboutScroll({ children }) {
           </div>
           <div className={styles.paperEdge} aria-hidden="true" />
           <div className={styles.bottomRod} aria-hidden="true" />
-          <motion.div className={styles.rollTitle} style={{ opacity: titleOpacity }} aria-hidden="true">一卷小记</motion.div>
         </motion.div>
       </div>
     </div>

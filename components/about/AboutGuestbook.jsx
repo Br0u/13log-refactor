@@ -65,13 +65,11 @@ export default function AboutGuestbook() {
             name="content"
             rows={4}
             maxLength={1000}
-            aria-describedby="about-message-limit"
             value={content}
             onChange={(event) => setContent(event.target.value)}
             required
           />
         </label>
-        <span id="about-message-limit" className="about-guestbook__limit">最多 1000 字</span>
         <button type="submit" disabled={pending} aria-busy={pending}>
           寄出<LoaderCircle className="about-guestbook__spinner" size={14} strokeWidth={1.5} aria-hidden="true" />
         </button>
