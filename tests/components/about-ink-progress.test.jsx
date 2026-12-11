@@ -51,6 +51,7 @@ it('blooms once when reaching a content node, ignores jitter, and rearms after l
   const { container, rerender } = render(<AboutInkProgress />);
   const node = container.querySelector('div[class*="inkNode"]');
   expect(node.style.top).toBe('20%');
+  expect(node.textContent).toBe('');
   expect(container.querySelector('i[class*="inkBloom"]')).toBeNull();
   act(() => state.settled.set(.21));
   const first = container.querySelector('i[class*="inkBloom"]');

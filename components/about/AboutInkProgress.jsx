@@ -6,7 +6,7 @@ import styles from "../../app/about/about.module.css";
 
 const stroke = "M14 4 C10 44 17 70 13 105 S10 165 14 201 S17 250 12 294 S10 355 14 399 S17 451 13 498 S11 555 14 596";
 
-function InkNode({ label, position, progress, reduceMotion }) {
+function InkNode({ position, progress, reduceMotion }) {
   const above = useRef(progress.get() >= position);
   const [reached, setReached] = useState(above.current);
   const [bloom, setBloom] = useState(0);
@@ -29,7 +29,6 @@ function InkNode({ label, position, progress, reduceMotion }) {
   return (
     <div className={styles.inkNode} style={{ top: `${position * 100}%` }} data-reached={reached || undefined}>
       <i className={styles.inkPoint} />
-      <span className={styles.inkNodeLabel}>{label}</span>
       {bloom > 0 && !reduceMotion && <i key={bloom} className={styles.inkBloom} />}
     </div>
   );
@@ -49,7 +48,7 @@ export default function AboutInkProgress() {
     const measure = () => {
       const end = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       setNodes(elements.map((element) => ({
-        label: element.getAttribute("data-ink-node"),
+        id: element.getAttribute("data-ink-node"),
         position: Math.max(0, Math.min(1, (element.getBoundingClientRect().top + window.scrollY - window.innerHeight / 2) / end)),
       })));
     };
@@ -76,7 +75,9 @@ export default function AboutInkProgress() {
           <path className={styles.inkDry} d="M15 8 C12 83 15 141 12 205 S16 290 13 350 S15 437 12 492 S13 560 14 593" />
         </motion.g>
       </svg>
-      {nodes.map((node) => <InkNode key={node.label} {...node} progress={progress} reduceMotion={reduceMotion} />)}
+      {nodes.map(({ id, position }) => (
+        <InkNode key={id} position={position} progress={progress} reduceMotion={reduceMotion} />
+      ))}
     </motion.div>
   );
 }

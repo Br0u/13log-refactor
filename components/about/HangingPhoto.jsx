@@ -6,6 +6,7 @@ import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTran
 import styles from "../../app/about/about.module.css";
 
 export default function HangingPhoto({ photo, index }) {
+  const landscape = index < 2;
   const reduced = useReducedMotion();
   const dragged = useRef(false);
   const rest = [-1.5, 1.2, -.8, 1.4, -.6][index % 5];
@@ -22,7 +23,7 @@ export default function HangingPhoto({ photo, index }) {
   const settle = () => manual.set(rest);
 
   return (
-    <figure className={styles.photo} data-frame={index < 2 ? "wood" : "black"}>
+    <figure className={styles.photo} data-frame={landscape ? "wood" : "black"}>
       <motion.a href="/photos/random" className={styles.hangingFrame}
         aria-label={`${photo.caption}，查看相册`} draggable={false}
         style={{ rotate: reduced ? 0 : rotate }}
@@ -43,16 +44,16 @@ export default function HangingPhoto({ photo, index }) {
           if (dragged.current && event.detail !== 0) event.preventDefault();
         }}>
         <svg className={styles.hangingCord} viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-          <path d="M25 60 100 2 175 60" />
+          <path d="M50 60 100 2 150 60" />
         </svg>
         <span className={styles.frameFace}>
           <span className={styles.photoMat}>
             <Image src={photo.imageUrl} alt={photo.caption} width={360} height={460}
-              sizes="(max-width: 600px) 65vw, 300px" loading="lazy" draggable={false} />
+              sizes={landscape ? "(max-width: 830px) 37vw, 300px" : "(max-width: 600px) 35vw, (max-width: 830px) 23vw, 190px"}
+              loading="lazy" draggable={false} />
           </span>
         </span>
       </motion.a>
-      <figcaption><span>{String(index + 1).padStart(2, "0")}</span>{photo.caption}</figcaption>
     </figure>
   );
 }
