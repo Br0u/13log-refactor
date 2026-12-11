@@ -27,7 +27,6 @@ describe("home page atmosphere markup", () => {
     expect(source).toContain("button-inner\">Posts");
     expect(source).toContain("button-inner\">About");
     expect(source).toContain("button-inner\">Photos");
-    expect(source).toContain("button-inner\">Link");
 
     expect(avatarSource).toContain('className="profile-avatar pixel-cat-summon"');
     expect(avatarSource).toContain('aria-label="叫小猫出门"');

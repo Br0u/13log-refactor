@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { FileText, Gamepad2, Images, Link2, UserRound } from "lucide-react";
+import { FileText, Images, UserRound } from "lucide-react";
 
 const MOBILE_NAV_QUERY = "(max-width: 960px)";
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
@@ -15,16 +15,12 @@ const BOTTOM_REVEAL_OFFSET = 72;
 const NAV_ITEMS = [
   { href: "/posts", label: "Posts" },
   { href: "/about", label: "About" },
-  { href: "/link", label: "Link" },
-  { href: "/playzone", label: "Playzone" },
   { href: "/photos", label: "Photos" },
 ];
 
 const NAV_ICONS = {
   "/posts": FileText,
   "/about": UserRound,
-  "/link": Link2,
-  "/playzone": Gamepad2,
   "/photos": Images,
 };
 

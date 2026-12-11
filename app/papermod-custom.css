@@ -1712,10 +1712,6 @@ body.dark.list:has(.profile--atmosphere) .profile .button-icon {
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.32);
 }
 
-.profile .button--playzone {
-  min-width: clamp(7.5rem, 15vw, 8.35rem);
-}
-
 @media (min-height: 740px) {
   .main .profile {
     min-height: 100%;
@@ -1858,8 +1854,7 @@ body.dark.list:has(.profile--atmosphere) .profile .button-icon {
     margin-top: 1rem;
   }
 
-  .profile .button,
-  .profile .button--playzone {
+  .profile .button {
     min-width: min(100%, 8rem);
     min-height: 2.62rem;
     padding: 0.36rem 0.62rem;
@@ -5420,7 +5415,7 @@ body.dark:has(.playzone-layout) .link-essay-entry:not(:last-child)::after {
     left: max(0.72rem, env(safe-area-inset-left));
     z-index: 90;
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.12rem;
     width: auto;
     margin: 0;
@@ -5534,7 +5529,7 @@ body.dark:has(.playzone-layout) .link-essay-entry:not(:last-child)::after {
 
   body:has(.blog-layout--posts-index) #menu {
     position: fixed;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   body:has(.blog-layout--posts-index) .blog-rail {
@@ -5651,7 +5646,7 @@ body.dark:has(.playzone-layout) .link-essay-entry:not(:last-child)::after {
     left: max(0.72rem, env(safe-area-inset-left));
     z-index: 90;
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.12rem;
     width: auto;
     margin: 0;
@@ -5992,24 +5987,17 @@ body.dark:has(.playzone-layout) .link-essay-entry:not(:last-child)::after {
 
   .profile .buttons {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     width: min(100%, 19rem);
     gap: 0.52rem;
     margin-top: 0.72rem;
   }
 
-  .profile .button,
-  .profile .button--playzone {
+  .profile .button {
     width: 100%;
     min-width: 0;
     min-height: 2.75rem;
     padding: 0.28rem 0.44rem;
-  }
-
-  .profile .button--playzone {
-    grid-column: 1 / -1;
-    justify-self: center;
-    width: min(100%, 9.25rem);
   }
 
   .profile .button-icon {
@@ -6125,7 +6113,7 @@ body.dark:has(.playzone-layout) .link-essay-entry:not(:last-child)::after {
 
   body:has(.blog-layout--link-index:not(.playzone-layout)) #menu {
     position: fixed;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   body:has(.blog-layout--link-index:not(.playzone-layout)) .main:has(.blog-layout--link-index:not(.playzone-layout)) {
@@ -6306,7 +6294,7 @@ body.dark:has(.playzone-layout) .link-essay-entry:not(:last-child)::after {
     left: max(0.72rem, env(safe-area-inset-left));
     z-index: 90;
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.12rem;
     width: auto;
     margin: 0;
@@ -6554,7 +6542,7 @@ body.dark:has(.playzone-layout) .link-essay-entry:not(:last-child)::after {
 
   body:has(.playzone-layout) #menu {
     position: fixed;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   body:has(.playzone-layout) .main:has(.playzone-layout) {
@@ -6768,7 +6756,7 @@ body.dark:has(.playzone-layout) .link-essay-entry:not(:last-child)::after {
     left: max(0.72rem, env(safe-area-inset-left));
     z-index: 90;
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.12rem;
     width: auto;
     margin: 0;
@@ -7053,7 +7041,7 @@ body.dark:has(.playzone-layout) .link-essay-entry:not(:last-child)::after {
     left: max(0.72rem, env(safe-area-inset-left));
     z-index: 90;
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.12rem;
     width: auto;
     margin: 0;

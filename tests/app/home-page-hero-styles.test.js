@@ -3,11 +3,10 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 describe("home page hero styles", () => {
-  it("adds Playzone to the home hero buttons", () => {
+  it("omits Link and Playzone shortcuts from the home page", () => {
     const source = fs.readFileSync(path.join(process.cwd(), "app/page.js"), "utf8");
 
-    expect(source).toContain('href="/playzone/"');
-    expect(source).toContain(">Playzone<");
+    expect(source).not.toMatch(/href="\/(?:link|playzone)\/?"/);
   });
 
   it("styles the home avatar as one static responsive image", () => {
