@@ -28,16 +28,16 @@ describe("blog rail styles", () => {
   it("keeps the post detail rail framed like the shared posts rail", () => {
     const stylesheet = fs.readFileSync(path.join(process.cwd(), "app/papermod-custom.css"), "utf8");
 
-    expect(stylesheet).toMatch(/\.blog-layout--post-detail\s+\.blog-rail--detail\s*\{[^}]*position:\s*sticky;[^}]*top:\s*calc\(var\(--header-height\)\s*\+\s*1\.4rem\);[^}]*padding:\s*clamp\(0\.9rem,[^}]*border:\s*1px\s+solid\s+#000;[^}]*border-radius:\s*0\.35rem;[^}]*background:\s*transparent;[^}]*box-shadow:\s*0\.42rem\s+0\.42rem\s+0\s+#000;/s);
+    expect(stylesheet).toMatch(/\.blog-layout--post-detail\s+\.blog-rail--detail\s*\{[^}]*position:\s*sticky;[^}]*top:\s*calc\(var\(--header-height\)\s*\+\s*1\.4rem\);[^}]*padding:\s*clamp\(0\.9rem,[^}]*border:\s*1px\s+solid\s+var\(--frame-border\);[^}]*border-radius:\s*var\(--frame-radius\);[^}]*background:\s*transparent;[^}]*box-shadow:\s*var\(--frame-shadow\);/s);
     expect(stylesheet).toMatch(/\.blog-layout--post-detail\s+\.blog-rail__brand\s*\{[^}]*min-height:\s*0;[^}]*padding:\s*0\s+0\s+0\.82rem;/s);
     expect(stylesheet).toMatch(/\.blog-layout--post-detail\s+\.blog-rail__heading\s*\{[^}]*font-size:\s*0\.94rem;[^}]*line-height:\s*1\.42;[^}]*overflow-wrap:\s*anywhere;/s);
     expect(stylesheet).toMatch(/\.blog-layout--post-detail\s+\.blog-rail__related-link\s*\{[^}]*display:\s*-webkit-box;[^}]*-webkit-line-clamp:\s*2;[^}]*white-space:\s*normal;/s);
   });
 
-  it("renders the posts intro rail as an asymmetrical image card", () => {
+  it("renders the posts intro rail as an image card with the shared frame", () => {
     const stylesheet = fs.readFileSync(path.join(process.cwd(), "app/papermod-custom.css"), "utf8");
 
-    expect(stylesheet).toMatch(/\.blog-rail__intro-card\s*\{[^}]*border-radius:\s*0\s+3\.8rem\s+0\s+3\.8rem;/s);
+    expect(stylesheet).toMatch(/\.blog-rail__intro-card\s*\{[^}]*border-radius:\s*var\(--frame-radius\);/s);
     expect(stylesheet).toMatch(/\.blog-rail__intro-card\s*\{[^}]*url\("\/images\/backgrounds\/posts-intro-bg\.jpg"\);/s);
     expect(stylesheet).toMatch(/\.blog-rail__intro-card\s*\{[^}]*background-size:\s*cover;/s);
     expect(stylesheet).toMatch(/\.blog-rail__intro-text\s*\{[^}]*text-align:\s*center;[^}]*letter-spacing:\s*0;/s);
@@ -47,7 +47,7 @@ describe("blog rail styles", () => {
     const stylesheet = fs.readFileSync(path.join(process.cwd(), "app/papermod-custom.css"), "utf8");
 
     expect(stylesheet).toMatch(/body\.dark:has\(\.blog-layout--posts-index\)\s+\.blog-rail__intro-card,\s*body\.dark:has\(\.blog-layout--post-detail\)\s+\.blog-rail__intro-card\s*\{[^}]*image-set\(url\("\/images\/backgrounds\/posts-night-intro-bg\.webp"\)\s+type\("image\/webp"\),\s*url\("\/images\/backgrounds\/posts-night-intro-bg\.png"\)\s+type\("image\/png"\)\);/s);
-    expect(stylesheet).toMatch(/body\.dark:has\(\.blog-layout--posts-index\)\s+\.blog-rail__intro-card\s*\{[^}]*border-radius:\s*3\.8rem\s+3\.8rem\s+0\.6rem\s+3\.8rem;/s);
+    expect(stylesheet).toMatch(/body\.dark:has\(\.blog-layout--posts-index\)\s+\.blog-rail__intro-card\s*\{[^}]*border-radius:\s*var\(--frame-radius\);/s);
     expect(stylesheet).toMatch(/body\.dark:has\(\.blog-layout--posts-index\)\s+\.blog-rail__intro-text\s*\{[^}]*color:\s*rgba\(213,\s*229,\s*255,\s*0\.82\);/s);
   });
 

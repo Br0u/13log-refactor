@@ -4,6 +4,7 @@ import HtmlContent from "../../components/HtmlContent";
 import PostComments from "../../../components/blog/PostComments";
 import PostLikeButton from "../../../components/blog/PostLikeButton";
 import BlogRail from "../../../components/blog/BlogRail";
+import SiteAtmosphere from "../../components/SiteAtmosphere";
 import { buildTocHtml, formatPostMeta, renderMarkdown, withHeadingAnchors } from "../../../lib/content";
 import { getPublicPostBySlug, getPublicPosts } from "../../../lib/public-content";
 import { getApprovedCommentsBySlug } from "../../../lib/repositories/comments";
@@ -84,6 +85,7 @@ export default async function PostDetailPage({ params }) {
 
   return (
     <div className="blog-layout blog-layout--post-detail">
+      <SiteAtmosphere scene="posts" />
       <BlogRail
         variant="detail"
         introTitle={post.title}

@@ -1,0 +1,132 @@
+.site-atmosphere {
+  --atmosphere-still: var(--atmosphere-day);
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background: var(--atmosphere-still) center / cover no-repeat var(--theme);
+}
+
+.dark .site-atmosphere {
+  --atmosphere-still: var(--atmosphere-night);
+}
+
+@media (max-width: 960px) {
+  .site-atmosphere[data-atmosphere-breakpoint="960"] {
+    --atmosphere-still: var(--atmosphere-mobile-day);
+  }
+
+  .dark .site-atmosphere[data-atmosphere-breakpoint="960"] {
+    --atmosphere-still: var(--atmosphere-mobile-night);
+  }
+}
+
+@media (max-width: 720px) {
+  .site-atmosphere[data-atmosphere-breakpoint="720"] {
+    --atmosphere-still: var(--atmosphere-mobile-day);
+  }
+
+  .dark .site-atmosphere[data-atmosphere-breakpoint="720"] {
+    --atmosphere-still: var(--atmosphere-mobile-night);
+  }
+}
+
+@media (max-width: 600px) {
+  .site-atmosphere[data-atmosphere-breakpoint="600"] {
+    --atmosphere-still: var(--atmosphere-mobile-day);
+  }
+
+  .dark .site-atmosphere[data-atmosphere-breakpoint="600"] {
+    --atmosphere-still: var(--atmosphere-mobile-night);
+  }
+}
+
+.site-atmosphere__video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+
+.site-atmosphere__video[data-frame-ready] {
+  opacity: 1;
+}
+
+.site-atmosphere--home {
+  z-index: 0;
+}
+
+.site-atmosphere--rail {
+  position: absolute;
+  z-index: 1;
+}
+
+.site-atmosphere--rail-mobile {
+  display: none;
+  position: absolute;
+  z-index: 0;
+}
+
+@media (max-width: 960px) {
+  .blog-rail--posts .site-atmosphere--rail {
+    display: none;
+  }
+
+  .site-atmosphere--rail-mobile {
+    display: block;
+  }
+}
+
+body:has(.site-not-found) .site-atmosphere--admin {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-atmosphere__video {
+    visibility: hidden;
+  }
+}
+
+@media print {
+  .site-atmosphere {
+    display: none;
+  }
+}
+
+.site-not-found {
+  max-width: 36rem;
+  margin: clamp(3rem, 12vh, 9rem) auto;
+  padding: clamp(1.5rem, 5vw, 3rem);
+  color: var(--primary);
+  border-inline-start: 1px solid var(--border);
+}
+
+.site-not-found h1 {
+  margin-bottom: .55em;
+  font-size: clamp(2rem, 6vw, 3.6rem);
+}
+
+.site-not-found nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.25rem;
+}
+
+.site-not-found a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 0.65rem;
+  border: 1px solid var(--frame-border);
+  border-radius: var(--control-radius);
+  font-family: var(--latin-font);
+}
+
+.site-not-found a:hover {
+  border-color: var(--frame-border-active);
+}

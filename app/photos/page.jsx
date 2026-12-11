@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import BlogRail from "../../components/blog/BlogRail";
+import SiteAtmosphere from "../components/SiteAtmosphere";
 import { getPhotoAlbumCopy } from "../../lib/photo-album-copy";
 import { getPublicPhotoAlbums } from "../../lib/public-photos";
 
@@ -28,6 +29,7 @@ export default async function PhotosPage() {
 
   return (
     <div className="blog-layout blog-layout--photos-index">
+      <SiteAtmosphere scene="photos" />
       <BlogRail variant="photos" />
       <section className="blog-layout__main">
         <header className="page-header page-header--photos">

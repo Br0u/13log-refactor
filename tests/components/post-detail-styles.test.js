@@ -78,7 +78,7 @@ describe("post detail styles", () => {
     const stylesheet = fs.readFileSync(path.join(process.cwd(), "app/papermod-custom.css"), "utf8");
 
     expect(stylesheet).toMatch(/\.post-single--blended\s+\.post-header\s*\{[^}]*border-bottom:\s*1px\s+solid\s+[^;]+;/s);
-    expect(stylesheet).toMatch(/\.post-single--blended\s+\.post-meta\s*\{[^}]*font-family:\s*var\(--serif-font\);/s);
+    expect(stylesheet).toMatch(/\.post-single--blended\s+\.post-meta\s*\{[^}]*font-family:\s*var\(--latin-font\);[^}]*font-variant-numeric:\s*tabular-nums;/s);
     expect(stylesheet).toMatch(/\.post-single--blended\s+\.post-meta\s*\{[^}]*text-transform:\s*none;/s);
     expect(stylesheet).not.toMatch(/\.post-single--blended\s+\.post-meta::before/s);
   });

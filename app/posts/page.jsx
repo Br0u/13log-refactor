@@ -3,6 +3,7 @@ import Link from "next/link";
 import { collectFilterCounts } from "../../lib/content";
 import PostsTimeline from "../../components/blog/PostsTimeline";
 import BlogRail from "../../components/blog/BlogRail";
+import SiteAtmosphere from "../components/SiteAtmosphere";
 import { getPublicPostsPageData } from "../../lib/public-content";
 
 export const dynamic = "force-dynamic";
@@ -45,6 +46,7 @@ export default async function PostsPage({ searchParams }) {
 
   return (
     <div className="blog-layout blog-layout--posts-index">
+      <SiteAtmosphere scene="posts" />
       <BlogRail
         variant="posts"
         introBody="你看我时很远，你看云时很近。"

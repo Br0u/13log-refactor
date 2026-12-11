@@ -2,6 +2,18 @@ import { ACTIONS, BEHAVIORS } from "../../lib/pixel-cat/catalog.mjs";
 
 export const projects = [
   {
+    slug: "linjian",
+    title: "林间",
+    description: "同一张照片，三种看法。看风穿过林梢，再看看风如何变成字符。",
+    href: "/playzone/linjian",
+    image: "/media/living-ascii/linjian-original.webp",
+    imageFit: "cover",
+    external: false,
+    eyebrow: "摄影实验",
+    cta: "走进林间",
+    tags: ["摄影", "字符动画"],
+  },
+  {
     slug: "pixel-cat",
     title: "小黑的排练室",
     description: `${ACTIONS.length} 个像素动作与场景、${BEHAVIORS.length} 组连续行为。玩手机、吃面条、露营观星，回到首页叫小猫演给你看。`,

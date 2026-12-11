@@ -1,4 +1,5 @@
 import BlogRail from "../../components/blog/BlogRail";
+import SiteAtmosphere from "../components/SiteAtmosphere";
 import { projects } from "./projects";
 
 export const metadata = {
@@ -10,7 +11,8 @@ const filters = ["全部", "互动实验", "文本游戏", "视觉创意", "工�
 export default function PlayzonePage() {
   return (
     <div className="blog-layout blog-layout--link-index playzone-layout">
-      <BlogRail variant="link" hideIntroCard />
+      <SiteAtmosphere scene="playzone" />
+      <BlogRail variant="link" section="playzone" hideIntroCard />
       <section className="blog-layout__main">
         <header className="page-header">
           <h1>Playzone</h1>
@@ -66,8 +68,18 @@ export default function PlayzonePage() {
                     </span>
                   </div>
 
-                  <div className="link-essay-entry__preview is-empty" data-preview-container>
-                    {project.image ? <img src={project.image} alt="" loading="lazy" style={{ imageRendering: "pixelated", objectFit: "contain" }} /> : null}
+                  <div
+                    className={project.image ? "link-essay-entry__preview" : "link-essay-entry__preview is-empty"}
+                    data-preview-container
+                  >
+                    {project.image ? (
+                      <img
+                        src={project.image}
+                        alt=""
+                        loading="lazy"
+                        style={project.imageFit === "cover" ? undefined : { imageRendering: "pixelated", objectFit: "contain" }}
+                      />
+                    ) : null}
                   </div>
                 </div>
                 <a

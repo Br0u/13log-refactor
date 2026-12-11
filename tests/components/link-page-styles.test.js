@@ -16,9 +16,9 @@ describe("link page styles", () => {
     const stylesheet = fs.readFileSync(path.join(process.cwd(), "app/papermod-custom.css"), "utf8");
 
     expect(stylesheet).toMatch(/body\.dark:has\(\.blog-layout--link-index:not\(\.playzone-layout\)\)\s*\{[^}]*--primary:\s*#dbeaff;[^}]*link-night-ink-bg\.png/s);
-    expect(stylesheet).toMatch(/body\.dark:has\(\.blog-layout--link-index:not\(\.playzone-layout\)\)\s+\.blog-rail\s*\{[^}]*border-color:\s*rgba\(105,\s*157,\s*226,\s*0\.34\);[^}]*background:[^}]*rgba\(5,\s*12,\s*22,\s*0\.34\);[^}]*box-shadow:[^}]*rgba\(0,\s*0,\s*0,\s*0\.62\)/s);
-    expect(stylesheet).toMatch(/body\.dark:has\(\.blog-layout--link-index:not\(\.playzone-layout\)\)\s+\.link-essay-entry\s*\{[^}]*border-color:\s*rgba\(105,\s*157,\s*226,\s*0\.36\);[^}]*background:[^}]*rgba\(4,\s*12,\s*24,\s*0\.7\)[^}]*box-shadow:[^}]*rgba\(0,\s*0,\s*0,\s*0\.62\)/s);
-    expect(stylesheet).toMatch(/body\.dark:has\(\.blog-layout--link-index:not\(\.playzone-layout\)\)\s+\.link-essay-entry__preview\s*\{[^}]*border-color:\s*rgba\(105,\s*157,\s*226,\s*0\.22\);[^}]*opacity:\s*0\.72;[^}]*filter:\s*brightness\(0\.68\)\s+saturate\(0\.74\)\s+contrast\(1\.08\);/s);
+    expect(stylesheet).toMatch(/body\.dark:has\(\.blog-layout--link-index:not\(\.playzone-layout\)\)\s+\.blog-rail\s*\{[^}]*border-color:\s*var\(--frame-border\);[^}]*background:[^}]*rgba\(5,\s*12,\s*22,\s*0\.34\);[^}]*box-shadow:\s*var\(--frame-shadow\)/s);
+    expect(stylesheet).toMatch(/body\.dark:has\(\.blog-layout--link-index:not\(\.playzone-layout\)\)\s+\.link-essay-entry\s*\{[^}]*border-color:\s*var\(--frame-border\);[^}]*background:[^}]*rgba\(4,\s*12,\s*24,\s*0\.7\)[^}]*box-shadow:\s*var\(--frame-shadow\)/s);
+    expect(stylesheet).toMatch(/body\.dark:has\(\.blog-layout--link-index:not\(\.playzone-layout\)\)\s+\.link-essay-entry__preview\s*\{[^}]*border-color:\s*var\(--frame-border\);[^}]*opacity:\s*0\.72;[^}]*filter:\s*brightness\(0\.68\)\s+saturate\(0\.74\)\s+contrast\(1\.08\);/s);
   });
 
   it("uses a dedicated mobile night link layout with bottom tabs", () => {
@@ -36,7 +36,7 @@ describe("link page styles", () => {
 
     expect(stylesheet).toMatch(/\.link-essay-group\s*\{[^}]*display:\s*grid;[^}]*gap:\s*1\.[\d]+rem;/s);
     expect(stylesheet).toMatch(/\.link-essay-list\s*\{[^}]*display:\s*grid;[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\);[^}]*gap:\s*clamp\(0\.85rem,/s);
-    expect(stylesheet).toMatch(/\.link-essay-entry\s*\{[^}]*padding:\s*clamp\(0\.96rem,[^}]*border:\s*1px\s+solid\s+#000;[^}]*border-radius:\s*0\.35rem;[^}]*background:\s*transparent;[^}]*box-shadow:\s*0\.42rem\s+0\.42rem\s+0\s+#000;/s);
+    expect(stylesheet).toMatch(/\.link-essay-entry\s*\{[^}]*padding:\s*clamp\(0\.96rem,[^}]*border:\s*1px\s+solid\s+var\(--frame-border\);[^}]*border-radius:\s*var\(--frame-radius\);[^}]*background:\s*color-mix\(in srgb, var\(--entry\) 83%, transparent\);[^}]*box-shadow:\s*var\(--frame-shadow\);/s);
     expect(stylesheet).toMatch(/\.link-essay-entry:not\(:last-child\)::after\s*\{[^}]*content:\s*"\.\.\.";[^}]*text-align:\s*center;/s);
   });
 

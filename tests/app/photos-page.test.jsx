@@ -103,9 +103,9 @@ describe("photos index page", () => {
     const stylesheet = fs.readFileSync(path.join(process.cwd(), "app/papermod-custom.css"), "utf8");
 
     expect(stylesheet).toMatch(/body\.dark:has\(\.blog-layout--photos-index\),\s*body\.dark:has\(\.blog-layout--photo-album\)\s*\{[^}]*--primary:\s*#dbeaff;[^}]*photos-night-ink-bg\.png/s);
-    expect(stylesheet).toMatch(/body\.dark:has\(\.blog-layout--photos-index\)\s+\.blog-rail,\s*body\.dark:has\(\.blog-layout--photo-album\)\s+\.blog-rail\s*\{[^}]*border-color:\s*rgba\(105,\s*157,\s*226,\s*0\.34\);[^}]*background:[^}]*rgba\(5,\s*12,\s*22,\s*0\.34\);[^}]*box-shadow:[^}]*rgba\(0,\s*0,\s*0,\s*0\.62\)/s);
+    expect(stylesheet).toMatch(/body\.dark:has\(\.blog-layout--photos-index\)\s+\.blog-rail,\s*body\.dark:has\(\.blog-layout--photo-album\)\s+\.blog-rail\s*\{[^}]*border-color:\s*var\(--frame-border\);[^}]*background:[^}]*rgba\(5,\s*12,\s*22,\s*0\.34\);[^}]*box-shadow:\s*var\(--frame-shadow\)/s);
     expect(stylesheet).toMatch(/body\.dark:has\(\.blog-layout--photos-index\)\s+\.photo-album-card::after\s*\{[^}]*border-bottom-color:\s*rgba\(105,\s*157,\s*226,\s*0\.28\);/s);
-    expect(stylesheet).toMatch(/body\.dark:has\(\.blog-layout--photos-index\)\s+\.photo-album-card__cover\s*\{[^}]*border-color:\s*rgba\(105,\s*157,\s*226,\s*0\.34\);[^}]*background:[^}]*rgba\(4,\s*12,\s*24,\s*0\.62\);[^}]*box-shadow:[^}]*rgba\(0,\s*0,\s*0,\s*0\.58\)/s);
+    expect(stylesheet).toMatch(/body\.dark:has\(\.blog-layout--photos-index\)\s+\.photo-album-card__cover\s*\{[^}]*border:\s*1px\s+solid\s*var\(--frame-border\);[^}]*background:[^}]*rgba\(4,\s*12,\s*24,\s*0\.62\);[^}]*box-shadow:\s*var\(--frame-shadow\)/s);
     expect(stylesheet).toMatch(/body\.dark:has\(\.blog-layout--photos-index\)\s+\.photo-album-card__cover\s+img\s*\{[^}]*filter:\s*brightness\(0\.68\)\s+saturate\(0\.74\)\s+contrast\(1\.08\);/s);
     expect(stylesheet).toMatch(/@media\s*\(max-width:\s*960px\)\s*\{[\s\S]*body\.dark:has\(\.blog-layout--photos-index\),\s*body\.dark:has\(\.blog-layout--photo-album\)\s*\{[^}]*photos-mobile-night-ink-bg\.png[^}]*no-repeat,/s);
   });
@@ -122,12 +122,12 @@ describe("photos index page", () => {
     expect(stylesheet).toMatch(/body\.dark:has\(\.blog-layout--photos-index\)\s+\.photo-album-grid\s*\{[^}]*gap:\s*1\.85rem;/s);
     expect(stylesheet).toMatch(/body\.dark:has\(\.blog-layout--photos-index\)\s+\.photo-album-card\s*\{[^}]*gap:\s*1\.85rem;[^}]*padding-bottom:\s*2\.45rem;/s);
     expect(stylesheet).toMatch(/body\.dark:has\(\.blog-layout--photos-index\)\s+\.photo-album-card::after\s*\{[^}]*display:\s*block;[^}]*border-bottom-color:\s*rgba\(126,\s*174,\s*238,\s*0\.22\);/s);
-    expect(stylesheet).toMatch(/body\.dark:has\(\.blog-layout--photos-index\)\s+\.photo-album-card__cover\s*\{[^}]*max-width:\s*min\(100%,\s*18rem\);[^}]*border:\s*none;[^}]*background:\s*transparent;[^}]*box-shadow:\s*none;/s);
+    expect(stylesheet).toMatch(/body\.dark:has\(\.blog-layout--photos-index\)\s+\.photo-album-card__cover\s*\{[^}]*max-width:\s*min\(100%,\s*18rem\);[^}]*border:\s*1px\s+solid\s*var\(--frame-border\);[^}]*background:\s*transparent;[^}]*box-shadow:\s*var\(--frame-shadow\);/s);
     expect(stylesheet).toMatch(/body\.dark:has\(\.blog-layout--photos-index\)\s+\.photo-album-card__annotation\s*\{[^}]*color:\s*rgba\(166,\s*197,\s*238,\s*0\.72\);/s);
     expect(stylesheet).toMatch(/body\.dark:has\(\.blog-layout--photos-index\)\s+\.photo-album-card__title,\s*body\.dark:has\(\.blog-layout--photos-index\)\s+\.photo-album-card__title\s+a\s*\{[^}]*border-left-color:\s*rgba\(126,\s*174,\s*238,\s*0\.46\);/s);
     expect(stylesheet).toMatch(/body\.dark:has\(\.blog-layout--photos-index\)\s+\.photo-album-card__description\s*\{[^}]*color:\s*rgba\(224,\s*237,\s*255,\s*0\.88\);/s);
     expect(stylesheet).toMatch(/@media\s*\(max-width:\s*720px\)\s*\{[\s\S]*body\.dark:has\(\.blog-layout--photos-index\)\s+\.photo-album-card\s*\{[^}]*grid-template-columns:\s*1fr;[^}]*gap:\s*1rem;[^}]*padding-bottom:\s*1\.8rem;/s);
-    expect(stylesheet).toMatch(/@media\s*\(max-width:\s*720px\)\s*\{[\s\S]*body\.dark:has\(\.blog-layout--photos-index\)\s+\.photo-album-card__cover\s*\{[^}]*max-width:\s*min\(100%,\s*18rem\);[^}]*box-shadow:\s*none;/s);
+    expect(stylesheet).toMatch(/@media\s*\(max-width:\s*720px\)\s*\{[\s\S]*body\.dark:has\(\.blog-layout--photos-index\)\s+\.photo-album-card__cover\s*\{[^}]*max-width:\s*min\(100%,\s*18rem\);[^}]*box-shadow:\s*var\(--frame-shadow\);/s);
     expect(stylesheet).toMatch(/@media\s*\(max-width:\s*720px\)\s*\{[\s\S]*body\.dark:has\(\.blog-layout--photos-index\)\s+\.photo-album-card__title,\s*body\.dark:has\(\.blog-layout--photos-index\)\s+\.photo-album-card__title\s+a\s*\{[^}]*width:\s*min\(100%,\s*18rem\);[^}]*padding-left:\s*32px;[^}]*font-size:\s*24px;[^}]*line-height:\s*36px;/s);
     expect(stylesheet).toMatch(/@media\s*\(max-width:\s*720px\)\s*\{[\s\S]*body\.dark:has\(\.blog-layout--photos-index\)\s+\.photo-album-card__description\s*\{[^}]*padding-left:\s*32px;[^}]*font-size:\s*16\.4px;[^}]*line-height:\s*32px;/s);
     expect(stylesheet).toMatch(/@media\s*\(max-width:\s*480px\)\s*\{[\s\S]*body\.dark:has\(\.blog-layout--photos-index\)\s+\.photo-album-card__cover\s*\{[^}]*width:\s*100%;[^}]*max-width:\s*none;/s);

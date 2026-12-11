@@ -13,14 +13,14 @@
   color: var(--ink);
   font-family: "Songti SC", "SimSun", "Noto Serif SC", serif;
 }
-.note::before { content: ""; position: fixed; inset: 0; background: linear-gradient(90deg, #ebede74d, #ebede7d9 30%, #ebede7d9 70%, #ebede74d), url("/images/backgrounds/about-ink-bg.webp") center / cover no-repeat; z-index: -1; pointer-events: none; }
+.note::before { content: ""; position: fixed; inset: 0; background: linear-gradient(90deg, #ebede74d, #ebede7d9 30%, #ebede7d9 70%, #ebede74d), url("/images/backgrounds/about-ink-bg.webp") center / cover no-repeat; z-index: -2; pointer-events: none; }
 :global(.dark) .note { --paper: #202723; --sheet: #303b34; --mount: #3b463d; --ink: #e4e5da; --muted: #c5cec1; --error: #d8a18b; --control: #81907e; --rule: #465248; --accent: #bd8876; }
 :global(.dark) .note::before { background: linear-gradient(90deg, #20272320, #202723d6 30%, #202723d6 70%, #20272320), url("/images/backgrounds/about-night-ink-bg.webp") center / cover no-repeat; }
 :global(html):has(.note) { position: relative; }
 :global(.main):has(.note) { max-width: 1080px; }
 .opening { display: grid; grid-template-columns: minmax(240px, 1fr) minmax(0, 1.35fr); align-items: start; gap: 100px; max-width: 960px; margin: 0 auto 48px; }
 .intro { position: sticky; top: 128px; padding: 48px 0 64px; }
-.eyebrow { margin: 0 0 42px; font: 12px/1.6 "Songti SC", serif; letter-spacing: .18em; color: var(--muted); }
+.eyebrow { margin: 0 0 42px; font: 12px/1.6 var(--latin-font); letter-spacing: .1em; color: var(--muted); }
 .identity { margin: 0 0 26px; }
 .identity h1 { font: 400 clamp(64px, 7.5vw, 96px)/1 "Baskerville", "Times New Roman", serif; letter-spacing: -.055em; }
 .identity h1 span { color: var(--accent); }
@@ -35,10 +35,16 @@
 .scrollFrame { --unroll: 0; --paper-edge: calc(44px + (100% - 44px) * var(--unroll)); position: relative; width: 100%; height: var(--scroll-height); }
 .scrollFrame::before { content: ""; position: absolute; inset: 0 -2px auto; height: 44px; border-radius: 5px / 18px; background: linear-gradient(#343e3433, #ffffff66 24%, transparent 48%, #343e344d), url("/images/about/materials/jacquard.webp") center / 240px, var(--mount); background-blend-mode: normal, multiply; box-shadow: 0 14px 18px -12px #29261e65, inset 0 0 0 1px #796e5330; opacity: calc(1 - var(--unroll)); z-index: 2; pointer-events: none; }
 .rollTitle { position: absolute; top: 12px; left: 26px; font-size: 9px; letter-spacing: .2em; line-height: 1.4; color: var(--muted); background: var(--sheet); padding: 3px 12px; z-index: 3; pointer-events: none; }
-.paper { position: relative; isolation: isolate; height: 100%; clip-path: inset(0 0 calc((100% - 44px) * (1 - var(--unroll))) 0); background: url("/images/about/materials/jacquard.webp") center / 240px, var(--mount); background-blend-mode: multiply; border-inline: 1px solid var(--rule); box-shadow: inset 4px 0 7px -5px #ffffff80, inset -3px 0 7px -4px #34403366; }
-.paper::after { content: ""; position: absolute; inset: 70px 28px 74px; background: url("/images/about/materials/paper.webp") center / 400px, var(--sheet); background-blend-mode: multiply; box-shadow: 0 0 0 1px #52604c26, 0 2px 3px #3440331a; z-index: -2; }
-.paper::before { content: ""; position: absolute; inset: 70px 28px 74px; z-index: -1; pointer-events: none; background: url("/images/backgrounds/about-ink-bg.webp") center bottom / auto 76% no-repeat; opacity: .18; mask-image: linear-gradient(transparent 42%, #000 88%); }
+.paper { --sheet-top: 70px; --sheet-inline: 28px; --sheet-bottom: 74px; position: relative; isolation: isolate; height: 100%; clip-path: inset(0 0 calc((100% - 44px) * (1 - var(--unroll))) 0); background: url("/images/about/materials/jacquard.webp") center / 240px, var(--mount); background-blend-mode: multiply; border-inline: 1px solid var(--rule); box-shadow: inset 4px 0 7px -5px #ffffff80, inset -3px 0 7px -4px #34403366; }
+.paper::after { content: ""; position: absolute; inset: var(--sheet-top) var(--sheet-inline) var(--sheet-bottom); background: url("/images/about/materials/paper.webp") center / 400px, var(--sheet); background-blend-mode: multiply; box-shadow: 0 0 0 1px #52604c26, 0 2px 3px #3440331a; z-index: -2; }
+.paper::before { content: ""; position: absolute; inset: var(--sheet-top) var(--sheet-inline) var(--sheet-bottom); z-index: -1; pointer-events: none; background: url("/images/backgrounds/about-ink-bg.webp") center bottom / cover no-repeat; opacity: .22; }
 :global(.dark) .paper::before { background-image: url("/images/backgrounds/about-night-ink-bg.webp"); }
+.paper :global(.site-atmosphere--scroll) {
+  position: absolute;
+  inset: var(--sheet-top) var(--sheet-inline) var(--sheet-bottom);
+  width: calc(100% - 2 * var(--sheet-inline));
+  height: calc(100% - var(--sheet-top) - var(--sheet-bottom));
+}
 .topRod, .bottomRod { position: absolute; left: -12px; right: -12px; z-index: 1; height: 10px; border-radius: 3px; background: linear-gradient(#1d130e88, #fff0bc3b 28%, transparent 42%, #20130bc9), url("/images/about/materials/wood.webp") center / 320px; box-shadow: 0 3px 4px #24180e30; }
 .topRod { top: -5px; }
 .bottomRod { top: var(--paper-edge); height: 22px; transform: translateY(-50%); box-shadow: 1px 9px 12px -5px #211b154d; }
@@ -57,6 +63,7 @@
 .smallSeal { position: absolute; left: calc(50% - 78px); bottom: 17%; width: 19px; height: 33px; padding: 3px 2px; writing-mode: vertical-rl; text-orientation: upright; text-align: center; font: 12px/1.1 "Ma Shan Zheng", "STKaiti", serif; letter-spacing: .12em; color: var(--sheet); background: var(--accent); outline: 1px solid color-mix(in srgb, var(--sheet) 50%, transparent); outline-offset: -3px; }
 .body { max-width: 760px; margin: 0 auto; padding-left: 96px; scroll-margin-top: 40px; }
 .chapter { display: flex; align-items: center; gap: 24px; margin: 0 0 36px -96px; color: var(--muted); font-size: 12px; line-height: 1.6; letter-spacing: .08em; }
+.chapter > span:last-child { font-family: var(--latin-font); }
 .chapter > span:first-child { width: 72px; flex-shrink: 0; text-align: center; color: var(--accent); font: 18px/1 "Ma Shan Zheng", "STKaiti", serif; }
 .prose { font-size: 17px; line-height: 2; overflow-wrap: break-word; }
 .prose h2, .location h2 { font-size: 30px; font-weight: 400; margin: 0 0 32px; letter-spacing: .04em; text-wrap: balance; }
@@ -83,12 +90,12 @@
 .photoMat img { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(.78); outline: 1px solid #0000001a; outline-offset: -1px; pointer-events: none; }
 .photoMat::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(125deg, #fff8e614, transparent 45%, #fff8e604); }
 .photo figcaption { display: flex; justify-content: center; gap: 10px; margin-top: 20px; font-size: 12px; line-height: 1.6; letter-spacing: .08em; }
-.photo figcaption span { font: 12px/1.6 "Baskerville", serif; font-variant-numeric: tabular-nums; }
+.photo figcaption span { font: 12px/1.6 var(--latin-font); font-variant-numeric: tabular-nums; }
 @media (hover: hover) { .hangingFrame { cursor: grab; } .hangingFrame:active { cursor: grabbing; } }
 .photoNote { margin-top: 24px; color: var(--muted); font-size: 12px; line-height: 1.8; display: flex; justify-content: space-between; gap: 24px; }
 .photoNote a { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
 .location { margin-top: 88px; }
-.map { overflow: hidden; border: 1px solid var(--rule); }
+.map { overflow: hidden; border: 1px solid var(--control); border-radius: var(--frame-radius); box-shadow: var(--frame-shadow); }
 .map :global(.location-map__surface) { border-radius: 0; height: 260px; }
 .map :global(.location-map__basemap) { filter: grayscale(1); }
 :global(.dark) .map :global(.location-map__basemap) { filter: grayscale(1) invert(.88); }
@@ -96,10 +103,10 @@
 .letter :global(.about-guestbook) { display: block; border: 0; background: transparent; padding: 0; }
 .letter :global(.about-guestbook__copy) { font-size: 15px; color: var(--muted); line-height: 1.9; margin-bottom: 32px; }
 .letter :global(.about-guestbook__form) { display: grid; gap: 26px; }
-.letter label { display: grid; gap: 8px; font-size: 13px; color: var(--muted); }
-.letter input, .letter textarea { width: 100%; border: 0; border-bottom: 1px solid var(--control); border-radius: 0; background: transparent; padding: 12px 0; color: var(--ink); font: inherit; font-size: 16px; }
+.letter label { display: grid; gap: 8px; font-family: var(--latin-font); font-size: 13px; color: var(--muted); }
+.letter input, .letter textarea { width: 100%; border: 1px solid var(--control); border-radius: var(--control-radius); background: color-mix(in srgb, var(--sheet) 72%, transparent); padding: 12px; color: var(--ink); font: 16px/1.6 var(--serif-font); }
 .letter textarea { resize: vertical; min-height: 126px; line-height: 1.8; }
-.letter button { position: relative; display: inline-flex; align-items: center; justify-content: center; justify-self: start; min-height: 44px; padding: 11px 36px; border: 1px solid var(--control); color: var(--ink); font-size: 14px; background: transparent; border-radius: 0; }
+.letter button { position: relative; display: inline-flex; align-items: center; justify-content: center; justify-self: start; min-height: 44px; padding: 11px 36px; border: 1px solid var(--control); color: var(--ink); font: 500 14px/1.3 var(--latin-font); background: var(--sheet); border-radius: var(--control-radius); box-shadow: var(--frame-shadow); }
 @media (prefers-reduced-motion: no-preference) { .letter button { transition: transform 150ms ease-out, border-color 150ms ease-out; } .letter button:active:not(:disabled) { transform: scale(.96); } }
 .letter button:disabled { opacity: .55; cursor: wait; }
 .letter button:hover:not(:disabled) { border-color: var(--ink); }
@@ -119,7 +126,7 @@
   .authorNote { display: block; }
   .authorNote img { margin-bottom: 16px; }
   .scrollTrack { --scroll-height: clamp(580px, 80svh, 760px); }
-  .paper::before, .paper::after { inset-inline: 22px; }
+  .paper { --sheet-inline: 22px; }
   .inscription { padding-inline: 34px; }
   .inscription p { font-size: 44px; gap: 28px; }
   .inkProgress { left: 4px; width: 8px; }
@@ -140,7 +147,7 @@
   .note .skip { margin-top: 24px; padding: 8px 0; }
   .scrollTrack { --scroll-height: max(590px, 78svh); height: calc(var(--scroll-height) + 100px); max-width: 380px; margin: 8px auto 0; }
   .scrollStage { padding: 20px 10px; }
-  .paper::before, .paper::after { inset: 44px 20px 52px; }
+  .paper { --sheet-top: 44px; --sheet-inline: 20px; --sheet-bottom: 52px; }
   .inscription { padding: 70px 32px 94px; }
   .inscription p { font-size: clamp(40px, 11.5vw, 46px); gap: 32px; }
   .smallSeal { left: calc(50% - 64px); bottom: 17%; width: 17px; height: 30px; font-size: 11px; }

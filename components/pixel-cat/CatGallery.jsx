@@ -23,6 +23,7 @@ export default function CatGallery() {
   }, [behavior, step, paused, frame]);
   const label = ACTIONS.find(item => item.id === action)?.label;
   return <div className="cat-gallery">
+    <Link href="/playzone" className="cat-gallery-back">← 返回 Playzone</Link>
     <header><p className="cat-gallery-kicker">A SMALL COMPANION</p><h1>小猫的排练室</h1><p>黄眼睛，红嘴巴。{ACTIONS.length} 个动作与场景，{ACTIONS.length * 8} 帧像素，{BEHAVIORS.length} 组连续行为。</p><p>新添 {SCENE_IDS.length} 个小场景，从一碗热面到一趟太空旅行。对小猫说「玩手机」「吃面条」「玩毛线球」，它就会演给你看。</p></header>
     <div className="cat-stage" data-scene={SCENE_IDS.includes(action)} style={night ? { backgroundColor: "#20232a", "--secondary": "#b4bdc9" } : {}}>
       <PixelSprite key={`${replay}-${step}`} action={action} size={192} facing={facing} paused={paused} frame={frame} />

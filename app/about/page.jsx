@@ -1,6 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import HtmlContent from "../components/HtmlContent";
+import SiteAtmosphere from "../components/SiteAtmosphere";
 import AboutGuestbook from "../../components/about/AboutGuestbook";
 import AboutScroll from "../../components/about/AboutScroll";
 import AboutInkProgress from "../../components/about/AboutInkProgress";
@@ -34,6 +35,7 @@ export default async function AboutPage() {
 
   return (
     <section className={styles.note} aria-label="关于 Brou">
+      <SiteAtmosphere scene="about" />
       <AboutInkProgress />
       <noscript><style>{`.${styles.scrollTrack}{height:auto;margin-bottom:60px}.${styles.scrollStage}{position:static;height:auto}.${styles.paper}{clip-path:none!important}.${styles.bottomRod}{top:100%!important}.${styles.paperEdge},.${styles.rollTitle},.${styles.scrollFrame}::before{display:none!important}`}</style></noscript>
       <div className={styles.opening}>

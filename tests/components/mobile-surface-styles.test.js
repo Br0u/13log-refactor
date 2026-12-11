@@ -75,7 +75,7 @@ describe("mobile surface styles", () => {
     const stylesheet = fs.readFileSync(path.join(process.cwd(), "app/papermod-custom.css"), "utf8");
 
     expect(stylesheet).toMatch(/@media\s*\(max-width:\s*960px\)\s*\{[\s\S]*\.main:has\(\.blog-layout\)\s*\{[^}]*max-width:\s*min\(100%,\s*calc\(100vw\s*-\s*1\.25rem\)\);/s);
-    expect(stylesheet).toMatch(/@media\s*\(max-width:\s*720px\)\s*\{[\s\S]*\.posts-masonry--posts-list\s+\.post-preview-card--post,[\s\S]*\.link-essay-entry\s*\{[^}]*box-shadow:\s*0\.28rem\s+0\.28rem\s+0\s+#000;/s);
+    expect(stylesheet).toMatch(/@media\s*\(max-width:\s*720px\)\s*\{[\s\S]*\.posts-masonry--posts-list\s+\.post-preview-card--post,[\s\S]*\.link-essay-entry\s*\{[^}]*box-shadow:\s*var\(--frame-shadow\);/s);
     expect(stylesheet).toMatch(/@media\s*\(max-width:\s*720px\)\s*\{[\s\S]*\.photo-album-card__title\s*\{[^}]*width:\s*min\(100%,\s*16rem\);[^}]*min-height:\s*0;/s);
     expect(stylesheet).toMatch(/@media\s*\(max-width:\s*720px\)\s*\{[\s\S]*\.post-single\s+\.post-content\s*\{[^}]*font-size:\s*1\.06rem;[^}]*line-height:\s*1\.82;/s);
   });
