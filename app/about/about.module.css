@@ -76,13 +76,16 @@
 .smallSeal { position: absolute; left: calc(50% - 70px); bottom: 21%; display: grid; place-items: center; width: 19px; height: 33px; writing-mode: vertical-rl; text-orientation: upright; white-space: nowrap; font: 12px/1.1 "Ma Shan Zheng", "STKaiti", serif; letter-spacing: .12em; color: var(--sheet); background: var(--accent); outline: 1px solid color-mix(in srgb, var(--sheet) 50%, transparent); outline-offset: -3px; }
 .body { position: relative; isolation: isolate; display: grid; gap: var(--chapter-gap); max-inline-size: var(--page-width); margin-inline: auto; scroll-margin-top: 40px; }
 .body::before {
+  --paper-edge: clamp(8px, 1.25vw, 24px);
   content: "";
   position: absolute;
-  inset: -36px 0 -48px;
+  inset-block: -36px -48px;
+  inset-inline: calc(-1 * var(--paper-edge));
   z-index: -1;
   pointer-events: none;
   opacity: .88;
-  border-image: linear-gradient(transparent, var(--paper) 36px) fill 0 / 0 / 0 100vw;
+  background: linear-gradient(transparent, var(--paper) 36px, var(--paper) calc(100% - 48px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 var(--paper-edge), #000 calc(100% - var(--paper-edge)), transparent);
 }
 .prose { max-inline-size: var(--reading-width); font-size: 17px; line-height: 2; overflow-wrap: break-word; }
 .prose h2, .location h2 { font-size: 30px; font-weight: 400; margin: 0 0 22px; letter-spacing: .04em; text-wrap: balance; }
