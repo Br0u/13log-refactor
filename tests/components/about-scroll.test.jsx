@@ -2,68 +2,99 @@
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, render, screen } from '@testing-library/react';
+import { motionValue } from 'motion-dom';
+
 vi.mock('framer-motion', () => ({
-  useReducedMotion: vi.fn(() => true),
-  useScroll: () => ({scrollY: 0}),
-  useMotionValue: (initial) => {
-    const value = React.useRef(initial);
-    return React.useMemo(() => ({get: () => value.current, set: (next) => { value.current = next; }}), []);
-  },
-  useSpring: (value) => value,
-  useTransform: vi.fn(() => undefined),
-  useMotionValueEvent: vi.fn(),
-  motion: {
-    div: ({children, ...props}) => <div {...props}>{children}</div>,
-    g: ({children, ...props}) => <g {...props}>{children}</g>,
-    path: (props) => <path {...props} />,
-  },
+  useReducedMotion: vi.fn(),
+  useMotionValue: (initial) => React.useMemo(() => motionValue(initial), []),
+  useSpring: vi.fn(),
+  useMotionValueEvent: (value, event, handler) =>
+    React.useEffect(() => value.on(event, handler), [value, event, handler]),
+  motion: { div: ({children, ...props}) => <div {...props}>{children}</div> },
 }));
-import {useMotionValueEvent, useReducedMotion, useTransform} from 'framer-motion';
+import {useReducedMotion, useSpring} from 'framer-motion';
 import AboutScroll from '../../components/about/AboutScroll';
+
+function scrollToY(y) {
+  act(() => {
+    vi.stubGlobal('scrollY', y);
+    window.dispatchEvent(new Event('scroll'));
+  });
+}
+
 beforeEach(() => {
-  useReducedMotion.mockReturnValue(true);
-  useTransform.mockClear();
-  useMotionValueEvent.mockClear();
+  useReducedMotion.mockReturnValue(false);
+  useSpring.mockImplementation(target => target);
+  vi.stubGlobal('innerHeight', 900);
+  vi.stubGlobal('scrollY', 0);
   vi.stubGlobal('ResizeObserver', class { observe() {} disconnect() {} });
+  vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(() => ({bottom: 1256 - window.scrollY}));
 });
-afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
-describe('About scroll accessibility', () => {
-  it('shows the full note without animated mode when reduced motion is enabled', () => {
+afterEach(() => {
+  cleanup();
+  delete document.documentElement.dataset.aboutScrollOpened;
+  vi.clearAllMocks();
+  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
+});
+
+describe('About scroll', () => {
+  it('shows the full note without animation when reduced motion is enabled', () => {
+    useReducedMotion.mockReturnValue(true);
     render(<AboutScroll><p>卷中小记</p></AboutScroll>);
     expect(screen.getByText('卷中小记')).toBeTruthy();
-    expect(document.querySelector('[data-scroll-animated]')).toBeNull();
     expect(document.querySelector('[data-scroll-static]')).not.toBeNull();
-  });
-  it('enhances the decorative opening after mounting', () => {
-    useReducedMotion.mockReturnValue(false);
-    render(<AboutScroll><p>卷中小记</p></AboutScroll>);
-    expect(screen.getByText('卷中小记')).toBeTruthy();
-    expect(document.querySelector('[data-scroll-animated]')).not.toBeNull();
-  });
-  it('starts rolled at the document top and finishes when the track meets the viewport bottom', () => {
-    vi.stubGlobal('innerHeight', 900);
-    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({top: 404, bottom: 1256});
-    render(<AboutScroll><p>卷中小记</p></AboutScroll>);
-    const [[, end], normalize] = useTransform.mock.calls[0];
-    expect(end.get()).toBe(356);
-    expect(normalize([0, end.get()])).toBe(0);
-    expect(normalize([356, end.get()])).toBe(1);
-    expect(normalize([900, end.get()])).toBe(1);
+    expect(document.querySelector('[data-scroll-animated]')).toBeNull();
   });
 
-  it('requests the full artwork only when the animated scroll is almost open', () => {
-    useReducedMotion.mockReturnValue(false);
+  it('follows the first scroll and requests the artwork near the end', () => {
     vi.stubGlobal('matchMedia', () => ({matches: true}));
     vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue();
-    const {container} = render(<AboutScroll><p>卷中小记</p></AboutScroll>);
+    const {container} = render(<AboutScroll />);
     const video = container.querySelector('video');
-    const [, event, onProgress] = useMotionValueEvent.mock.lastCall;
-
-    expect(event).toBe('change');
-    act(() => onProgress(.93));
+    const target = useSpring.mock.lastCall[0];
+    expect(container.firstChild.hasAttribute('data-scroll-animated')).toBe(true);
+    scrollToY(178);
+    expect(target.get()).toBe(.5);
+    scrollToY(0);
+    expect(target.get()).toBe(0);
+    scrollToY(330);
     expect(video.getAttribute('src')).toBeNull();
-    act(() => onProgress(.95));
+    scrollToY(340);
     expect(video.getAttribute('src')).toBe('/media/living-ascii/site/scroll-day.mp4');
     expect(video.loop).toBe(true);
+  });
+
+  it('finishes a released spring on reversal and stays open across scrolling, resizing and navigation', () => {
+    const spring = motionValue(0);
+    useSpring.mockReturnValue(spring);
+    const view = render(<AboutScroll />);
+    const target = useSpring.mock.lastCall[0];
+    scrollToY(356);
+    scrollToY(0);
+    expect(target.get()).toBe(1);
+    act(() => spring.set(1));
+    expect(view.container.firstChild.hasAttribute('data-scroll-static')).toBe(true);
+    scrollToY(800);
+    act(() => window.dispatchEvent(new Event('resize')));
+    scrollToY(0);
+    view.unmount();
+    const nextVisit = render(<AboutScroll />);
+    expect(nextVisit.container.firstChild.hasAttribute('data-scroll-static')).toBe(true);
+    nextVisit.unmount();
+    delete document.documentElement.dataset.aboutScrollOpened; // a new document on reload
+    const reload = render(<AboutScroll />);
+    expect(reload.container.firstChild.hasAttribute('data-scroll-animated')).toBe(true);
+  });
+
+  it('waits for a new downward scroll when reloaded at a restored position', () => {
+    vi.stubGlobal('scrollY', 510);
+    render(<AboutScroll />);
+    const target = useSpring.mock.lastCall[0];
+    expect(target.get()).toBe(0);
+    scrollToY(0);
+    expect(target.get()).toBe(0);
+    scrollToY(178);
+    expect(target.get()).toBe(.5);
   });
 });

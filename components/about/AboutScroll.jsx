@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
+import { motion, useMotionValue, useMotionValueEvent, useReducedMotion, useSpring } from "framer-motion";
 import SiteAtmosphere from "../../app/components/SiteAtmosphere";
 import styles from "../../app/about/about.module.css";
 
@@ -10,37 +10,60 @@ export default function AboutScroll({ children }) {
   const reduceMotion = useReducedMotion();
   const [ready, setReady] = useState(false);
   const [open, setOpen] = useState(false);
-  const { scrollY } = useScroll();
-  const openingEnd = useMotionValue(1);
-  const scrollYProgress = useTransform([scrollY, openingEnd], ([position, end]) => Math.max(0, Math.min(1, position / end)));
-  const progress = useSpring(scrollYProgress, { stiffness: 150, damping: 32, mass: .85 });
-  useMotionValueEvent(progress, "change", (value) => setOpen(value >= .94));
+  const [completed, setCompleted] = useState(false);
+  const target = useMotionValue(0);
+  const progress = useSpring(target, { stiffness: 150, damping: 32, mass: .85 });
+  useMotionValueEvent(progress, "change", (value) => {
+    setOpen(value >= .94);
+    if (value >= 1 && target.get() === 1) {
+      // Client-side navigation keeps the document; a reload creates a fresh one.
+      document.documentElement.dataset.aboutScrollOpened = "true";
+      setCompleted(true);
+    }
+  });
   useEffect(() => {
+    setReady(true);
+    if (document.documentElement.dataset.aboutScrollOpened) {
+      setCompleted(true);
+      return;
+    }
+    if (reduceMotion || completed) return;
     const track = ref.current;
+    // Reloading halfway down the page must not count the restored offset as a gesture.
+    let startY = Math.max(0, window.scrollY);
+    let distance;
     const measure = () => {
-      const bounds = track.getBoundingClientRect();
-      openingEnd.set(Math.max(1, bounds.bottom + window.scrollY - window.innerHeight));
+      distance = Math.max(1, track.getBoundingClientRect().bottom + window.scrollY - window.innerHeight);
+    };
+    const onScroll = () => {
+      // Once the bottom rod is released, let the spring finish even on a quick reversal.
+      if (target.get() === 1) return;
+      const y = Math.max(0, window.scrollY);
+      startY = Math.min(startY, y);
+      target.set(Math.min(1, (y - startY) / distance));
     };
     measure();
-    setReady(true);
     const observer = new ResizeObserver(measure);
     observer.observe(track);
     observer.observe(track.parentElement);
     window.addEventListener("resize", measure);
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       observer.disconnect();
       window.removeEventListener("resize", measure);
+      window.removeEventListener("scroll", onScroll);
     };
-  }, [openingEnd]);
-  const animated = ready && !reduceMotion;
+  }, [completed, reduceMotion, target]);
+  const fullyOpen = completed || reduceMotion;
+  const animated = ready && !fullyOpen;
 
   return (
-    <div ref={ref} className={styles.scrollTrack} data-scroll-animated={animated || undefined} data-scroll-static={(ready && reduceMotion) || undefined}>
+    <div ref={ref} className={styles.scrollTrack} data-scroll-animated={animated || undefined} data-scroll-static={(ready && fullyOpen) || undefined}>
       <div className={styles.scrollStage}>
         <motion.div className={styles.scrollFrame} style={animated ? { "--unroll": progress } : undefined}>
           <div className={styles.topRod} aria-hidden="true" />
           <div className={styles.paper}>
-            <SiteAtmosphere scene="scroll" placement="scroll" enabled={ready && (reduceMotion || open)} />
+            <SiteAtmosphere scene="scroll" placement="scroll" enabled={ready && (fullyOpen || open)} />
             {children}
           </div>
           <div className={styles.paperEdge} aria-hidden="true" />
