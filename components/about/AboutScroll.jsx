@@ -59,17 +59,23 @@ export default function AboutScroll({ children }) {
 
   return (
     <div ref={ref} className={styles.scrollTrack} data-scroll-animated={animated || undefined} data-scroll-static={(ready && fullyOpen) || undefined}>
-      <div className={styles.scrollStage}>
-        <motion.div className={styles.scrollFrame} style={animated ? { "--unroll": progress } : undefined}>
-          <div className={styles.topRod} aria-hidden="true" />
-          <div className={styles.paper}>
+      <svg className={styles.cord} viewBox="0 0 320 48" fill="none" aria-hidden="true">
+        <path d="M44 48Q95 33 157 6Q160 4 163 6Q225 33 276 48" stroke="currentColor" strokeWidth="2" />
+        <circle cx="160" cy="6" r="5" fill="#584433" stroke="#c6a565" />
+        <circle cx="159" cy="5" r="2" fill="#efd5a0" />
+      </svg>
+      <motion.div className={styles.scrollFrame} style={animated ? { "--unroll": progress } : undefined}>
+        <div className={styles.batten} aria-hidden="true" />
+        <div className={styles.silk}>
+          <div className={styles.painting}>
             <SiteAtmosphere scene="scroll" placement="scroll" enabled={ready && (fullyOpen || open)} />
             {children}
           </div>
-          <div className={styles.paperEdge} aria-hidden="true" />
-          <div className={styles.bottomRod} aria-hidden="true" />
-        </motion.div>
-      </div>
+        </div>
+        <div className={styles.roller} aria-hidden="true">
+          <div className={styles.spindle} />
+        </div>
+      </motion.div>
     </div>
   );
 }

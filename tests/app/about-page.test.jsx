@@ -21,6 +21,7 @@ describe('About paper journal', () => {
     const html = renderToStaticMarkup(await AboutPage());
     expect(html).toContain('<h1');
     expect(html).toContain('Brou');
+    expect(html).toMatch(/<p><span>竹影潭下绿<\/span><span>荷花镜里香<\/span><span [^>]*aria-hidden="true">小记<\/span><\/p>/);
     expect(html).not.toContain('href="#about-body"');
     for (const copy of ['关于 / ABOUT', '向下展卷', '一些关于我的事', '这一方小天地', '此刻所在', '见字如面 / A LETTER', '未完，待续。']) {
       expect(html).not.toContain(copy);
