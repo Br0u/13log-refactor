@@ -45,6 +45,16 @@ describe("image zoom enhancement", () => {
     cleanup();
   });
 
+  it("opens the album original even when the browser selected a smaller preview", () => {
+    document.body.innerHTML = '<img class="photo-album-image" src="/original.jpg" alt="album">';
+    const image = document.querySelector(".photo-album-image");
+    Object.defineProperty(image, "currentSrc", { value: "/preview.webp" });
+    const cleanup = initImageZoom();
+    image.click();
+    expect(document.querySelector(".image-lightbox__image").src).toBe(image.src);
+    cleanup();
+  });
+
   it("opens a lightbox and closes via backdrop, button, and Escape", () => {
     vi.useFakeTimers();
     vi.stubGlobal("requestAnimationFrame", (callback) => {

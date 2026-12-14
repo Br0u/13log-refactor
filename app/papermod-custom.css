@@ -2876,6 +2876,8 @@ body.dark:has(.blog-layout--link-index:not(.playzone-layout)) .ink-divider::afte
 }
 
 .photo-album-image {
+  /* Reserve space until the browser knows the photo's natural orientation. */
+  aspect-ratio: auto 3 / 2;
   display: block;
   width: 100%;
   height: auto;

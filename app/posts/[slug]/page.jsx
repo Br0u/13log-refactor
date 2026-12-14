@@ -1,4 +1,4 @@
-﻿import React from "react";
+﻿import React, { cache } from "react";
 import { notFound } from "next/navigation";
 import HtmlContent from "../../components/HtmlContent";
 import PostComments from "../../../components/blog/PostComments";
@@ -10,6 +10,8 @@ import { getPublicPostBySlug, getPublicPosts } from "../../../lib/public-content
 import { getApprovedCommentsBySlug } from "../../../lib/repositories/comments";
 
 export const dynamic = "force-dynamic";
+
+const loadPost = cache(getPublicPostBySlug);
 
 function resolveSlug(raw) {
   if (!raw) return "";
@@ -63,7 +65,7 @@ function removeDuplicateTitleH1(html = "", title = "") {
 export async function generateMetadata({ params }) {
   const p = await params;
   const slug = resolveSlug(p?.slug);
-  const post = await getPublicPostBySlug(slug);
+  const post = await loadPost(slug);
   if (!post) return { title: "Post Not Found" };
   return {
     title: `${post.title} | 我的小小世界`,
@@ -74,14 +76,17 @@ export async function generateMetadata({ params }) {
 export default async function PostDetailPage({ params }) {
   const p = await params;
   const slug = resolveSlug(p?.slug);
-  const post = await getPublicPostBySlug(slug);
+  const post = await loadPost(slug);
   if (!post) notFound();
 
-  const renderedHtml = await renderMarkdown(post.content);
+  const [renderedHtml, posts, comments] = await Promise.all([
+    renderMarkdown(post.content),
+    getPublicPosts(),
+    post.id ? getApprovedCommentsBySlug(post.slug) : [],
+  ]);
   const html = withHeadingAnchors(removeDuplicateTitleH1(renderedHtml, post.title));
   const tocHtml = buildTocHtml(html);
-  const relatedPosts = pickRelatedPosts(post, await getPublicPosts());
-  const comments = await getApprovedCommentsBySlug(post.slug);
+  const relatedPosts = pickRelatedPosts(post, posts);
 
   return (
     <div className="blog-layout blog-layout--post-detail">

@@ -1,9 +1,12 @@
-import React from "react";
+import React, { cache } from "react";
 import { notFound } from "next/navigation";
+import AlbumImage from "../AlbumImage";
 import BlogRail from "../../../components/blog/BlogRail";
 import SiteAtmosphere from "../../components/SiteAtmosphere";
 import { getPhotoAlbumCopy } from "../../../lib/photo-album-copy";
 import { getPublicPhotoAlbumBySlug } from "../../../lib/public-photos";
+
+const loadAlbum = cache(getPublicPhotoAlbumBySlug);
 
 function resolveAlbumCopy(album) {
   const fallback = getPhotoAlbumCopy(album.slug, album.name, album.description);
@@ -25,7 +28,7 @@ function decodeAlbumSlug(value) {
 export async function generateMetadata({ params }) {
   const { slug: rawSlug } = await params;
   const slug = decodeAlbumSlug(rawSlug);
-  const album = await getPublicPhotoAlbumBySlug(slug);
+  const album = await loadAlbum(slug);
 
   if (!album) {
     return {
@@ -43,7 +46,7 @@ export async function generateMetadata({ params }) {
 export default async function PhotoAlbumPage({ params }) {
   const { slug: rawSlug } = await params;
   const slug = decodeAlbumSlug(rawSlug);
-  const album = await getPublicPhotoAlbumBySlug(slug);
+  const album = await loadAlbum(slug);
 
   if (!album) {
     notFound();
@@ -75,12 +78,10 @@ export default async function PhotoAlbumPage({ params }) {
         <div className="photo-album-stream">
           {album.photos.map((photo, index) => (
             <figure className="photo-album-frame" key={photo.id}>
-              <img
-                className="photo-album-image"
+              <AlbumImage
+                first={index === 0}
                 src={photo.imageUrl}
                 alt={photo.title || `${album.name} ${index + 1}`}
-                loading={index === 0 ? "eager" : "lazy"}
-                decoding="async"
               />
               {photo.title || photo.caption ? (
                 <figcaption className="photo-album-caption">

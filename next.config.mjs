@@ -11,6 +11,15 @@ const nextConfig = {
   distDir: isDev || isVercel ? ".next" : ".next-prod",
   outputFileTracingRoot: projectRoot,
   allowedDevOrigins: ["localhost", "127.0.0.1"],
+  images: {
+    remotePatterns: [{
+      protocol: "https",
+      hostname: "*.public.blob.vercel-storage.com",
+      port: "",
+      pathname: "/admin-images/**",
+      search: "",
+    }],
+  },
   experimental: {
     serverActions: {
       bodySizeLimit: "25mb",

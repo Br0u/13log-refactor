@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import AlbumImage from "./AlbumImage";
 import BlogRail from "../../components/blog/BlogRail";
 import SiteAtmosphere from "../components/SiteAtmosphere";
 import { getPhotoAlbumCopy } from "../../lib/photo-album-copy";
@@ -42,7 +43,7 @@ export default async function PhotosPage() {
         </div>
 
         <div className="photo-album-grid">
-          {albums.map((album) => (
+          {albums.map((album, index) => (
             <article className="photo-album-card" key={album.id}>
               {(() => {
                 const copy = resolveIndexCopy(album);
@@ -69,11 +70,11 @@ export default async function PhotosPage() {
                 </p>
               </div>
                     <Link className="photo-album-card__cover" href={`/photos/${encodeURIComponent(album.slug)}`}>
-                      <img
+                      <AlbumImage
+                        cover
+                        first={index === 0}
                         src={album.coverImageUrl}
                         alt={album.fallbackCoverTitle || copy.displayName}
-                        loading="lazy"
-                        decoding="async"
                       />
                     </Link>
                   </>

@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import SiteAtmosphere from "../../app/components/SiteAtmosphere";
 
@@ -54,7 +55,7 @@ export default function BlogRail({
       {variant === "posts" && showIntro ? <SiteAtmosphere scene="rail" placement="rail-mobile" /> : null}
       <div className="blog-rail__brand">
         <Link className="blog-rail__brand-home" href="/" aria-label="13log home">
-          <img className="blog-rail__brand-logo" src="/logo-avatar-transparent.png" alt="" aria-hidden="true" width="240" height="240" />
+          <Image className="blog-rail__brand-logo" src="/logo-avatar-transparent.png" alt="" aria-hidden="true" width={72} height={72} />
           <span className="blog-rail__brand-text">
             <span className="blog-rail__brand-kicker">/ MY LITTLE WORLD /</span>
             <span className="blog-rail__brand-mark">13log</span>

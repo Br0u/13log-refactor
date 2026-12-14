@@ -56,6 +56,18 @@ describe("site atmosphere media", () => {
     expect(playback.pause).toHaveBeenCalledOnce();
   });
 
+  it("keeps the still image while data saver is on and responds to changes", () => {
+    const playback = trackPlayback();
+    const connection = Object.assign(new EventTarget(), { saveData: true });
+    vi.stubGlobal("navigator", { connection });
+    const { container } = render(<AmbientVideo scene="home" />);
+    act(() => playback.visibility(true));
+    expect(container.querySelector("video").hasAttribute("src")).toBe(false);
+    connection.saveData = false;
+    act(() => connection.dispatchEvent(new Event("change")));
+    expect(playback.play).toHaveBeenCalledOnce();
+  });
+
   it("selects a still of the full artwork without requesting video with reduced motion", async () => {
     const playback = trackPlayback({ reduced: true });
     const { container } = render(<SiteAtmosphere scene="paper" />);

@@ -146,7 +146,9 @@ export function initImageZoom() {
 
     const previewImage = document.createElement("img");
     previewImage.className = "image-lightbox__image";
-    previewImage.src = image.currentSrc || image.getAttribute("src") || "";
+    previewImage.src = image.classList.contains("photo-album-image")
+      ? image.src
+      : image.currentSrc || image.getAttribute("src") || "";
     previewImage.alt = image.getAttribute("alt") || "";
 
     dialog.appendChild(closeButton);

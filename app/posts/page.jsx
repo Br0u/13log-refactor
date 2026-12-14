@@ -42,7 +42,23 @@ export default async function PostsPage({ searchParams }) {
   const activeTag = typeof sp?.tag === "string" && sp.tag.trim() ? sp.tag.trim() : null;
   const { allEntries, filteredEntries } = await getPublicPostsPageData({ tag: activeTag });
   const tags = collectFilterCounts(allEntries);
-  const posts = filteredEntries;
+  // Send only the fields used by the interactive cards, never full article bodies.
+  const posts = filteredEntries.map((entry) => ({
+    id: entry.id,
+    type: entry.type,
+    slug: entry.slug,
+    href: entry.href,
+    title: entry.title,
+    date: entry.date,
+    categories: entry.categories,
+    tags: entry.tags,
+    summary: entry.summary || entry.description || entry.content?.slice(0, 220),
+    ...(entry.type === "micro" && {
+      renderedContentHtml: entry.renderedContentHtml,
+      hasImage: entry.hasImage,
+      likeCount: entry.likeCount,
+    }),
+  }));
 
   return (
     <div className="blog-layout blog-layout--posts-index">

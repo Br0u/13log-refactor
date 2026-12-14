@@ -1,12 +1,25 @@
 ﻿import "./globals.css";
 import "./site-atmosphere.css";
 import Link from "next/link";
+import { getImageProps } from "next/image";
 import ClientEnhancements from "./components/ClientEnhancements";
+import SiteFonts from "./components/SiteFonts";
 import HeaderNav from "./components/HeaderNav";
-import PixelCat from "../components/pixel-cat/PixelCat";
+import PixelCatLoader from "../components/pixel-cat/PixelCatLoader";
 import "../components/pixel-cat/pixel-cat.css";
 
+const fonts = {
+  mono: "https://fonts.googleapis.com/css2?family=Iosevka+Charon+Mono:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap",
+  serif: "https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300..900&display=swap",
+  calligraphy: "https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap",
+  caption: "https://cdn.jsdelivr.net/npm/@callmebill/lxgw-wenkai-web@latest/style.css",
+};
+
+// Offer a small browser tab icon alongside the full-size app icon.
+const { props: tabIcon } = getImageProps({ src: "/icon.png", alt: "", width: 32, height: 32 });
+
 export const metadata = {
+  icons: { icon: [{ url: tabIcon.src, sizes: "64x64" }] },
   title: {
     default: "我的小小世界",
     template: "%s",
@@ -26,22 +39,9 @@ export default function RootLayout({ children }) {
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap"
-          rel="stylesheet"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;700;900&display=swap"
-          rel="stylesheet"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Iosevka+Charon+Mono:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap"
-          rel="stylesheet"
-        />
-        <link
-          href="https://cdn.jsdelivr.net/npm/@callmebill/lxgw-wenkai-web@latest/style.css"
-          rel="stylesheet"
-        />
+        <noscript>
+          {Object.values(fonts).map((href) => <link key={href} rel="stylesheet" href={href} />)}
+        </noscript>
       </head>
       <body id="top" className="list" suppressHydrationWarning>
         <script
@@ -106,6 +106,7 @@ export default function RootLayout({ children }) {
             >
               <img
                 className="footer-badge__image"
+                loading="lazy"
                 src="/badges/written-by-human-not-by-ai-black.svg"
                 alt="Written By Human, Not By AI"
               />
@@ -120,6 +121,7 @@ export default function RootLayout({ children }) {
             >
               <img
                 className="footer-badge__image"
+                loading="lazy"
                 src="/badges/cc-by-nc-sa.svg"
                 alt="Creative Commons BY-NC-SA"
               />
@@ -135,8 +137,9 @@ export default function RootLayout({ children }) {
           <span className="top-link__label">top</span>
         </a>
 
+        <SiteFonts fonts={fonts} />
         <ClientEnhancements />
-        <PixelCat />
+        <PixelCatLoader />
       </body>
     </html>
   );

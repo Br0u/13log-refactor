@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, render, waitFor } from "@testing-library/react";
+import { act, cleanup, render, waitFor } from "@testing-library/react";
 import React from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -65,6 +65,23 @@ describe("LocationMap responsive activation", () => {
   afterEach(() => {
     cleanup();
     vi.unstubAllGlobals();
+  });
+
+  it("waits until the map approaches the viewport before initializing MapLibre", async () => {
+    installMatchMedia({ mobile: false });
+    let intersect;
+    const disconnect = vi.fn();
+    vi.stubGlobal("IntersectionObserver", class {
+      constructor(callback) { intersect = callback; }
+      observe() {}
+      disconnect = disconnect;
+    });
+    render(<LocationMap />);
+    await act(async () => intersect([{ isIntersecting: false }]));
+    expect(mapConstructor).not.toHaveBeenCalled();
+    await act(async () => intersect([{ isIntersecting: true }]));
+    await waitFor(() => expect(mapConstructor).toHaveBeenCalledOnce());
+    expect(disconnect).toHaveBeenCalledOnce();
   });
 
   it.each([

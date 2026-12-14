@@ -11,6 +11,7 @@ export default function AmbientVideo({ scene, enabled = true }) {
     if (!enabled || !window.matchMedia) return;
 
     const video = ref.current;
+    const connection = navigator.connection;
     const media = window.matchMedia("(prefers-reduced-motion: no-preference)");
     const breakpoint = atmosphereBreakpoints[scene];
     const mobile = breakpoint ? window.matchMedia(`(max-width: ${breakpoint}px)`) : null;
@@ -22,7 +23,7 @@ export default function AmbientVideo({ scene, enabled = true }) {
         return;
       }
 
-      if (!media.matches) {
+      if (!media.matches || connection?.saveData) {
         if (!video.paused) video.pause();
         if (video.hasAttribute("src")) {
           setFrameReady(false);
@@ -54,6 +55,7 @@ export default function AmbientVideo({ scene, enabled = true }) {
     viewport?.observe(video);
     const theme = new MutationObserver(syncPlayback);
     theme.observe(document.body, { attributes: true, attributeFilter: ["class"] });
+    connection?.addEventListener?.("change", syncPlayback);
     media.addEventListener?.("change", syncPlayback);
     mobile?.addEventListener?.("change", syncPlayback);
     document.addEventListener("visibilitychange", syncPlayback);
@@ -62,6 +64,7 @@ export default function AmbientVideo({ scene, enabled = true }) {
     return () => {
       viewport?.disconnect();
       theme.disconnect();
+      connection?.removeEventListener?.("change", syncPlayback);
       media.removeEventListener?.("change", syncPlayback);
       mobile?.removeEventListener?.("change", syncPlayback);
       document.removeEventListener("visibilitychange", syncPlayback);

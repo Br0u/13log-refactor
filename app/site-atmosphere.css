@@ -1,3 +1,9 @@
+/* Avoid downloading the default photo during parsing or behind a full-screen scene. */
+body.list:not(:has(main > *)),
+body.list:has(main > .site-atmosphere, main > * > .site-atmosphere) {
+  background-image: none !important;
+}
+
 .site-atmosphere {
   --atmosphere-still: var(--atmosphere-day);
   position: fixed;

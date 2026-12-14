@@ -3,6 +3,7 @@ import React from "react";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import PixelCat from "../../components/pixel-cat/PixelCat";
+import PixelCatLoader from "../../components/pixel-cat/PixelCatLoader";
 import CatGallery from "../../components/pixel-cat/CatGallery";
 import { ACTION_META, ACTIONS } from "../../lib/pixel-cat/catalog.mjs";
 import HomeAvatar from "../../app/components/HomeAvatar";
@@ -21,6 +22,19 @@ beforeEach(() => {
 afterEach(() => { cleanup(); vi.useRealTimers(); vi.unstubAllGlobals(); });
 const scene = () => <><a data-cat-logo href="/">13log</a><HomeAvatar /><PixelCat /></>;
 const advance = async ms => { await act(async () => { await vi.advanceTimersByTimeAsync(ms); }); };
+
+it("defers the cat settings request until the first summon and keeps that click", async () => {
+  const { container } = render(<><HomeAvatar /><PixelCatLoader /></>);
+  await advance(50);
+  expect(fetch).not.toHaveBeenCalled();
+  await act(async () => {
+    fireEvent.click(screen.getByRole("button", { name: "叫小猫出门" }));
+    await import("../../components/pixel-cat/PixelCat");
+  });
+  await advance(50);
+  expect(container.querySelector(".pixel-cat-layer")?.dataset.phase).toBe("entering");
+  expect(fetch).toHaveBeenCalledOnce();
+});
 
 it("summons once, returns through the home door, then stays dismissed after navigation", async () => {
   const { container, rerender } = render(scene());

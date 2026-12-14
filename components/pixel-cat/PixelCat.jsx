@@ -14,7 +14,7 @@ import { loadLife, saveLife, advanceLife, beginLife, finishLife, chooseHabit, li
 const SIZE = 96;
 const WELCOME = "喵，我出来啦。拖着我走，或点我聊聊。";
 
-export default function PixelCat() {
+export default function PixelCat({ summonOnMount = false }) {
   const pathname = usePathname();
   const [phase, setPhase] = useState("hidden");
   const [action, setAction] = useState("idle");
@@ -630,6 +630,13 @@ export default function PixelCat() {
     fetch("/api/cat", { signal: controller.signal }).then(r => r.json()).then(setSettings).catch(() => {});
     return () => controller.abort();
   }, [pathname]);
+
+  useEffect(() => {
+    // The first summon triggered the lazy import before this component could listen.
+    if (!summonOnMount || path.current !== "/") return;
+    const timer = setTimeout(() => void api.current.summon(), 0);
+    return () => clearTimeout(timer);
+  }, [summonOnMount]);
 
   useEffect(() => {
     if (phase !== "active") return;

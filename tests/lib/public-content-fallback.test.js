@@ -72,6 +72,17 @@ describe("public content database fallback", () => {
     ]);
   });
 
+  it("recognizes an unreachable database during Prisma initialization without an error code", async () => {
+    const error = Object.assign(new Error("Can't reach database server at localhost"), {
+      name: "PrismaClientInitializationError",
+    });
+    getPublishedPostsMock.mockRejectedValueOnce(error);
+    getFilePostsMock.mockReturnValueOnce([]);
+    await expect(getPublicPosts()).resolves.toEqual([]);
+    getPublishedPostsMock.mockRejectedValueOnce(new Error("Bad query"));
+    await expect(getPublicPosts()).rejects.toThrow("Bad query");
+  });
+
   it("falls back to the file post by slug when the database is unavailable", async () => {
     getPublishedPostBySlugMock.mockRejectedValueOnce(createUnavailableDbError());
     getFilePostBySlugMock.mockReturnValueOnce({

@@ -49,12 +49,30 @@ function ActiveLocationMap({
   zoom = 11.2,
 }: Omit<LocationMapProps, "viewport">) {
   const [isHovered, setIsHovered] = useState(false);
+  const [nearViewport, setNearViewport] = useState(false);
   const mapContainerRef = useRef<HTMLDivElement>(null);
   const mapInstanceRef = useRef<any>(null);
   const markerRef = useRef<any>(null);
 
   useEffect(() => {
-    if (!mapContainerRef.current || mapInstanceRef.current) return;
+    const container = mapContainerRef.current;
+    if (!container) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setNearViewport(true);
+      return;
+    }
+
+    const visibility = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      visibility.disconnect();
+      setNearViewport(true);
+    }, { rootMargin: "400px 0px" });
+    visibility.observe(container);
+    return () => visibility.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!nearViewport || !mapContainerRef.current || mapInstanceRef.current) return;
 
     let cancelled = false;
     let observer: ResizeObserver | null = null;
@@ -112,7 +130,7 @@ function ActiveLocationMap({
         mapInstanceRef.current = null;
       }
     };
-  }, []);
+  }, [nearViewport]);
 
   useEffect(() => {
     if (!mapInstanceRef.current) return;
