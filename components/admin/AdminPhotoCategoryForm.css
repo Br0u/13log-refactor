@@ -1,4 +1,11 @@
 .admin-album-page,
+.admin-album-page .admin-page__panel {
+  /* Nested auto-sized grids remeasure the photo gallery on every keystroke. */
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-album-page,
 .admin-album-page .admin-page__panel,
 .admin-album-page .admin-form,
 .admin-shell__stage:has(.album-editor) {
