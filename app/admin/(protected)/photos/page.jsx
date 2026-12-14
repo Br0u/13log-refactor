@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import AdminAutoSubmitSelect from "../../../../components/admin/AdminAutoSubmitSelect";
 import AdminPhotoCategoryForm from "../../../../components/admin/AdminPhotoCategoryForm";
+import { albumSaveError, readAlbumBasics } from "../../../../lib/admin-photo-album";
 import { requireAdminSession } from "../../../../lib/admin-session";
 import { createPhotoCategory, getPhotoCategoryById, listPhotoCategories, updatePhotoCategory } from "../../../../lib/repositories/photo-categories";
 
@@ -17,29 +18,19 @@ async function createPhotoCategoryAction(_previousState, formData) {
   "use server";
   await requireAdminSession();
 
+  const values = readAlbumBasics(formData);
+  if (values.error) return values;
+
+  let category;
   try {
-    const name = String(formData.get("name") || "").trim();
-    const slug = String(formData.get("slug") || "").trim();
-    const status = String(formData.get("status") || "DRAFT");
-
-    if (!name || !slug) {
-      return { error: "Name and slug are required." };
-    }
-
-    const category = await createPhotoCategory({
-      name,
-      slug,
-      status,
-    });
-
-    revalidatePath("/admin/photos");
-    revalidatePath("/photos");
-    redirect(`/admin/photos/${category.id}`);
+    category = await createPhotoCategory(values);
   } catch (error) {
-    return {
-      error: error instanceof Error ? error.message : "Unable to save category right now.",
-    };
+    return albumSaveError(error);
   }
+
+  revalidatePath("/admin/photos");
+  revalidatePath("/photos");
+  redirect(`/admin/photos/${category.id}`);
 }
 
 async function updatePhotoCategoryStatusAction(categoryId, formData) {
@@ -66,6 +57,7 @@ async function updatePhotoCategoryStatusAction(categoryId, formData) {
 
   revalidatePath("/admin/photos");
   revalidatePath("/photos");
+  revalidatePath(`/photos/${encodeURIComponent(category.slug)}`);
 }
 
 export default async function AdminPhotosPage() {
@@ -82,7 +74,7 @@ export default async function AdminPhotosPage() {
       </header>
       <div className="admin-page__panel admin-page__panel--stacked">
         <div className="admin-photo-layout">
-          <AdminPhotoCategoryForm action={createPhotoCategoryAction} mode="quick-create" />
+          <AdminPhotoCategoryForm action={createPhotoCategoryAction} mode="quick-create" submitLabel="创建相册" pendingLabel="正在创建…" />
         </div>
         <div className="admin-table admin-panel-table">
           <div className="admin-table__head admin-table__head--taxonomy">

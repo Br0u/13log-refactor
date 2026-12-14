@@ -3,27 +3,12 @@ import Link from "next/link";
 import AlbumImage from "./AlbumImage";
 import BlogRail from "../../components/blog/BlogRail";
 import SiteAtmosphere from "../components/SiteAtmosphere";
-import { getPhotoAlbumCopy } from "../../lib/photo-album-copy";
+import { resolveAlbumCopy } from "../../lib/photo-album-copy";
 import { getPublicPhotoAlbums } from "../../lib/public-photos";
 
 export const metadata = {
   title: "杂乱无章的册子 | 我的小小世界",
 };
-
-function resolveIndexCopy(album) {
-  const fallback = getPhotoAlbumCopy(
-    album.slug,
-    album.name,
-    album.description || "进入这一册照片，沿着留白慢慢往下看。"
-  );
-
-  return {
-    displayName: album.displayTitle || fallback.displayName,
-    coverTitleLines: album.coverTitleLines?.length ? album.coverTitleLines : fallback.coverTitleLines,
-    indexDescriptionLines: album.indexDescriptionLines?.length ? album.indexDescriptionLines : fallback.body,
-    usesFallbackTitle: !album.coverTitleLines?.length,
-  };
-}
 
 export default async function PhotosPage() {
   const albums = await getPublicPhotoAlbums();
@@ -43,45 +28,36 @@ export default async function PhotosPage() {
         </div>
 
         <div className="photo-album-grid">
-          {albums.map((album, index) => (
-            <article className="photo-album-card" key={album.id}>
-              {(() => {
-                const copy = resolveIndexCopy(album);
+          {albums.map((album, index) => {
+            const copy = resolveAlbumCopy(album);
+            const href = `/photos/${encodeURIComponent(album.slug)}`;
 
-                return (
-                  <>
-              <div className="photo-album-card__body">
-                {album.albumAnnotation ? (
-                  <p className="photo-album-card__annotation">{album.albumAnnotation}</p>
-                ) : null}
-                <h2 className="photo-album-card__title">
-                  <Link href={`/photos/${encodeURIComponent(album.slug)}`}>
-                    {copy.coverTitleLines.map((line, index) => (
-                      <span key={line}>
-                        {copy.usesFallbackTitle && index === 0 ? "「" : ""}
-                        {line}
-                        {copy.usesFallbackTitle && index === copy.coverTitleLines.length - 1 ? "」" : ""}
-                      </span>
-                    ))}
-                  </Link>
-                </h2>
-                <p className="photo-album-card__description">
-                  {copy.indexDescriptionLines.map((line) => <span key={line}>{line}</span>)}
-                </p>
-              </div>
-                    <Link className="photo-album-card__cover" href={`/photos/${encodeURIComponent(album.slug)}`}>
-                      <AlbumImage
-                        cover
-                        first={index === 0}
-                        src={album.coverImageUrl}
-                        alt={album.fallbackCoverTitle || copy.displayName}
-                      />
+            return (
+              <article className="photo-album-card" key={album.id}>
+                <div className="photo-album-card__body">
+                  {album.albumAnnotation ? (
+                    <p className="photo-album-card__annotation">{album.albumAnnotation}</p>
+                  ) : null}
+                  <h2 className="photo-album-card__title">
+                    <Link href={href}>
+                      {copy.coverTitleLines.map((line, i) => <span key={i}>{line}</span>)}
                     </Link>
-                  </>
-                );
-              })()}
-            </article>
-          ))}
+                  </h2>
+                  <p className="photo-album-card__description">
+                    {copy.indexDescriptionLines.map((line, i) => <span key={i}>{line}</span>)}
+                  </p>
+                </div>
+                <Link className="photo-album-card__cover" href={href}>
+                  <AlbumImage
+                    cover
+                    first={index === 0}
+                    src={album.coverImageUrl}
+                    alt={album.fallbackCoverTitle || copy.displayName}
+                  />
+                </Link>
+              </article>
+            );
+          })}
         </div>
 
         <section className="photo-page-note" aria-label="关于这些照片">

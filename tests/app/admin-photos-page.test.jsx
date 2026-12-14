@@ -24,6 +24,8 @@ vi.mock("../../lib/admin-session", () => ({
   requireAdminSession: requireAdminSessionMock,
 }));
 
+vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));
+
 vi.mock("../../lib/repositories/photo-categories", () => ({
   createPhotoCategory: createPhotoCategoryMock,
   getPhotoCategoryById: getPhotoCategoryByIdMock,
@@ -70,7 +72,7 @@ describe("admin photos page", () => {
     const markup = renderToStaticMarkup(await AdminPhotosPage());
 
     expect(markup).toContain("Photos");
-    expect(markup).toContain("Save category");
+    expect(markup).toContain("创建相册");
     expect(markup).toContain("Editorial");
     expect(markup).toContain("A quiet album");
     expect(markup).toContain("PUBLISHED");
@@ -85,6 +87,21 @@ describe("admin photos page", () => {
     expect(markup).not.toContain('class="admin-secondary-link">Save</button>');
     expect(markup).not.toContain("Upload photo");
     expect(markup).not.toContain("admin-photo-grid");
+  });
+
+  it("validates the URL segment and redirects to the new album after creation", async () => {
+    const form = findActionElement(await AdminPhotosPage(), (node) => node.props.mode === "quick-create");
+    const data = new FormData();
+    data.set("name", "默");
+    data.set("slug", "/photos/默");
+    expect(await form.props.action({}, data)).toMatchObject({ field: "slug" });
+    expect(createPhotoCategoryMock).not.toHaveBeenCalled();
+    data.set("slug", "默");
+    createPhotoCategoryMock.mockResolvedValueOnce(CATEGORY);
+    await expect(form.props.action({}, data)).rejects.toMatchObject({
+      digest: expect.stringContaining("/admin/photos/photo-cat-1"),
+    });
+    expect(createPhotoCategoryMock).toHaveBeenCalledWith({ name: "默", slug: "默", status: "DRAFT" });
   });
 
   it("authenticates quick-create and status mutations before photo-category access", async () => {

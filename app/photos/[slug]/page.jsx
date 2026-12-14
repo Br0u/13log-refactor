@@ -3,19 +3,10 @@ import { notFound } from "next/navigation";
 import AlbumImage from "../AlbumImage";
 import BlogRail from "../../../components/blog/BlogRail";
 import SiteAtmosphere from "../../components/SiteAtmosphere";
-import { getPhotoAlbumCopy } from "../../../lib/photo-album-copy";
+import { resolveAlbumCopy } from "../../../lib/photo-album-copy";
 import { getPublicPhotoAlbumBySlug } from "../../../lib/public-photos";
 
 const loadAlbum = cache(getPublicPhotoAlbumBySlug);
-
-function resolveAlbumCopy(album) {
-  const fallback = getPhotoAlbumCopy(album.slug, album.name, album.description);
-
-  return {
-    displayName: album.displayTitle || fallback.displayName,
-    detailDescriptionLines: album.detailDescriptionLines?.length ? album.detailDescriptionLines : fallback.body,
-  };
-}
 
 function decodeAlbumSlug(value) {
   try {
@@ -70,7 +61,7 @@ export default async function PhotoAlbumPage({ params }) {
           <h1>{copy.displayName}</h1>
           {copy.detailDescriptionLines.length ? (
             <p className="post-description photo-album-page__description">
-              {copy.detailDescriptionLines.map((line) => <span key={line}>{line}</span>)}
+              {copy.detailDescriptionLines.map((line, index) => <span key={index}>{line}</span>)}
             </p>
           ) : null}
         </header>

@@ -1,0 +1,283 @@
+.admin-album-page,
+.admin-album-page .admin-page__panel,
+.admin-album-page .admin-form,
+.admin-shell__stage:has(.album-editor) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.admin-album-page .admin-page-header {
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-album-page .admin-page__panel:has(> .album-editor) {
+  container-type: inline-size;
+}
+
+.admin-album-page .admin-page-header a {
+  font-size: 0.9rem;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+#album-photos {
+  scroll-margin-top: 20px;
+}
+
+#album-photos .admin-form,
+.album-editor--quick {
+  max-width: 48rem;
+}
+
+.album-editor {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(24px, 3vw, 52px);
+  font-size: 1rem;
+}
+
+.album-editor--quick {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.album-editor__fields,
+.album-editor__fields section,
+.album-editor__pair,
+.album-field {
+  display: grid;
+  min-width: 0;
+  gap: 14px;
+}
+
+.album-editor__fields {
+  gap: 28px;
+}
+
+.album-editor__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  color: var(--focus-ring);
+  font-size: 0.91rem;
+}
+
+.album-editor__pair {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  align-items: start;
+}
+
+.album-editor h2 {
+  font-size: 1.16rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+}
+
+.album-field {
+  gap: 5px;
+}
+
+.album-field label {
+  display: flex;
+  align-items: baseline;
+  font-size: 0.91rem;
+  font-weight: 600;
+}
+
+.album-field small,
+.album-preview__heading p,
+.album-preview__bar {
+  font-size: 0.81rem;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--secondary);
+  overflow-wrap: anywhere;
+}
+
+.album-field label small {
+  font-size: 0.73rem;
+}
+
+.album-field :is(input, textarea, select) {
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 11px;
+  font-size: 1rem;
+  line-height: 1.5;
+  scroll-margin-block: 6rem;
+}
+
+.album-field textarea {
+  resize: vertical;
+}
+
+.album-field :is(input, textarea)::placeholder {
+  color: var(--secondary);
+  opacity: 0.85;
+}
+
+.album-field [role="alert"] {
+  color: #a33a2a;
+}
+
+.dark .album-field [role="alert"] {
+  color: #ffad9f;
+}
+
+.album-editor :is(input, textarea, select):focus,
+.album-editor button:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.album-preview {
+  position: sticky;
+  top: 20px;
+  display: grid;
+  gap: 20px;
+  max-height: calc(100dvh - 40px);
+  overflow: auto;
+  padding: 4px;
+}
+
+.album-preview__heading,
+.album-preview__bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+
+.album-preview__index,
+.album-preview__detail {
+  min-width: 0;
+  padding: clamp(14px, 1.5vw, 24px);
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: var(--frame-radius);
+  overflow-wrap: anywhere;
+}
+
+.album-preview__bar {
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.album-preview__bar h3 {
+  font-size: 0.9rem;
+}
+
+.album-preview__cover {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+}
+
+.album-preview__empty {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  padding: 12px;
+  color: var(--secondary);
+  background: var(--theme);
+  border: 1px dashed var(--frame-border);
+  border-radius: var(--frame-radius);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.album-preview .photo-album-card__body {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  padding-top: 0;
+  min-width: 0;
+}
+
+.album-preview .album-preview__text {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 26px;
+  text-align: start;
+  color: var(--content);
+  border-color: var(--frame-border-active);
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.album-preview .album-preview__text:is(:hover, [data-active]) {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  outline: 1px dashed var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.album-preview .photo-album-card__annotation,
+.album-preview .album-preview__url {
+  color: var(--secondary);
+}
+
+.album-preview .album-preview__text:is(.photo-album-card__title, .photo-album-card__description, .photo-album-page__description) {
+  padding-left: 1rem;
+  font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  text-shadow: none;
+}
+
+.album-preview .photo-album-card__annotation {
+  padding-left: 1rem;
+}
+
+.album-preview .photo-album-card__title {
+  width: min(100%, 11.5rem);
+  font-size: 1.3rem;
+  line-height: 1.55;
+}
+
+.album-preview .photo-album-card__description,
+.album-preview .photo-album-page__description {
+  font-size: 1rem;
+  line-height: 1.85;
+}
+
+.album-preview .album-preview__title {
+  font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  font-size: 1.65rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+@media (max-width: 960px) {
+  .admin-shell__stage:has(.album-editor) {
+    width: 100%;
+  }
+}
+
+/* Place each preview directly above its fields when the columns no longer fit. */
+@container (width < 44rem) {
+  .album-editor {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .album-editor__fields,
+  .album-preview {
+    display: contents;
+  }
+
+  .album-preview__heading { order: 1; }
+  .album-preview__index { order: 2; }
+  .album-editor__index { order: 3; }
+  .album-preview__detail { order: 4; }
+  .album-editor__detail { order: 5; }
+  .album-editor__publish { order: 6; }
+}
+
+@container (width < 17rem) {
+  .album-preview__cover {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
