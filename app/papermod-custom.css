@@ -1465,8 +1465,7 @@ body.dark.list:has(.profile--atmosphere) .home-depth-background::after {
   width: min(21.5rem, 80vw);
   aspect-ratio: 1;
   margin-bottom: 0;
-  background-image: url("/images/home/avatar-cats-ink-v2.png");
-  background-image: image-set(url("/images/home/avatar-cats-ascii-day.webp") type("image/webp"), url("/images/home/avatar-cats-ink-v2.png") type("image/png"));
+  background-image: var(--avatar-day);
   background-position: center;
   background-repeat: no-repeat;
   background-size: contain;
@@ -1475,8 +1474,17 @@ body.dark.list:has(.profile--atmosphere) .home-depth-background::after {
 }
 
 body.dark.list:has(.profile--atmosphere) .profile-avatar {
-  background-image: url("/images/home/avatar-cats-ink-night-v2.png");
-  background-image: image-set(url("/images/home/avatar-cats-ascii-night.webp") type("image/webp"), url("/images/home/avatar-cats-ink-night-v2.png") type("image/png"));
+  background-image: var(--avatar-night);
+}
+
+@media (min-resolution: 2.1dppx), (min-width: 481px) and (min-resolution: 1.25dppx) {
+  .profile-avatar {
+    background-image: var(--avatar-day-hd);
+  }
+
+  body.dark.list:has(.profile--atmosphere) .profile-avatar {
+    background-image: var(--avatar-night-hd);
+  }
 }
 
 @media (max-width: 768px) {

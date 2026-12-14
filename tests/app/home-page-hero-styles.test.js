@@ -13,10 +13,10 @@ describe("home page hero styles", () => {
     const stylesheet = fs.readFileSync(path.join(process.cwd(), "app/papermod-custom.css"), "utf8");
 
     expect(stylesheet).toMatch(/\.main \.profile\.profile--atmosphere \.profile_inner\s*\{[^}]*gap:\s*0\.36rem;/s);
-    expect(stylesheet).toMatch(/\.profile-avatar\s*\{[^}]*width:\s*min\(21\.5rem,\s*80vw\);[^}]*aspect-ratio:\s*1;[^}]*margin-bottom:\s*0;[^}]*background-image:\s*url\("\/images\/home\/avatar-cats-ink-v2\.png"\);/s);
-    expect(stylesheet).toMatch(/body\.dark\.list:has\(\.profile--atmosphere\)\s+\.profile-avatar\s*\{[^}]*background-image:\s*url\("\/images\/home\/avatar-cats-ink-night-v2\.png"\);/s);
-    expect(stylesheet).toMatch(/\.profile-avatar\s*\{[^}]*image-set\(url\("\/images\/home\/avatar-cats-ascii-day\.webp"\)/s);
-    expect(stylesheet).toMatch(/body\.dark\.list:has\(\.profile--atmosphere\)\s+\.profile-avatar\s*\{[^}]*image-set\(url\("\/images\/home\/avatar-cats-ascii-night\.webp"\)/s);
+    expect(stylesheet).toMatch(/\.profile-avatar\s*\{[^}]*width:\s*min\(21\.5rem,\s*80vw\);[^}]*aspect-ratio:\s*1;[^}]*margin-bottom:\s*0;[^}]*background-image:\s*var\(--avatar-day\);/s);
+    expect(stylesheet).toMatch(/body\.dark\.list:has\(\.profile--atmosphere\)\s+\.profile-avatar\s*\{[^}]*background-image:\s*var\(--avatar-night\);/s);
+    expect(stylesheet).toContain("background-image: var(--avatar-day-hd)");
+    expect(stylesheet).toContain("background-image: var(--avatar-night-hd)");
     expect(stylesheet).toMatch(/@media\s*\(max-width:\s*480px\)[\s\S]*\.profile-avatar\s*\{[^}]*width:\s*min\(14\.6rem,\s*70vw\);/s);
     expect(stylesheet).not.toContain("profile-avatar-scene");
     expect(stylesheet).not.toContain("profile-avatar-layer");
