@@ -92,6 +92,7 @@ describe("mobile surface styles", () => {
     expect(stylesheet).toMatch(/body\.dark:has\(\.blog-layout--posts-index\)\s+\.blog-rail__brand-home\s*\{[^}]*width:\s*100%;[^}]*min-height:\s*0;/s);
     expect(stylesheet).toMatch(/body\.dark:has\(\.blog-layout--posts-index\)\s+\.blog-rail__section--intro\s*\{[^}]*position:\s*relative;[^}]*min-width:\s*0;[^}]*width:\s*100%;/s);
     expect(stylesheet).toMatch(/@media\s*\(max-width:\s*540px\)\s*\{[\s\S]*body:has\(\.blog-layout--posts-index\)\s+\.blog-rail,[\s\S]*body\.dark:has\(\.blog-layout--posts-index\)\s+\.blog-rail\s*\{[^}]*grid-template-columns:\s*1fr;[^}]*min-height:\s*0;/s);
+    expect(stylesheet).toMatch(/\.posts-filter__toggle\[aria-expanded="false"\] \+ \.posts-filter__extra\s*\{[^}]*display:\s*none;/);
     expect(stylesheet).toMatch(/body\.dark:has\(\.blog-layout--posts-index\)\s+\.blog-rail__intro-text\s*\{[^}]*font-size:\s*clamp\(0\.78rem,\s*1\.8vw,\s*0\.94rem\);[^}]*overflow-wrap:\s*anywhere;/s);
     expect(stylesheet).toMatch(/body\.dark:has\(\.blog-layout--posts-index\)\s+\.blog-rail__intro-text\s+span\s*\{[^}]*display:\s*block;[^}]*white-space:\s*normal;/s);
     expect(stylesheet).toMatch(/@media\s*\(max-width:\s*720px\)\s*\{[\s\S]*body\.dark:has\(\.blog-layout--posts-index\)\s+\.posts-masonry--posts-list\s+\.post-preview-card--post,[\s\S]*\.post-preview-card__micro-surface\s*\{[^}]*backdrop-filter:\s*blur\(10px\);/s);

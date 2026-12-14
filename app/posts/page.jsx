@@ -1,5 +1,5 @@
 import React from "react";
-import Link from "next/link";
+import PostsFilter from "../../components/blog/PostsFilter";
 import { collectFilterCounts } from "../../lib/content";
 import PostsTimeline from "../../components/blog/PostsTimeline";
 import BlogRail from "../../components/blog/BlogRail";
@@ -11,31 +11,6 @@ export const dynamic = "force-dynamic";
 export const metadata = {
   title: "Posts | 我的小小世界",
 };
-
-function renderHeader(tags, activeTag) {
-  if (tags.length === 0) return null;
-  return (
-    <div className="posts-filter">
-      <Link
-        className={`posts-filter__chip${!activeTag ? " is-active" : ""}`}
-        href="/posts"
-        aria-current={!activeTag ? "page" : undefined}
-      >
-        /全部
-      </Link>
-      {tags.map((item) => (
-        <Link
-          key={item.tag}
-          className={`posts-filter__chip${activeTag === item.tag ? " is-active" : ""}`}
-          href={`/posts?tag=${encodeURIComponent(item.tag)}`}
-          aria-current={activeTag === item.tag ? "page" : undefined}
-        >
-          /{item.tag}
-        </Link>
-      ))}
-    </div>
-  );
-}
 
 export default async function PostsPage({ searchParams }) {
   const sp = await searchParams;
@@ -70,7 +45,7 @@ export default async function PostsPage({ searchParams }) {
       <section className="blog-layout__main">
         <header className="page-header">
           <h1>Posts</h1>
-          {renderHeader(tags, activeTag)}
+          <PostsFilter key={activeTag} tags={tags} activeTag={activeTag} />
         </header>
 
         <PostsTimeline entries={posts} layout="posts-list" initialVisibleCount={6} />

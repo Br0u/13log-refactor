@@ -84,8 +84,15 @@ export default async function PostDetailPage({ params }) {
     getPublicPosts(),
     post.id ? getApprovedCommentsBySlug(post.slug) : [],
   ]);
-  const html = withHeadingAnchors(removeDuplicateTitleH1(renderedHtml, post.title));
-  const tocHtml = buildTocHtml(html);
+  const anchored = withHeadingAnchors(removeDuplicateTitleH1(renderedHtml, post.title));
+  // Keep the original TOC depth and anchor IDs when nesting a Markdown outline under the page title.
+  const tocHtml = buildTocHtml(anchored);
+  const html = /<h1\b/i.test(anchored)
+    ? anchored.replace(/<h([1-5])(\b[^>]*)>([\s\S]*?)<\/h\1>/gi, (_, level, attrs, body) => {
+        const nested = Number(level) + 1;
+        return `<h${nested}${attrs}>${body}</h${nested}>`;
+      })
+    : anchored;
   const relatedPosts = pickRelatedPosts(post, posts);
 
   return (
