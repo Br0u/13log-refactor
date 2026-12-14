@@ -12,6 +12,33 @@ const preview = (label) => screen.getByRole("button", { name: `编辑${label}` }
 const fill = (el, value) => fireEvent.change(el, { target: { value } });
 
 describe("album editor", () => {
+  it("keeps unconfirmed IME input in the field and previews only committed text", () => {
+    const { container } = render(<AdminPhotoCategoryForm initialValue={{ ...album, indexDescription: "清晨" }} />);
+    const field = input("列表简介");
+    const description = preview("列表简介");
+    fireEvent.compositionStart(field);
+    for (const draft of ["清晨h", "清晨he", "清晨hebian"]) {
+      fireEvent.input(field, { target: { value: draft }, isComposing: true });
+      expect(field.value).toBe(draft);
+      expect(description.textContent).toBe("清晨");
+    }
+    fireEvent.compositionEnd(field, { target: { value: "清晨河边" } });
+    expect(description.textContent).toBe("清晨河边");
+    expect(new FormData(container.querySelector("form")).get("indexDescription")).toBe("清晨河边");
+    fill(field, "清晨河边。");
+    expect(description.textContent).toBe("清晨河边。");
+  });
+
+  it("leaves the default date order blank and shows a saved manual order", () => {
+    const { unmount } = render(<AdminPhotoCategoryForm initialValue={{ ...album, sortOrder: 0 }} />);
+    const sort = screen.getByRole("spinbutton", { name: "相册排序" });
+    expect(sort.value).toBe("");
+    expect(sort.placeholder).toContain("最新创建");
+    unmount();
+    render(<AdminPhotoCategoryForm initialValue={{ ...album, sortOrder: -2 }} />);
+    expect(screen.getByRole("spinbutton", { name: "相册排序" }).value).toBe("-2");
+  });
+
   it("shows defaults without filling optional inputs, then updates independent titles and descriptions", () => {
     render(<AdminPhotoCategoryForm initialValue={album} />);
     expect(input("封面标题").value).toBe("");

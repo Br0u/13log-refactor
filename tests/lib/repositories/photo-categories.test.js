@@ -68,19 +68,18 @@ describe("photo category repository", () => {
     expect(category.id).toBe("photo-category-1");
   });
 
-  it("lists photo categories by sort order and then name", async () => {
+  it.each([undefined, { status: "PUBLISHED" }])("orders albums by manual rank, newest creation, then name for %j", async (filters) => {
     findManyMock.mockResolvedValue([
       { id: "photo-category-1", name: "Travel", slug: "travel" },
     ]);
 
-    const categories = await listPhotoCategories({ status: "PUBLISHED" });
+    const categories = await listPhotoCategories(filters);
 
     expect(findManyMock).toHaveBeenCalledWith({
-      where: {
-        status: "PUBLISHED",
-      },
+      where: filters,
       orderBy: [
         { sortOrder: "asc" },
+        { createdAt: "desc" },
         { name: "asc" },
       ],
     });

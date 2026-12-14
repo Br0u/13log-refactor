@@ -28,8 +28,30 @@ function initialFields(album) {
     indexDescription: album?.indexDescription || "",
     detailDescription: album?.detailDescription || "",
     status: album?.status || "DRAFT",
-    sortOrder: album?.sortOrder ?? 0,
+    sortOrder: album?.sortOrder || "",
   };
+}
+
+function AlbumInput({ rows, value, onChange, ...props }) {
+  const Control = rows ? "textarea" : "input";
+  // Keep IME candidates local so that only confirmed text updates the preview.
+  const [draft, setDraft] = useState(null);
+  return (
+    <Control
+      {...props}
+      rows={rows}
+      value={draft ?? value}
+      onCompositionStart={(event) => setDraft(event.currentTarget.value)}
+      onCompositionEnd={(event) => {
+        setDraft(null);
+        onChange(event);
+      }}
+      onChange={(event) => {
+        if (draft !== null || event.nativeEvent.isComposing) setDraft(event.currentTarget.value);
+        else onChange(event);
+      }}
+    />
+  );
 }
 
 function AlbumPreview({ values, coverImageUrl, active, preset, copy }) {
@@ -155,11 +177,10 @@ export default function AdminPhotoCategoryForm({
   function field(name, label, { hint, rows, ...props } = {}) {
     const id = `${prefix}-${name}`;
     const error = currentState?.field === name && currentState.error;
-    const Control = rows ? "textarea" : "input";
     return (
       <div className="album-field">
         <label htmlFor={id}>{label}{props.required && <small>必填</small>}</label>
-        <Control
+        <AlbumInput
           id={id}
           name={name}
           value={values[name]}
@@ -252,7 +273,8 @@ export default function AdminPhotoCategoryForm({
             </div>
             {!isQuickCreate && field("sortOrder", "相册排序", {
               type: "number", step: 1, min: -2147483648, max: 2147483647,
-              hint: "数字越小越靠前，留空按 0 排序。",
+              placeholder: "最新创建的在前",
+              hint: "数字越小越靠前。留空按 0 处理，同值时新建的相册在前。",
             })}
           </div>
           {currentState?.error && !currentState.field ? <p className="admin-form-notice" role="alert">{currentState.error}</p> : null}
