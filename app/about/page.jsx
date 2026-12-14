@@ -37,7 +37,6 @@ export default async function AboutPage() {
     <section className={styles.note} aria-label="关于 Brou">
       <SiteAtmosphere scene="about" />
       <AboutInkProgress />
-      <noscript><style>{`.${styles.scrollTrack}{height:auto;margin-bottom:60px}.${styles.scrollStage}{position:static;height:auto}.${styles.paper}{clip-path:none!important}.${styles.bottomRod}{top:100%!important}.${styles.paperEdge},.${styles.scrollFrame}::before{display:none!important}`}</style></noscript>
       <div className={styles.opening}>
         <header className={styles.intro}>
           <div className={styles.identity}>
@@ -51,8 +50,11 @@ export default async function AboutPage() {
 
         <AboutScroll>
           <div className={styles.inscription}>
-            <p><span>竹影潭下绿</span><span>荷花镜里香</span></p>
-            <span className={styles.smallSeal} aria-hidden="true">小记</span>
+            <p>
+              <span>竹影潭下绿</span>
+              <span>荷花镜里香</span>
+              <span className={styles.smallSeal} aria-hidden="true">小记</span>
+            </p>
           </div>
         </AboutScroll>
       </div>

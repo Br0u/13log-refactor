@@ -36,44 +36,174 @@
 .identity h1 span { color: var(--accent); }
 .authorNote { display: flex; align-items: center; gap: 16px; }
 .authorNote img { width: 36px; height: 44px; object-fit: cover; filter: saturate(.5); border-radius: 1px; }
-.authorNote p { color: var(--muted); font-size: 12px; line-height: 2; margin: 0; }
-.scrollTrack { --scroll-height: clamp(500px, 64svh, 640px); position: relative; height: calc(var(--scroll-height) + 56px); width: 100%; max-width: 420px; margin-inline: auto 0; }
-.scrollStage { padding: 16px; }
-.scrollFrame {
-  --unroll: 0;
-  --visible-scroll: calc(.83 + .17 * var(--unroll));
-  --paper-edge: calc(44px + (100% - 44px) * var(--visible-scroll));
-  position: relative;
+.authorNote p { color: var(--muted); font-size: 14px; line-height: 1.8; margin: 0; }
+.scrollTrack {
+  --silk: #ccd4c9;
+  --fillet: #edeadb99;
+  --cord: #817c70;
+  --lotus: url("/images/about/materials/lotus-day.webp");
+  width: min(100%, clamp(320px, 46svh, 418px));
+  padding: 0 20px 16px;
+  margin-inline: auto;
+}
+:global(.dark) .scrollTrack {
+  --silk: #414f48;
+  --fillet: #bebaa34d;
+  --cord: #979282;
+  --lotus: url("/images/about/materials/lotus-night.webp");
+}
+.cord {
+  display: block;
   width: 100%;
-  height: var(--scroll-height);
+  height: auto;
+  color: var(--cord);
+  filter: saturate(.45) drop-shadow(1px 1px 1px #21170626);
+  opacity: .8;
 }
-.scrollFrame::before { content: ""; position: absolute; inset: 0 -2px auto; height: 44px; border-radius: 5px / 18px; background: linear-gradient(#343e3433, #ffffff66 24%, transparent 48%, #343e344d), url("/images/about/materials/jacquard.webp") center / 240px, var(--mount); background-blend-mode: normal, multiply; box-shadow: 0 14px 18px -12px #29261e65, inset 0 0 0 1px #796e5330; opacity: calc(1 - var(--unroll)); z-index: 2; pointer-events: none; }
-.paper { --sheet-top: 58px; --sheet-inline: 24px; --sheet-bottom: 38px; position: relative; isolation: isolate; height: 100%; clip-path: inset(0 0 calc(100% - var(--paper-edge)) 0); background: url("/images/about/materials/jacquard.webp") center / 240px, var(--mount); background-blend-mode: multiply; border-inline: 1px solid var(--rule); box-shadow: inset 4px 0 7px -5px #ffffff80, inset -3px 0 7px -4px #34403366; }
-.paper::after { content: ""; position: absolute; inset: var(--sheet-top) var(--sheet-inline) var(--sheet-bottom); background: url("/images/about/materials/paper.webp") center / 400px, var(--sheet); background-blend-mode: multiply; box-shadow: 0 0 0 1px #52604c26, 0 2px 3px #3440331a; z-index: -2; }
-.paper::before { content: ""; position: absolute; inset: var(--sheet-top) var(--sheet-inline) var(--sheet-bottom); z-index: -1; pointer-events: none; background: url("/images/backgrounds/about-ink-bg.webp") center bottom / cover no-repeat; opacity: .22; }
-:global(.dark) .paper::before { background-image: url("/images/backgrounds/about-night-ink-bg.webp"); }
-.paper :global(.site-atmosphere--scroll) {
+.scrollFrame {
+  /* Leave a little of the lower silk wound around the spindle until the first scroll. */
+  --wound: calc((1 - var(--unroll, 1)) * 4%);
+  --wood: linear-gradient(#625d52de, #b9b09edb 22%, #8c8577df 49%, #565348e6 94%, #736956dc),
+    url("/images/about/materials/wood.webp") center / 300px;
+  position: relative;
+  aspect-ratio: 1 / 1.62;
+  filter: drop-shadow(0 2px 2px #20180d14) drop-shadow(3px 9px 10px #1a291f1c);
+}
+.batten, .spindle {
   position: absolute;
-  inset: var(--sheet-top) var(--sheet-inline) var(--sheet-bottom);
-  width: calc(100% - 2 * var(--sheet-inline));
-  height: calc(100% - var(--sheet-top) - var(--sheet-bottom));
+  background: var(--wood);
+  border-radius: 2px;
+  box-shadow: inset 0 1px #ede3ca55, 0 2px 3px #170f0926;
 }
-.topRod, .bottomRod { position: absolute; left: -12px; right: -12px; z-index: 1; height: 10px; border-radius: 3px; background: linear-gradient(#1d130e88, #fff0bc3b 28%, transparent 42%, #20130bc9), url("/images/about/materials/wood.webp") center / 320px; box-shadow: 0 3px 4px #24180e30; }
-.topRod { top: -5px; }
-.bottomRod { top: var(--paper-edge); height: 22px; transform: translateY(-50%); box-shadow: 1px 9px 12px -5px #211b154d; }
-.topRod::before, .topRod::after, .bottomRod::before, .bottomRod::after { content: ""; position: absolute; inset-block: -2px; width: 12px; border-radius: 35% / 20%; background: linear-gradient(90deg, #27251f, #696453 34%, #302c23 65%, #1d1b16); box-shadow: inset 0 1px 1px #e8d6a54d, 1px 2px 2px #25221833; }
-.topRod::before, .bottomRod::before { left: -4px; }
-.topRod::after, .bottomRod::after { right: -4px; }
-.topRod::before, .topRod::after { width: 7px; }
-.paperEdge { position: absolute; inset-inline: 0; top: var(--paper-edge); height: 30px; transform: translateY(-100%); opacity: calc(.65 - var(--unroll) * .5); background: linear-gradient(transparent, #3c382c50); pointer-events: none; }
-.scrollTrack[data-scroll-static] .paper { clip-path: none; }
-.scrollTrack[data-scroll-static] .bottomRod { top: 100%; }
-.scrollTrack[data-scroll-static] .paperEdge, .scrollTrack[data-scroll-static] .scrollFrame::before { display: none; }
-.inscription { position: relative; display: flex; align-items: center; justify-content: center; height: 100%; padding: 62px 42px 124px; }
-.inscription p { display: flex; flex-direction: row-reverse; align-items: flex-start; gap: clamp(24px, 3.6vw, 52px); font: 400 clamp(36px, 3.9vw, 52px)/1.35 "Ma Shan Zheng", "STKaiti", "KaiTi", cursive; letter-spacing: .13em; margin: 0; }
-.inscription p span { writing-mode: vertical-rl; text-orientation: upright; }
-.inscription p span + span { margin-top: 1.1em; }
-.smallSeal { position: absolute; left: calc(50% - 70px); bottom: 21%; display: grid; place-items: center; width: 19px; height: 33px; writing-mode: vertical-rl; text-orientation: upright; white-space: nowrap; font: 12px/1.1 "Ma Shan Zheng", "STKaiti", serif; letter-spacing: .12em; color: var(--sheet); background: var(--accent); outline: 1px solid color-mix(in srgb, var(--sheet) 50%, transparent); outline-offset: -3px; }
+:global(.dark) .batten, :global(.dark) .spindle { filter: brightness(.7); }
+.batten {
+  z-index: 1;
+  inset: -4px -5px auto;
+  height: 8px;
+}
+.batten::before, .batten::after {
+  content: "";
+  position: absolute;
+  inset-block: -3px -2px;
+  width: 8px;
+  border-radius: 45% 45% 2px 2px;
+  border: 1px solid #776f5c;
+  background: linear-gradient(#82755e, #ded6bc 34%, #aaa086 75%, #635c4e);
+}
+.batten::before { left: 13.75%; }
+.batten::after { right: 13.75%; }
+.silk {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 var(--wound));
+  background:
+    linear-gradient(90deg, #ffffff20, transparent 3% 97%, #141e1a33),
+    url("/images/about/materials/jacquard.webp") center / 148px, var(--silk);
+  background-blend-mode: normal, multiply;
+  box-shadow: inset 0 6px 10px -6px #131e1c66, inset 0 0 0 1px #1a25241a;
+}
+.silk::before, .silk::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  height: 9%;
+  width: 3.4%;
+  background: linear-gradient(90deg, #dfd9bc55, #f3f1e12b 15% 85%, #dfd9bc55);
+}
+.silk::before { left: 12%; }
+.silk::after { right: 12%; }
+.painting {
+  position: absolute;
+  isolation: isolate;
+  container-type: inline-size;
+  inset: 9% 6% auto;
+  aspect-ratio: 2 / 3;
+  color: var(--muted);
+  background: var(--sheet);
+  box-shadow: 0 0 0 1px #34260d30, 0 0 0 2px var(--fillet);
+  outline: 1px solid var(--fillet);
+  outline-offset: 5px;
+}
+/* Keep the ink wash independent of the verse and seal. */
+.painting::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: var(--lotus) center / cover;
+  filter: saturate(.48);
+  opacity: .64;
+}
+.painting :global(.site-atmosphere--scroll) {
+  position: absolute;
+  mix-blend-mode: multiply;
+  opacity: .1;
+  mask-image: linear-gradient(transparent 72%, black);
+}
+:global(.dark) .painting :global(.site-atmosphere--scroll) { mix-blend-mode: screen; }
+.roller {
+  position: absolute;
+  inset: 0;
+  transform: translateY(calc(-1 * var(--wound)));
+  pointer-events: none;
+  background: linear-gradient(transparent 96%, #131d182e);
+}
+.spindle {
+  inset: auto -10px 0;
+  height: 15px;
+  transform: translateY(50%);
+}
+.spindle::before, .spindle::after {
+  content: "";
+  position: absolute;
+  inset-block: -2px;
+  width: 15px;
+  border-radius: 4px 1px 1px 4px;
+  background:
+    linear-gradient(90deg, #28362a33, transparent 24% 62%, #736956 63% 70%, #cdc2a6 70% 81%, #756d5b 81% 91%, #cdc2a6 91%),
+    linear-gradient(#828776, #e4e3d6 25%, #b6bcae 60%, #787c6c);
+  box-shadow: 0 1px 2px #201a1144;
+}
+.spindle::before { left: -8px; }
+.spindle::after { right: -8px; transform: scaleX(-1); }
+.inscription p {
+  position: absolute;
+  inset: 8% 24% auto 31%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  place-items: start center;
+  row-gap: .32em;
+  margin: 0;
+  font: 400 11.6cqw/1 "Ma Shan Zheng", "STKaiti", "KaiTi", cursive;
+  letter-spacing: .11em;
+}
+.inscription span { writing-mode: vertical-rl; text-orientation: upright; white-space: nowrap; }
+.inscription span:first-child { grid-area: 1 / 2; }
+.inscription span:nth-child(2) { grid-area: 1 / 1; margin-top: .9em; }
+.smallSeal {
+  grid-area: 2 / 1;
+  display: grid;
+  place-items: center;
+  width: 1.6em;
+  height: 2.72em;
+  font-size: max(10px, 4cqw);
+  letter-spacing: .06em;
+  color: #faf4ea;
+  background: #975d52;
+  outline: 1px solid #e4ccba;
+  outline-offset: -2px;
+  border-radius: 2px 1px 3px 1px;
+  transform: rotate(-3deg);
+}
+@media screen and (prefers-reduced-motion: no-preference) and (min-height: 501px) {
+  .scrollTrack:not([data-scroll-static]) .silk,
+  .scrollTrack:not([data-scroll-static]) .roller {
+    animation: unfurl 1.25s cubic-bezier(.3, .05, .16, 1) backwards;
+  }
+  .scrollTrack:not([data-scroll-static]) .roller { animation-name: lowerSpindle; }
+}
+@keyframes unfurl { from { clip-path: inset(0 0 91%); } }
+@keyframes lowerSpindle { from { transform: translateY(-91%); } }
 .body { position: relative; isolation: isolate; display: grid; gap: var(--chapter-gap); max-inline-size: var(--page-width); margin-inline: auto; scroll-margin-top: 40px; }
 .body::before {
   --paper-edge: clamp(8px, 1.25vw, 24px);
@@ -149,9 +279,6 @@
 @media (max-width: 900px) {
   .opening { gap: 36px; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
   .identity h1 { font-size: 68px; }
-  .scrollTrack { --scroll-height: clamp(460px, 64svh, 580px); }
-  .paper { --sheet-inline: 22px; }
-  .inscription { padding-inline: 28px; }
   .inkProgress { left: 4px; width: 8px; }
 }
 @media (max-width: 600px) {
@@ -164,13 +291,7 @@
   .identity h1 { font-size: clamp(58px, 17vw, 70px); }
   .authorNote { gap: 12px; }
   .authorNote img { width: 30px; height: 38px; }
-  .scrollTrack { --scroll-height: clamp(390px, 60svh, 490px); height: calc(var(--scroll-height) + 42px); max-width: 340px; margin-inline: auto; }
-  .scrollStage { padding: 14px 10px; }
-  .paper { --sheet-top: 44px; --sheet-inline: 18px; --sheet-bottom: 34px; }
-  .inscription { padding: 44px 22px 102px; }
-  .inscription p { font-size: clamp(29px, 9vw, 41px); gap: 22px; }
-  .smallSeal { left: calc(50% - 52px); width: 17px; height: 30px; font-size: 11px; }
-  .topRod, .bottomRod { left: -4px; right: -4px; }
+  .scrollTrack { width: min(100%, clamp(286px, 37svh, 340px)); }
   .prose { font-size: 16px; }
   .prose h2, .location h2 { font-size: 26px; }
   .photo { flex-basis: var(--photo-half); }
@@ -178,21 +299,14 @@
   .inkProgress { left: 2px; width: 5px; height: 120px; opacity: .5; }
 }
 @media (prefers-reduced-motion: reduce), (max-height: 500px) {
-  .scrollTrack { height: auto; margin-bottom: 48px; }
-  .scrollStage { position: relative; top: auto; }
-  .paper { clip-path: none !important; }
-  .bottomRod { top: 100% !important; }
-  .paperEdge, .scrollFrame::before { display: none; }
+  .scrollFrame { --wound: 0%; }
   .hangingFrame { transform: none !important; }
 }
 @media print {
   .opening { display: block; }
   .intro { position: static; }
-  .scrollTrack { height: auto; }
-  .scrollStage { position: static; }
-  .paper { clip-path: none !important; }
-  .bottomRod { top: 100% !important; }
-  .paperEdge, .scrollFrame::before, .inkProgress, .body::before { display: none; }
+  .scrollFrame { --wound: 0%; }
+  .inkProgress, .body::before { display: none; }
 }
 
 .inkNode { position: absolute; left: 50%; width: 0; height: 0; }
