@@ -7,7 +7,7 @@ const {
   requireAdminSessionMock,
   formDataGetMock,
   getPhotoCategoryByIdMock,
-  listPhotoCategoriesMock,
+  revalidatePathMock,
   updatePhotoCategoryMock,
   listAdminPhotosMock,
 } = vi.hoisted(() => ({
@@ -15,7 +15,7 @@ const {
   requireAdminSessionMock: vi.fn(),
   formDataGetMock: vi.fn(),
   getPhotoCategoryByIdMock: vi.fn(),
-  listPhotoCategoriesMock: vi.fn(),
+  revalidatePathMock: vi.fn(),
   updatePhotoCategoryMock: vi.fn(),
   listAdminPhotosMock: vi.fn(),
 }));
@@ -23,6 +23,8 @@ const {
 vi.mock("../../lib/admin-session", () => ({
   requireAdminSession: requireAdminSessionMock,
 }));
+
+vi.mock("next/cache", () => ({ revalidatePath: revalidatePathMock }));
 
 vi.mock("next/navigation", async () => {
   const actual = await vi.importActual("next/navigation");
@@ -36,7 +38,6 @@ vi.mock("next/navigation", async () => {
 
 vi.mock("../../lib/repositories/photo-categories", () => ({
   getPhotoCategoryById: getPhotoCategoryByIdMock,
-  listPhotoCategories: listPhotoCategoriesMock,
   updatePhotoCategory: updatePhotoCategoryMock,
 }));
 
@@ -62,7 +63,7 @@ function findAlbumUpdateForm(node) {
   if (!React.isValidElement(node)) {
     return null;
   }
-  if (typeof node.props.action === "function" && node.props.submitLabel === "Update album") {
+  if (typeof node.props.action === "function" && node.props.initialValue?.id === CATEGORY.id) {
     return node;
   }
 
@@ -79,13 +80,6 @@ describe("admin photo album page", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     getPhotoCategoryByIdMock.mockResolvedValue(CATEGORY);
-    listPhotoCategoriesMock.mockResolvedValue([
-      {
-        id: "photo-cat-1",
-        name: "Editorial",
-        slug: "editorial",
-      },
-    ]);
     listAdminPhotosMock.mockImplementation(async ({ categoryId }) => [
       {
         id: "photo-1",
@@ -127,7 +121,7 @@ describe("admin photo album page", () => {
     expect(markup).toContain("Delete photo");
   });
 
-  it("falls back to legacy album copy when the database fields are still empty", async () => {
+  it("previews legacy copy without saving placeholder text as custom copy", async () => {
     getPhotoCategoryByIdMock.mockResolvedValueOnce({
       id: "photo-cat-1",
       name: "Car",
@@ -144,8 +138,55 @@ describe("admin photo album page", () => {
       params: Promise.resolve({ id: "photo-cat-1" }),
     }));
 
-    expect(markup).toContain('value="世界は　ただ通り過ぎていく"');
-    expect(markup).toContain(">車窗之外，世界剛好經過。\n沒有停留，也沒有帶走什麼。</textarea>");
+    expect(markup).toContain('placeholder="世界は　ただ通り過ぎていく"');
+    expect(markup).toContain('name="displayTitle" value=""');
+    expect(markup).toContain("<span>「世界は　ただ通り過ぎていく」</span>");
+    expect(markup).toContain("<span>車窗之外，世界剛好經過。</span><span>沒有停留，也沒有帶走什麼。</span>");
+    expect(markup).not.toContain(">車窗之外，世界剛好經過。\n沒有停留，也沒有帶走什麼。</textarea>");
+  });
+
+  it("previews the public cover even if admin photos arrive newest first", async () => {
+    listAdminPhotosMock.mockResolvedValueOnce([
+      { imageUrl: "/latest.jpg", sortOrder: 1, publishedAt: "2026-04-02" },
+      { imageUrl: "/first.jpg", sortOrder: 1, publishedAt: "2026-04-01" },
+    ]);
+    const form = findAlbumUpdateForm(await AdminPhotoAlbumPage({ params: { id: CATEGORY.id } }));
+    expect(form.props.coverImageUrl).toBe("/first.jpg");
+  });
+
+  it("trims custom fields, invalidates both URLs on rename and lets Next redirect", async () => {
+    const form = findAlbumUpdateForm(await AdminPhotoAlbumPage({ params: { id: CATEGORY.id } }));
+    const data = new FormData();
+    data.set("name", " 默 ");
+    data.set("slug", "ottawa");
+    data.set("coverTitle", " 雪后\n清晨 ");
+    data.set("indexDescription", "  ");
+    data.set("status", "PUBLISHED");
+    data.set("sortOrder", "-2");
+    await expect(form.props.action({}, data)).rejects.toMatchObject({
+      digest: expect.stringContaining("/admin/photos/photo-cat-1?updated=1"),
+    });
+    expect(updatePhotoCategoryMock).toHaveBeenCalledWith(CATEGORY.id, {
+      name: "默", slug: "ottawa", description: "", albumAnnotation: "",
+      displayTitle: "", coverTitle: "雪后\n清晨", indexDescription: "",
+      detailDescription: "", status: "PUBLISHED", sortOrder: -2,
+    });
+    expect(revalidatePathMock).toHaveBeenCalledWith("/photos/editorial");
+    expect(revalidatePathMock).toHaveBeenCalledWith("/photos/ottawa");
+  });
+
+  it("reports invalid sort order and duplicate slugs at the relevant fields", async () => {
+    const form = findAlbumUpdateForm(await AdminPhotoAlbumPage({ params: { id: CATEGORY.id } }));
+    const data = new FormData();
+    data.set("name", "默");
+    data.set("slug", "默");
+    data.set("sortOrder", "1.5");
+    expect(await form.props.action({}, data)).toMatchObject({ field: "sortOrder" });
+    expect(updatePhotoCategoryMock).not.toHaveBeenCalled();
+    data.set("sortOrder", "1");
+    updatePhotoCategoryMock.mockRejectedValueOnce({ code: "P2002", meta: { target: ["slug"] } });
+    expect(await form.props.action({}, data)).toMatchObject({ field: "slug", error: expect.stringContaining("已被") });
+    expect(revalidatePathMock).not.toHaveBeenCalled();
   });
 
   it("authenticates album updates before parsing or repository writes", async () => {

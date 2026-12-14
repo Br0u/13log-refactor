@@ -7,31 +7,12 @@ import AdminConfirmSubmitButton from "../../../../../components/admin/AdminConfi
 import AdminPhotoCategoryForm from "../../../../../components/admin/AdminPhotoCategoryForm";
 import AdminPhotoForm from "../../../../../components/admin/AdminPhotoForm";
 import { requireAdminSession } from "../../../../../lib/admin-session";
-import { getPhotoAlbumCopy } from "../../../../../lib/photo-album-copy";
-import { getPhotoCategoryById, listPhotoCategories, updatePhotoCategory } from "../../../../../lib/repositories/photo-categories";
+import { albumSaveError, readAlbumBasics } from "../../../../../lib/admin-photo-album";
+import { sortPhotos } from "../../../../../lib/public-photos";
+import { getPhotoCategoryById, updatePhotoCategory } from "../../../../../lib/repositories/photo-categories";
 import { listAdminPhotos } from "../../../../../lib/repositories/photos";
 
 export const dynamic = "force-dynamic";
-
-function mergeAlbumCopy(category) {
-  const fallback = getPhotoAlbumCopy(category.slug, category.name, category.description || "");
-
-  return {
-    ...category,
-    albumAnnotation: category.albumAnnotation || "",
-    displayTitle: category.displayTitle || fallback.displayName,
-    coverTitle: category.coverTitle || fallback.coverTitleLines.join("\n"),
-    indexDescription: category.indexDescription || fallback.body.join("\n"),
-    detailDescription: category.detailDescription || fallback.body.join("\n"),
-  };
-}
-
-function parseSortOrder(value) {
-  const raw = String(value || "").trim();
-  if (!raw) return null;
-  const parsed = Number(raw);
-  return Number.isFinite(parsed) ? parsed : null;
-}
 
 function PhotoCard({ photo }) {
   const albumId = photo.categoryId || photo.category?.id;
@@ -73,9 +54,8 @@ function PhotoCard({ photo }) {
 export default async function AdminPhotoAlbumPage({ params, searchParams }) {
   const { id } = await params;
   const sp = await searchParams;
-  const [category, categories, photos] = await Promise.all([
+  const [category, photos] = await Promise.all([
     getPhotoCategoryById(id),
-    listPhotoCategories(),
     listAdminPhotos({ categoryId: id }),
   ]);
 
@@ -83,85 +63,71 @@ export default async function AdminPhotoAlbumPage({ params, searchParams }) {
     notFound();
   }
 
-  const categoryWithCopy = mergeAlbumCopy(category);
+  const cover = sortPhotos(photos)[0];
 
   async function updatePhotoCategoryAction(_previousState, formData) {
     "use server";
     await requireAdminSession();
 
+    const values = readAlbumBasics(formData);
+    if (values.error) return values;
+
+    const sortOrder = Number(formData.get("sortOrder") || 0);
+    if (!Number.isInteger(sortOrder) || sortOrder < -2147483648 || sortOrder > 2147483647) {
+      return { field: "sortOrder", error: "请填写有效的整数排序值。" };
+    }
+
     try {
-      const name = String(formData.get("name") || "").trim();
-      const slug = String(formData.get("slug") || "").trim();
-      const description = String(formData.get("description") || "").trim();
-      const albumAnnotation = String(formData.get("albumAnnotation") || "").trim();
-      const displayTitle = String(formData.get("displayTitle") || "").trim();
-      const coverTitle = String(formData.get("coverTitle") || "").trim();
-      const indexDescription = String(formData.get("indexDescription") || "").trim();
-      const detailDescription = String(formData.get("detailDescription") || "").trim();
-      const status = String(formData.get("status") || "DRAFT");
-      const sortOrder = parseSortOrder(formData.get("sortOrder"));
-
-      if (!name || !slug) {
-        return { error: "Name and slug are required." };
-      }
-
       await updatePhotoCategory(category.id, {
-        name,
-        slug,
-        description,
-        albumAnnotation,
-        displayTitle,
-        coverTitle,
-        indexDescription,
-        detailDescription,
-        status,
+        ...values,
+        description: String(formData.get("description") || "").trim(),
+        albumAnnotation: String(formData.get("albumAnnotation") || "").trim(),
+        displayTitle: String(formData.get("displayTitle") || "").trim(),
+        coverTitle: String(formData.get("coverTitle") || "").trim(),
+        indexDescription: String(formData.get("indexDescription") || "").trim(),
+        detailDescription: String(formData.get("detailDescription") || "").trim(),
         sortOrder,
       });
-
-      revalidatePath("/admin/photos");
-      revalidatePath(`/admin/photos/${category.id}`);
-      revalidatePath("/photos");
-      revalidatePath(`/photos/${slug}`);
-      redirect(`/admin/photos/${category.id}?updated=1`);
     } catch (error) {
-      return {
-        error: error instanceof Error ? error.message : "Unable to update album right now.",
-      };
+      return albumSaveError(error);
     }
+
+    revalidatePath("/admin/photos");
+    revalidatePath(`/admin/photos/${category.id}`);
+    revalidatePath("/photos");
+    if (category.slug !== values.slug) {
+      revalidatePath(`/photos/${encodeURIComponent(category.slug)}`);
+    }
+    revalidatePath(`/photos/${encodeURIComponent(values.slug)}`);
+    redirect(`/admin/photos/${category.id}?updated=1`);
   }
 
   return (
-    <section className="admin-page">
+    <section className="admin-page admin-album-page">
       <header className="admin-page-header">
         <div>
-          <p className="admin-eyebrow">Album</p>
+          <p className="admin-eyebrow">Edit album</p>
           <h1>{category.name}</h1>
-          <p className="admin-page-copy">{category.description || "在这个画册里上传并整理照片。"}</p>
         </div>
+        <a className="admin-secondary-link" href="#album-photos">上传与管理照片 ↓</a>
       </header>
-      <div className="admin-page__panel admin-page__panel--stacked">
-        <div className="admin-photo-layout">
-          <div className="admin-page__panel admin-page__panel--stacked">
-            <div className="admin-card__header">
-              <p className="admin-eyebrow">Album</p>
-              <h2>Edit album</h2>
-              <p className="admin-page-copy">更新前台标题、封面文案和详情页说明，下面继续管理这本画册里的照片。</p>
-            </div>
-            <AdminPhotoCategoryForm
-              action={updatePhotoCategoryAction}
-              initialValue={categoryWithCopy}
-              successMessage={sp?.updated === "1" ? "Album saved." : ""}
-              submitLabel="Update album"
-              pendingLabel="Updating..."
-            />
-          </div>
-          <AdminPhotoForm
-            categories={categories}
-            albumId={category.id}
-            albumName={category.name}
-            createEndpoint="/api/admin/photos"
-          />
-        </div>
+      <div className="admin-page__panel">
+        <AdminPhotoCategoryForm
+          key={`${category.id}-${category.updatedAt?.valueOf()}`}
+          action={updatePhotoCategoryAction}
+          initialValue={category}
+          coverImageUrl={cover?.imageUrl}
+          successMessage={sp?.updated === "1" ? "相册已保存。" : ""}
+          submitLabel="保存相册"
+          pendingLabel="正在保存…"
+        />
+      </div>
+      <div id="album-photos" className="admin-page__panel admin-page__panel--stacked">
+        <AdminPhotoForm
+          albumId={category.id}
+          albumName={category.name}
+          createEndpoint="/api/admin/photos"
+        />
         <div className="admin-photo-grid">
           {photos.map((photo) => (
             <PhotoCard key={photo.id} photo={photo} />
