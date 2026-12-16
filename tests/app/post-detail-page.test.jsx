@@ -63,7 +63,9 @@ describe("post detail page", () => {
     expect(markup).toContain("post-single post-single--blended");
     expect(markup).toContain("blog-layout blog-layout--post-detail");
     expect(markup).toContain("blog-rail blog-rail--detail");
-    expect(markup).toContain("返回 Posts");
+    expect(markup).toMatch(/<a [^>]*class="blog-rail__back-link"[^>]*href="\/posts"[^>]*><svg.*?<\/svg>返回 Posts<\/a>/s);
+    expect(markup).toMatch(/<a [^>]*class="post-header__back"[^>]*href="\/posts"[^>]*><svg.*?<\/svg>Posts<\/a>/s);
+    expect(markup).not.toContain("pencil-art");
     expect(markup).toContain("Example Post");
     expect(markup).toContain("相关文章");
     expect(markup.indexOf("blog-rail blog-rail--detail")).toBeLessThan(markup.indexOf("post-single post-single--blended"));

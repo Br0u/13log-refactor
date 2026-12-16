@@ -8,15 +8,17 @@ describe("BlogRail", () => {
     const html = renderToStaticMarkup(React.createElement(BlogRail, { variant }));
     const nav = html.match(/<nav [^>]*>(.*?)<\/nav>/s)[1];
     expect(nav.match(/href="[^"]+"/g)).toEqual(['href="/posts"', 'href="/about"', 'href="/photos"']);
-    if (["posts", "photos"].includes(variant)) {
+    if (variant !== "link") {
       expect(nav.match(/class="blog-rail__nav-icon"/g)).toHaveLength(3);
+    } else {
+      expect(nav).not.toContain("data-pencil");
     }
   });
 
   it.each([
     ["posts", "/images/pencil/brou.webp"],
     ["photos", "/images/pencil/brou.webp"],
-    ["detail", "/logo-avatar-transparent.png"],
+    ["detail", "/images/pencil/brou.webp"],
     ["link", "/logo-avatar-transparent.png"],
   ])("uses the appropriate portrait on the %s rail", (variant, asset) => {
     const html = renderToStaticMarkup(React.createElement(BlogRail, { variant }));
@@ -26,7 +28,7 @@ describe("BlogRail", () => {
     expect(logo).toContain('aria-hidden="true"');
   });
 
-  it.each(["posts", "photos"])("pairs the handwritten wordmark with the original 13log home link on %s", (variant) => {
+  it.each(["posts", "photos", "detail"])("pairs the handwritten wordmark with the original 13log home link on %s", (variant) => {
     const html = renderToStaticMarkup(React.createElement(BlogRail, { variant }));
     const home = html.match(/<a [^>]*aria-label="13log home"[^>]*>.*?<\/a>/s)[0];
     expect(home).toContain('href="/"');
@@ -40,12 +42,9 @@ describe("BlogRail", () => {
     [{ variant: "detail", section: "photos" }, "photos"],
   ])("marks the current section for %o", (props, section) => {
     const html = renderToStaticMarkup(React.createElement(BlogRail, props));
-    if (section === "photos") {
-      expect(decodeURIComponent(html)).toContain("/images/pencil/brou.webp");
-      expect(html).toContain("<title>My little world</title>");
-    } else {
-      expect(html).toContain("/ MY LITTLE WORLD /");
-    }
+    expect(decodeURIComponent(html)).toContain("/images/pencil/brou.webp");
+    expect(html).toContain("<title>My little world</title>");
+    expect(html).toContain('data-pencil="true"');
     const current = html.match(/<a [^>]*aria-current="page"[^>]*>/g);
     expect(current).toHaveLength(1);
     expect(current[0]).toContain('class="blog-rail__nav-link is-active"');

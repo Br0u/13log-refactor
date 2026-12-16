@@ -1,5 +1,7 @@
 ﻿import React, { cache } from "react";
 import { notFound } from "next/navigation";
+import Link from "next/link";
+import { PencilBackArrow } from "../../components/PencilIcons";
 import HtmlContent from "../../components/HtmlContent";
 import PostComments from "../../../components/blog/PostComments";
 import PostLikeButton from "../../../components/blog/PostLikeButton";
@@ -106,6 +108,9 @@ export default async function PostDetailPage({ params }) {
       />
       <article className="post-single post-single--blended blog-layout__main">
         <header className="post-header">
+          <Link className="post-header__back" href="/posts" aria-label="返回 Posts">
+            <PencilBackArrow />Posts
+          </Link>
           <h1 className="post-title">{post.title}</h1>
           <div className="post-meta">{formatPostMeta(post)}</div>
         </header>

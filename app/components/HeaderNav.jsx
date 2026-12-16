@@ -130,7 +130,7 @@ function useMobileNavVisibility(pathname) {
 
 export default function HeaderNav() {
   const pathname = usePathname();
-  const usePencilIcons = pathname === "/posts" || pathname === "/photos";
+  const usePencilIcons = isActive(pathname, "/posts") || pathname === "/photos";
   const { reveal, state } = useMobileNavVisibility(pathname);
 
   return (
