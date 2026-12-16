@@ -3,9 +3,8 @@ import { act, cleanup, fireEvent, render } from "@testing-library/react";
 import React from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-vi.mock("next/navigation", () => ({
-  usePathname: () => "/posts",
-}));
+const usePathname = vi.hoisted(() => vi.fn(() => "/posts"));
+vi.mock("next/navigation", () => ({ usePathname }));
 
 vi.mock("next/link", () => ({
   default: function MockLink({ children, href, prefetch: _prefetch, ...props }) {
@@ -61,9 +60,11 @@ describe("HeaderNav mobile visibility", () => {
     vi.unstubAllGlobals();
   });
 
-  it("renders only Posts, About and Photos in the primary navigation", () => {
+  it.each(["/posts", "/posts/example"])("keeps the pencil icons and active Posts link on %s", (path) => {
+    usePathname.mockReturnValueOnce(path);
     const { getAllByRole } = render(<HeaderNav />);
 
+    expect(getAllByRole("link")[0].getAttribute("aria-current")).toBe("page");
     for (const link of getAllByRole("link")) {
       expect(link.querySelector("svg.site-nav-icon .pencil-accent")).not.toBeNull();
     }

@@ -1687,11 +1687,11 @@ body:not(.dark) .theme-sketch__sun {
   display: none;
 }
 
-body:has(.profile--atmosphere, .pencil-art, .blog-layout--photo-album) #theme-toggle :is(#moon, #sun) {
+body:has(.profile--atmosphere, .pencil-art, .blog-rail__nav[data-pencil]) #theme-toggle :is(#moon, #sun) {
   display: none;
 }
 
-body:has(.profile--atmosphere, .pencil-art, .blog-layout--photo-album) .theme-sketch {
+body:has(.profile--atmosphere, .pencil-art, .blog-rail__nav[data-pencil]) .theme-sketch {
   display: block;
 }
 
@@ -2416,10 +2416,24 @@ body.dark:has(.blog-layout--link-index:not(.playzone-layout)) .post-content {
   padding: 0.06rem 0 0.68rem;
 }
 
-.blog-layout--post-detail .blog-rail__nav-link {
+.blog-layout--post-detail .blog-rail__nav[data-pencil] .blog-rail__nav-link {
   min-height: 2rem;
   padding: 0.16rem 0.28rem;
   font-size: 0.8rem;
+}
+
+.blog-layout--post-detail .blog-rail__back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  justify-self: start;
+  min-height: 2rem;
+  text-transform: none;
+}
+
+.blog-layout--post-detail .blog-rail__back-link svg,
+.post-header__back svg {
+  color: var(--pencil-color);
 }
 
 .blog-layout--post-detail .blog-rail__section {
@@ -2976,7 +2990,8 @@ body.dark:has(.blog-layout--link-index:not(.playzone-layout)) .ink-divider::afte
   color: var(--pencil-color);
 }
 
-.photo-album-page__back {
+.photo-album-page__back,
+.post-header__back {
   display: none;
 }
 
@@ -3188,7 +3203,8 @@ body.dark:has(.blog-layout--photo-album) .photo-album-caption__title {
     display: none;
   }
 
-  .photo-album-page__back {
+  .photo-album-page__back,
+  .post-header__back {
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
@@ -5582,11 +5598,21 @@ body.dark:has(.playzone-layout) .link-essay-entry:not(:last-child)::after {
     stroke: currentColor;
   }
 
-  body:has(.blog-layout--posts-index, .blog-layout--photos-index) #menu a[aria-current="page"] .site-nav-icon {
+  body:has(.blog-layout--post-detail) #menu a {
+    gap: 0.35rem;
+  }
+
+  body:has(.blog-layout--post-detail) #menu .site-nav-icon {
+    display: block;
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+
+  body:has(.blog-layout--posts-index, .blog-layout--post-detail, .blog-layout--photos-index) #menu a[aria-current="page"] .site-nav-icon {
     color: var(--pencil-color);
   }
 
-  body:has(.blog-layout--posts-index, .blog-layout--photos-index) #menu a::after {
+  body:has(.blog-layout--posts-index, .blog-layout--post-detail, .blog-layout--photos-index) #menu a::after {
     display: none;
   }
 

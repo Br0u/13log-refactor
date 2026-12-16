@@ -2,7 +2,7 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import RailWordmark from "./RailWordmark";
-import { ShortcutIcon } from "../../app/components/PencilIcons";
+import { PencilBackArrow, ShortcutIcon } from "../../app/components/PencilIcons";
 import { NAV_ITEMS } from "../../app/components/site-navigation";
 
 export default function BlogRail({
@@ -18,7 +18,7 @@ export default function BlogRail({
   backLabel = "返回 Posts",
 }) {
   const showIntro = !hideIntroCard && (introTitle || introBody);
-  const pencilBrand = variant === "posts" || section === "photos";
+  const pencilBrand = section === "posts" || section === "photos";
   const portrait = pencilBrand ? "/images/pencil/brou.webp" : "/logo-avatar-transparent.png";
 
   return (
@@ -50,6 +50,7 @@ export default function BlogRail({
         <>
           <section className="blog-rail__section blog-rail__section--context">
             <Link className="blog-rail__back-link" href={backHref}>
+              {section === "posts" && <PencilBackArrow />}
               {backLabel}
             </Link>
             <h2 className="blog-rail__heading">{introTitle}</h2>
