@@ -2,11 +2,11 @@ import fs from "node:fs";
 import { runInNewContext } from "node:vm";
 import { expect, it, vi } from "vitest";
 
-vi.mock("../../public/images/home/avatar-cats-ascii-day.webp", () => ({
-  default: { src: "/_next/static/media/avatar-cats-ascii-day.1234.webp", width: 660, height: 660 },
+vi.mock("../../public/images/home/avatar-cats-pencil-day.webp", () => ({
+  default: { src: "/_next/static/media/avatar-cats-pencil-day.1234.webp", width: 720, height: 720 },
 }));
-vi.mock("../../public/images/home/avatar-cats-ascii-night.webp", () => ({
-  default: { src: "/_next/static/media/avatar-cats-ascii-night.5678.webp", width: 660, height: 660 },
+vi.mock("../../public/images/home/avatar-cats-pencil-night.webp", () => ({
+  default: { src: "/_next/static/media/avatar-cats-pencil-night.5678.webp", width: 720, height: 720 },
 }));
 
 import { avatarPreload, largeAvatarQuery } from "../../app/components/home-avatar-assets";
@@ -27,7 +27,7 @@ it.each([
   expect(appendChild).toHaveBeenCalledOnce();
   const [link] = appendChild.mock.calls[0];
   expect(link).toMatchObject({ rel: "preload", as: "image", fetchPriority: "high" });
-  expect(link.href).toContain("avatar-cats-ascii-" + expected);
+  expect(link.href).toContain("avatar-cats-pencil-" + expected);
   if (dense) expect(link.href).toMatch(/^\/_next\/static\/media\//);
   else expect(link.href).toContain("&w=384&");
 });

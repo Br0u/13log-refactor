@@ -1,7 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import SiteAtmosphere from "../../app/components/SiteAtmosphere";
+import RailWordmark from "./RailWordmark";
 
 const DEFAULT_NAV_ITEMS = [
   { href: "/posts/", label: "/ POSTS", section: "posts" },
@@ -49,15 +49,16 @@ export default function BlogRail({
   backLabel = "返回 Posts",
 }) {
   const showIntro = !hideIntroCard && (introTitle || introBody);
+  const pencilBrand = variant === "posts" || variant === "photos";
+  const portrait = pencilBrand ? "/images/pencil/brou.webp" : "/logo-avatar-transparent.png";
 
   return (
     <aside className={`blog-rail blog-rail--${variant}`}>
-      {variant === "posts" && showIntro ? <SiteAtmosphere scene="rail" placement="rail-mobile" /> : null}
       <div className="blog-rail__brand">
         <Link className="blog-rail__brand-home" href="/" aria-label="13log home">
-          <Image className="blog-rail__brand-logo" src="/logo-avatar-transparent.png" alt="" aria-hidden="true" width={72} height={72} />
+          <Image className="blog-rail__brand-logo" src={portrait} alt="" aria-hidden="true" width={72} height={72} />
           <span className="blog-rail__brand-text">
-            <span className="blog-rail__brand-kicker">/ MY LITTLE WORLD /</span>
+            {pencilBrand ? <RailWordmark /> : <span className="blog-rail__brand-kicker">/ MY LITTLE WORLD /</span>}
             <span className="blog-rail__brand-mark">13log</span>
           </span>
         </Link>
@@ -100,7 +101,9 @@ export default function BlogRail({
       ) : showIntro ? (
         <section className="blog-rail__section blog-rail__section--intro">
           <div className="blog-rail__intro-card">
-            <SiteAtmosphere scene="rail" placement="rail" />
+            {variant === "posts" && (
+              <img className="pencil-art" src="/images/pencil/watching-clouds.svg" alt="" width="165" height="132" />
+            )}
             {introTitle ? <h2 className="blog-rail__heading">{introTitle}</h2> : null}
             {introBody ? (
               <p className="blog-rail__intro-text">

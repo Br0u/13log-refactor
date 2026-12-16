@@ -45,6 +45,7 @@ export default function AboutGuestbook() {
           <br />
           若盼回信，请留下邮箱。
         </p>
+        <img className="pencil-art" src="/images/pencil/letter.svg" alt="" width="200" height="126" loading="lazy" />
       </div>
 
       <form onSubmit={handleSubmit} className="about-guestbook__form">
