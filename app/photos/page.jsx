@@ -68,7 +68,10 @@ export default async function PhotosPage() {
             我始终觉得，后期并非修饰，而是另一种创作
             会依着当下的情绪，对画面做些带有私心的改动。
           </p>
-          <p>拍摄设备：手机与相机。</p>
+          <p className="photo-page-note__gear">
+            拍摄设备：手机与相机。
+            <img className="pencil-art" src="/images/pencil/camera.svg" alt="" width="184" height="126" loading="lazy" />
+          </p>
         </section>
       </section>
     </div>

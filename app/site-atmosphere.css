@@ -67,27 +67,6 @@ body.list:has(main > .site-atmosphere, main > * > .site-atmosphere) {
   z-index: 0;
 }
 
-.site-atmosphere--rail {
-  position: absolute;
-  z-index: 1;
-}
-
-.site-atmosphere--rail-mobile {
-  display: none;
-  position: absolute;
-  z-index: 0;
-}
-
-@media (max-width: 960px) {
-  .blog-rail--posts .site-atmosphere--rail {
-    display: none;
-  }
-
-  .site-atmosphere--rail-mobile {
-    display: block;
-  }
-}
-
 body:has(.site-not-found) .site-atmosphere--admin {
   display: none;
 }
@@ -105,11 +84,32 @@ body:has(.site-not-found) .site-atmosphere--admin {
 }
 
 .site-not-found {
-  max-width: 36rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  max-width: 44rem;
   margin: clamp(3rem, 12vh, 9rem) auto;
   padding: clamp(1.5rem, 5vw, 3rem);
   color: var(--primary);
   border-inline-start: 1px solid var(--border);
+}
+
+.site-not-found .pencil-art {
+  width: 42%;
+}
+
+@media (max-width: 720px) {
+  .site-not-found {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-block: clamp(2rem, 8vh, 5rem);
+  }
+
+  .site-not-found .pencil-art {
+    width: min(85%, 15rem);
+    align-self: center;
+  }
 }
 
 .site-not-found h1 {

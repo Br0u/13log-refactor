@@ -1,4 +1,4 @@
-.profile-avatar.pixel-cat-summon { pointer-events: auto; border: 0; border-radius: 50%; padding: 0; background-color: transparent; cursor: pointer; position: relative; }
+.profile-avatar.pixel-cat-summon { pointer-events: auto; border: 0; border-radius: 0; padding: 0; background-color: transparent; cursor: pointer; position: relative; }
 .pixel-cat-summon:focus-visible { outline: 2px dashed var(--focus-ring); outline-offset: 2px; }
 .pixel-cat-sprite { display: block; width: var(--sprite-size, 96px); height: var(--sprite-size, 96px); background-image: url('/pixel-cat/cat.png?v=8'); background-size: calc(var(--sprite-size, 96px) * 8) calc(var(--sprite-size, 96px) * var(--sprite-rows, 96)); background-position-y: calc(var(--sprite-row, 0) * var(--sprite-size, 96px) * -1); image-rendering: pixelated; animation: cat-frames .96s steps(8) infinite; animation-fill-mode: forwards; pointer-events: none; }
 @keyframes cat-frames { to { background-position-x: calc(var(--sprite-size, 96px) * -8); } }

@@ -5,6 +5,7 @@ import { getImageProps } from "next/image";
 import ClientEnhancements from "./components/ClientEnhancements";
 import SiteFonts from "./components/SiteFonts";
 import HeaderNav from "./components/HeaderNav";
+import { PencilThemeIcons } from "./components/PencilIcons";
 import PixelCatLoader from "../components/pixel-cat/PixelCatLoader";
 import "../components/pixel-cat/pixel-cat.css";
 
@@ -64,6 +65,7 @@ export default function RootLayout({ children }) {
               <Link href="/" accessKey="h" title="13log (Alt + H)" data-cat-logo>13log</Link>
               <div className="logo-switches">
                 <button id="theme-toggle" accessKey="t" title="(Alt + T)" aria-label="Toggle theme">
+                  <PencilThemeIcons />
                   <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
                   </svg>

@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import sharp from "sharp";
 import { describe, expect, it } from "vitest";
 
 describe("home page atmosphere markup", () => {
@@ -32,19 +33,16 @@ describe("home page atmosphere markup", () => {
     expect(avatarSource).toContain('aria-label="叫小猫出门"');
   });
 
-  it("keeps the cat artwork and site-native Photos shortcut", () => {
-    const source = fs.readFileSync(path.join(process.cwd(), "app/page.js"), "utf8");
-    const avatarAsset = fs.readFileSync(
-      path.join(process.cwd(), "public/images/home/avatar-cats-ink-v2.png"),
-    );
-    const nightAvatarAsset = fs.readFileSync(
-      path.join(process.cwd(), "public/images/home/avatar-cats-ink-night-v2.png"),
-    );
+  it.each(["day", "hover", "night"])("keeps the %s cat illustration transparent", async (pose) => {
+    const image = sharp(`public/images/home/avatar-cats-pencil-${pose}.webp`);
+    expect(await image.metadata()).toMatchObject({ width: 720, height: 720, hasAlpha: true });
+    const alpha = await image.extractChannel("alpha").raw().toBuffer();
+    expect(alpha[0]).toBe(0);
+    expect(alpha[alpha.length - 1]).toBe(0);
+  });
 
-    expect(avatarAsset.subarray(1, 4).toString("ascii")).toBe("PNG");
-    expect(avatarAsset[25]).toBe(6);
-    expect(nightAvatarAsset.subarray(1, 4).toString("ascii")).toBe("PNG");
-    expect(nightAvatarAsset[25]).toBe(6);
+  it("keeps the site-native Photos shortcut", () => {
+    const source = fs.readFileSync(path.join(process.cwd(), "app/page.js"), "utf8");
     expect(source).toContain('<Link className="button" href="/photos/">');
     expect(source).not.toContain('href="/photos/index.html"');
   });

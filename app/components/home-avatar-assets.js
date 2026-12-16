@@ -1,6 +1,6 @@
 import { getImageProps } from "next/image";
-import day from "../../public/images/home/avatar-cats-ascii-day.webp";
-import night from "../../public/images/home/avatar-cats-ascii-night.webp";
+import day from "../../public/images/home/avatar-cats-pencil-day.webp";
+import night from "../../public/images/home/avatar-cats-pencil-night.webp";
 
 // The button is at most 344 CSS pixels. Use the original artwork on dense displays.
 function avatarImage(image) {

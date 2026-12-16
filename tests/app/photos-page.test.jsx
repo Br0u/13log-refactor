@@ -84,6 +84,7 @@ describe("photos index page", () => {
     expect(markup).toContain("photo-page-note");
     expect(markup).toContain("大多是零散散落在朋友圈里的影像，懒于归档，索性一并收拢于此。");
     expect(markup).toContain("拍摄设备：手机与相机。");
+    expect(markup).toContain('src="/images/pencil/camera.svg" alt=""');
     expect(markup).not.toContain("blog-rail__section--intro");
     expect(markup).not.toContain("flip-gallery");
     expect(markup).not.toContain(">null<");

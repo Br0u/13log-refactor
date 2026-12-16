@@ -2,14 +2,8 @@
 import { avatarImages, avatarPreload } from "./components/home-avatar-assets";
 import HomeAvatar from "./components/HomeAvatar";
 import SiteAtmosphere from "./components/SiteAtmosphere";
-import {
-  FileText,
-  Github,
-  ImageIcon,
-  Instagram,
-  Mail,
-  UserRound,
-} from "lucide-react";
+import { ShortcutIcon } from "./components/PencilIcons";
+import { Github, Instagram, Mail } from "lucide-react";
 
 export default function HomePage() {
   return (
@@ -45,9 +39,9 @@ export default function HomePage() {
         <div className="social-icons" />
 
         <div className="buttons">
-          <Link className="button" href="/posts/"><FileText className="button-icon" aria-hidden="true" size={26} strokeWidth={1.8} /><span className="button-inner">Posts</span></Link>
-          <Link className="button" href="/about/"><UserRound className="button-icon" aria-hidden="true" size={27} strokeWidth={1.8} /><span className="button-inner">About</span></Link>
-          <Link className="button" href="/photos/"><ImageIcon className="button-icon" aria-hidden="true" size={27} strokeWidth={1.8} /><span className="button-inner">Photos</span></Link>
+          <Link className="button" href="/posts/"><ShortcutIcon name="book" /><span className="button-inner">Posts</span></Link>
+          <Link className="button" href="/about/"><ShortcutIcon name="portrait" /><span className="button-inner">About</span></Link>
+          <Link className="button" href="/photos/"><ShortcutIcon name="camera" /><span className="button-inner">Photos</span></Link>
         </div>
       </div>
     </section>

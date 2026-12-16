@@ -34,20 +34,12 @@ describe("blog rail styles", () => {
     expect(stylesheet).toMatch(/\.blog-layout--post-detail\s+\.blog-rail__related-link\s*\{[^}]*display:\s*-webkit-box;[^}]*-webkit-line-clamp:\s*2;[^}]*white-space:\s*normal;/s);
   });
 
-  it("renders the posts intro rail as an image card with the shared frame", () => {
+  it("sets the poem and pencil drawing on paper in both themes", () => {
     const stylesheet = fs.readFileSync(path.join(process.cwd(), "app/papermod-custom.css"), "utf8");
 
-    expect(stylesheet).toMatch(/\.blog-rail__intro-card\s*\{[^}]*border-radius:\s*var\(--frame-radius\);/s);
-    expect(stylesheet).toMatch(/\.blog-rail__intro-card\s*\{[^}]*url\("\/images\/backgrounds\/posts-intro-bg\.jpg"\);/s);
-    expect(stylesheet).toMatch(/\.blog-rail__intro-card\s*\{[^}]*background-size:\s*cover;/s);
+    expect(stylesheet).toMatch(/\.blog-rail__intro-card\s*\{[^}]*border-radius:\s*var\(--frame-radius\);[^}]*background:\s*#f7f3e8;/s);
+    expect(stylesheet).toMatch(/body\.dark:has\(\.blog-layout--posts-index\)\s+\.blog-rail__intro-card\s*\{[^}]*background:\s*#172231;/s);
     expect(stylesheet).toMatch(/\.blog-rail__intro-text\s*\{[^}]*text-align:\s*center;[^}]*letter-spacing:\s*0;/s);
-  });
-
-  it("switches the posts intro rail to the tall night artwork in dark mode", () => {
-    const stylesheet = fs.readFileSync(path.join(process.cwd(), "app/papermod-custom.css"), "utf8");
-
-    expect(stylesheet).toMatch(/body\.dark:has\(\.blog-layout--posts-index\)\s+\.blog-rail__intro-card,\s*body\.dark:has\(\.blog-layout--post-detail\)\s+\.blog-rail__intro-card\s*\{[^}]*image-set\(url\("\/images\/backgrounds\/posts-night-intro-bg\.webp"\)\s+type\("image\/webp"\),\s*url\("\/images\/backgrounds\/posts-night-intro-bg\.png"\)\s+type\("image\/png"\)\);/s);
-    expect(stylesheet).toMatch(/body\.dark:has\(\.blog-layout--posts-index\)\s+\.blog-rail__intro-card\s*\{[^}]*border-radius:\s*var\(--frame-radius\);/s);
     expect(stylesheet).toMatch(/body\.dark:has\(\.blog-layout--posts-index\)\s+\.blog-rail__intro-text\s*\{[^}]*color:\s*rgba\(213,\s*229,\s*255,\s*0\.82\);/s);
   });
 
