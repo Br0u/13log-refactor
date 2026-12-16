@@ -1,5 +1,7 @@
 import React, { cache } from "react";
 import { notFound } from "next/navigation";
+import Link from "next/link";
+import { PencilBackArrow } from "../../components/PencilIcons";
 import AlbumImage from "../AlbumImage";
 import BlogRail from "../../../components/blog/BlogRail";
 import SiteAtmosphere from "../../components/SiteAtmosphere";
@@ -58,6 +60,9 @@ export default async function PhotoAlbumPage({ params }) {
       />
       <section className="blog-layout__main">
         <header className="page-header">
+          <Link className="photo-album-page__back" href="/photos" aria-label="返回 Photos">
+            <PencilBackArrow />Photos
+          </Link>
           <h1>{copy.displayName}</h1>
           {copy.detailDescriptionLines.length ? (
             <p className="post-description photo-album-page__description">
@@ -74,12 +79,16 @@ export default async function PhotoAlbumPage({ params }) {
                 src={photo.imageUrl}
                 alt={photo.title || `${album.name} ${index + 1}`}
               />
-              {photo.title || photo.caption ? (
-                <figcaption className="photo-album-caption">
-                  {photo.title ? <strong className="photo-album-caption__title">{photo.title}</strong> : null}
-                  {photo.caption ? <span className="photo-album-caption__body">{photo.caption}</span> : null}
-                </figcaption>
-              ) : null}
+              <figcaption className="photo-album-caption">
+                {photo.title ? (
+                  <strong className="photo-album-caption__title">{photo.title}</strong>
+                ) : (
+                  <span className="photo-album-caption__page">
+                    <span>{String(index + 1).padStart(2, "0")}</span> / {String(album.photos.length).padStart(2, "0")}
+                  </span>
+                )}
+                {photo.caption && <span className="photo-album-caption__body">{photo.caption}</span>}
+              </figcaption>
             </figure>
           ))}
         </div>

@@ -2,39 +2,8 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import RailWordmark from "./RailWordmark";
-
-const DEFAULT_NAV_ITEMS = [
-  { href: "/posts/", label: "/ POSTS", section: "posts" },
-  { href: "/about/", label: "/ ABOUT", section: "about" },
-  { href: "/link/", label: "/ LINK", section: "link" },
-  { href: "/playzone/", label: "/ PLAYZONE", section: "playzone" },
-  { href: "/photos/", label: "/ PHOTOS", section: "photos" },
-];
-
-function RailLink({ activeSection, item }) {
-  const isActive = item.section === activeSection;
-  const className = `blog-rail__nav-link${isActive ? " is-active" : ""}`;
-
-  if (item.external) {
-    return (
-      <a
-        className={className}
-        href={item.href}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-current={isActive ? "page" : undefined}
-      >
-        {item.label}
-      </a>
-    );
-  }
-
-  return (
-    <Link className={className} href={item.href} aria-current={isActive ? "page" : undefined}>
-      {item.label}
-    </Link>
-  );
-}
+import { ShortcutIcon } from "../../app/components/PencilIcons";
+import { NAV_ITEMS } from "../../app/components/site-navigation";
 
 export default function BlogRail({
   variant = "posts",
@@ -49,7 +18,7 @@ export default function BlogRail({
   backLabel = "返回 Posts",
 }) {
   const showIntro = !hideIntroCard && (introTitle || introBody);
-  const pencilBrand = variant === "posts" || variant === "photos";
+  const pencilBrand = variant === "posts" || section === "photos";
   const portrait = pencilBrand ? "/images/pencil/brou.webp" : "/logo-avatar-transparent.png";
 
   return (
@@ -64,8 +33,17 @@ export default function BlogRail({
         </Link>
       </div>
 
-      <nav className="blog-rail__nav" aria-label="博客导览">
-        {DEFAULT_NAV_ITEMS.map((item) => <RailLink activeSection={section} item={item} key={item.href} />)}
+      <nav className="blog-rail__nav" aria-label="博客导览" data-pencil={pencilBrand || undefined}>
+        {NAV_ITEMS.map(({ href, label, icon }) => {
+          const active = href === `/${section}`;
+          return (
+            <Link key={href} href={href} className={`blog-rail__nav-link${active ? " is-active" : ""}`}
+              aria-current={active ? "page" : undefined}>
+              {pencilBrand && <ShortcutIcon name={icon} className="blog-rail__nav-icon" />}
+              <span>{pencilBrand ? label : `/ ${label}`}</span>
+            </Link>
+          );
+        })}
       </nav>
 
       {variant === "detail" ? (

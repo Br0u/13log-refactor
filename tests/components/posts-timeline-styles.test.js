@@ -109,11 +109,9 @@ describe("posts timeline styles", () => {
     expect(stylesheet).toMatch(/\.posts-masonry--posts-list\s+\.post-preview-card--micro\s*\{[^}]*cursor:\s*default;/s);
   });
 
-  it("separates posts list cards with a soft ellipsis marker", () => {
+  it("leaves truncation to the excerpt instead of repeating dots on every card", () => {
     const stylesheet = fs.readFileSync(path.join(process.cwd(), "app/papermod-custom.css"), "utf8");
-
-    expect(stylesheet).toMatch(/\.posts-masonry--posts-list\s+\.post-preview-card:not\(:last-child\)::after\s*\{[^}]*content:\s*"\.\.\.";[^}]*display:\s*block;/s);
-    expect(stylesheet).toMatch(/\.posts-masonry--posts-list\s+\.post-preview-card:not\(:last-child\)::after\s*\{[^}]*text-align:\s*center;[^}]*color:\s*color-mix\(in srgb,\s*var\(--secondary\)\s*72%,\s*transparent\);/s);
+    expect(stylesheet).not.toMatch(/\.post-preview-card[^{}]*::after\s*\{[^}]*content:\s*"\.\.\."/);
   });
 
   it("keeps the focused micropost surface mobile-friendly for touch scrolling", () => {

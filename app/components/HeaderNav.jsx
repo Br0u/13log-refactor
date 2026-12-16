@@ -3,6 +3,8 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { ShortcutIcon } from "./PencilIcons";
+import { NAV_ITEMS } from "./site-navigation";
 import { FileText, Images, UserRound } from "lucide-react";
 
 const MOBILE_NAV_QUERY = "(max-width: 960px)";
@@ -11,12 +13,6 @@ const HIDE_AFTER_DELTA = 24;
 const SHOW_AFTER_DELTA = 8;
 const TOP_REVEAL_OFFSET = 96;
 const BOTTOM_REVEAL_OFFSET = 72;
-
-const NAV_ITEMS = [
-  { href: "/posts", label: "Posts" },
-  { href: "/about", label: "About" },
-  { href: "/photos", label: "Photos" },
-];
 
 const NAV_ICONS = {
   "/posts": FileText,
@@ -134,6 +130,7 @@ function useMobileNavVisibility(pathname) {
 
 export default function HeaderNav() {
   const pathname = usePathname();
+  const usePencilIcons = pathname === "/posts" || pathname === "/photos";
   const { reveal, state } = useMobileNavVisibility(pathname);
 
   return (
@@ -162,7 +159,11 @@ export default function HeaderNav() {
                 className={active ? "active" : undefined}
                 aria-current={active ? "page" : undefined}
               >
-                {Icon ? <Icon className="site-nav-icon" aria-hidden="true" size={22} strokeWidth={1.8} /> : null}
+                {usePencilIcons ? (
+                  <ShortcutIcon name={item.icon} className="site-nav-icon" />
+                ) : (
+                  <Icon className="site-nav-icon" aria-hidden="true" size={22} strokeWidth={1.8} />
+                )}
                 <span>{item.label}</span>
               </Link>
             </li>

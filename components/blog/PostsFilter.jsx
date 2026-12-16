@@ -26,6 +26,12 @@ export default function PostsFilter({ tags, activeTag }) {
         aria-current={current ? "page" : undefined}
       >
         /{tag || "全部"}
+        {current && (
+          <svg className="posts-filter__stroke" aria-hidden="true" viewBox="0 0 56 8" preserveAspectRatio="none" fill="none" stroke="currentColor" strokeLinecap="round">
+            <path d="M1 5Q21 1.5 54 3.3" strokeWidth="1.65" />
+            <path d="M5 6Q18 4.5 42 4.5" opacity=".6" />
+          </svg>
+        )}
       </Link>
     );
   }

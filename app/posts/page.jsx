@@ -1,4 +1,6 @@
 import React from "react";
+import Link from "next/link";
+import { PencilBackArrow, ShortcutIcon } from "../components/PencilIcons";
 import PostsFilter from "../../components/blog/PostsFilter";
 import { collectFilterCounts } from "../../lib/content";
 import PostsTimeline from "../../components/blog/PostsTimeline";
@@ -48,7 +50,15 @@ export default async function PostsPage({ searchParams }) {
           <PostsFilter key={activeTag} tags={tags} activeTag={activeTag} />
         </header>
 
-        <PostsTimeline entries={posts} layout="posts-list" initialVisibleCount={6} />
+        {posts.length ? (
+          <PostsTimeline entries={posts} layout="posts-list" initialVisibleCount={6} />
+        ) : (
+          <div className="posts-empty">
+            <ShortcutIcon name="book" className="posts-empty__book" />
+            <p>{activeTag ? "这个标签下还没有文章。" : "还没有发布文章。"}</p>
+            {activeTag && <Link href="/posts"><PencilBackArrow />查看全部文章</Link>}
+          </div>
+        )}
       </section>
     </div>
   );

@@ -1,5 +1,5 @@
 ﻿import Link from "next/link";
-import { avatarImages, avatarPreload } from "./components/home-avatar-assets";
+import { avatarImages, avatarPreload, largeAvatarQuery } from "./components/home-avatar-assets";
 import HomeAvatar from "./components/HomeAvatar";
 import SiteAtmosphere from "./components/SiteAtmosphere";
 import { ShortcutIcon } from "./components/PencilIcons";
@@ -19,7 +19,7 @@ export default function HomePage() {
       <script async src={avatarPreload} />
       <SiteAtmosphere scene="home" placement="home" />
       <div className="profile_inner">
-        <HomeAvatar />
+        <HomeAvatar images={avatarImages} largeQuery={largeAvatarQuery} />
         <h1>花似伊，柳似伊</h1>
         <span className="profile-kicker">Books · Life</span>
         <div className="profile-links">
