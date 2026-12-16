@@ -12,7 +12,7 @@ describe("home page atmosphere markup", () => {
     );
     expect(source).toContain('className="profile profile--atmosphere"');
     expect(source).toContain('import HomeAvatar from "./components/HomeAvatar";');
-    expect(source).toContain("<HomeAvatar />");
+    expect(source).toContain("<HomeAvatar images={avatarImages} largeQuery={largeAvatarQuery} />");
     expect(source).toContain('<SiteAtmosphere scene="home" placement="home" />');
     expect(source).not.toContain("<HomeBackgroundDepth />");
     expect(source).not.toContain("<HomeAtmosphereLayer />");

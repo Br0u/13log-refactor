@@ -47,3 +47,36 @@ it("loads the curious pose only on daytime interaction and waits for decoding", 
   fireEvent.pointerOver(button);
   expect(decode).toHaveBeenCalledOnce();
 });
+
+it("keeps the last pose during failed, slow and reversed theme changes", async () => {
+  const loads = [];
+  vi.stubGlobal("matchMedia", () => ({ matches: true }));
+  vi.stubGlobal("Image", class {
+    decode() {
+      return new Promise((resolve, reject) => loads.push({ src: this.src, resolve, reject }));
+    }
+  });
+  const images = { day: { large: "/day.webp" }, night: { large: "/night.webp" } };
+  const { getByRole } = render(<HomeAvatar images={images} largeQuery="(min-resolution: 2dppx)" />);
+  const button = getByRole("button");
+  const toggle = () => act(async () => { document.body.classList.toggle("dark"); });
+  expect(loads).toHaveLength(0);
+  await toggle();
+  expect(loads[0].src).toBe("/night.webp");
+  expect(button.dataset.pose).toBe("day");
+  await toggle();
+  await act(async () => loads[0].resolve());
+  expect(button.dataset.pose).toBe("day");
+  await toggle();
+  await act(async () => loads[1].reject());
+  expect(button.dataset.pose).toBe("day");
+  await toggle();
+  await toggle();
+  await act(async () => loads[2].resolve());
+  expect(button.dataset.pose).toBe("night");
+  await toggle();
+  expect(loads[3].src).toBe("/day.webp");
+  expect(button.dataset.pose).toBe("night");
+  await act(async () => loads[3].resolve());
+  expect(button.dataset.pose).toBe("day");
+});

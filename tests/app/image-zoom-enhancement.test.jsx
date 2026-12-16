@@ -14,6 +14,7 @@ afterEach(() => {
   document.body.innerHTML = "";
   document.documentElement.style.overflow = "";
   vi.restoreAllMocks();
+  vi.unstubAllGlobals();
 });
 
 describe("image zoom enhancement", () => {
@@ -45,13 +46,23 @@ describe("image zoom enhancement", () => {
     cleanup();
   });
 
-  it("opens the album original even when the browser selected a smaller preview", () => {
+  it.each([true, false])("keeps the preview until the original decodes (success = %s)", async (success) => {
     document.body.innerHTML = '<img class="photo-album-image" src="/original.jpg" alt="album">';
     const image = document.querySelector(".photo-album-image");
-    Object.defineProperty(image, "currentSrc", { value: "/preview.webp" });
+    Object.defineProperty(image, "currentSrc", { value: new URL("/preview.webp", document.baseURI).href });
+    const original = new Image();
+    let finish;
+    original.decode = () => new Promise((resolve, reject) => { finish = success ? resolve : reject; });
+    vi.stubGlobal("Image", class { constructor() { return original; } });
     const cleanup = initImageZoom();
     image.click();
-    expect(document.querySelector(".image-lightbox__image").src).toBe(image.src);
+    const displayed = () => document.querySelector(".image-lightbox__image");
+    expect(displayed().src).toBe(image.currentSrc);
+    expect(original.src).toBe(image.src);
+    finish();
+    await new Promise(resolve => setTimeout(resolve, 0));
+    expect(displayed().src).toBe(success ? image.src : image.currentSrc);
+    expect(displayed().alt).toBe("album");
     cleanup();
   });
 

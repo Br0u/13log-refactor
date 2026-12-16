@@ -56,18 +56,30 @@ describe("posts index page", () => {
     expect(markup).toContain('data-layout="posts-list"');
     expect(markup).toContain("blog-layout blog-layout--posts-index");
     expect(markup).toContain("blog-rail");
-    expect(markup.indexOf(">/ POSTS<")).toBeLessThan(markup.indexOf(">/ ABOUT<"));
+    expect(markup.indexOf(">Posts<")).toBeLessThan(markup.indexOf(">About<"));
     expect(markup).toContain('href="/about"');
-    expect(markup).toContain(">/ ABOUT<");
+    expect(markup).toContain(">About<");
     expect(markup).toContain('href="/posts"');
-    expect(markup).toContain(">/ POSTS<");
-    expect(markup).toContain('href="/link"');
+    expect(markup).toContain(">Posts<");
+    expect(markup).not.toContain('href="/link"');
+    expect(markup).not.toContain('href="/playzone"');
+    expect(markup).toContain('class="posts-filter__stroke"');
+    expect(markup).not.toContain('class="posts-empty"');
     expect(markup).not.toContain("/rss.xml");
     expect(markup).toContain("<span>你，</span><span>一会看我，</span><span>一会看云。</span><span>我觉得你看我时很远，</span><span>你看云时很近。</span>");
     expect(markup).toContain("blog-rail__intro-card");
     expect(markup).toContain('src="/images/pencil/watching-clouds.svg" alt=""');
     expect(markup).not.toContain('data-atmosphere-frame="rail"');
     expect(markup).toContain('href="/posts?tag=Notes"');
+  });
+
+  it("offers a way back to all posts for a stale tag", async () => {
+    getPublicPostsPageDataMock.mockResolvedValueOnce({ allEntries: [], filteredEntries: [] });
+    const markup = renderToStaticMarkup(await PostsPage({ searchParams: { tag: "gone" } }));
+    expect(markup).toContain("这个标签下还没有文章。");
+    expect(markup).toContain('class="posts-empty__book"');
+    expect(markup).toMatch(/<a href="\/posts"><svg.*?<\/svg>查看全部文章<\/a>/s);
+    expect(markup).not.toContain('data-layout="posts-list"');
   });
 
   it("renders the infinite timeline entrypoint with the first six cards", async () => {

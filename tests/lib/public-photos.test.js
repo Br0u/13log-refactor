@@ -50,6 +50,23 @@ describe("public photos", () => {
     getPhotoCategoryBySlugMock.mockResolvedValue(null);
   });
 
+  it("hides filename IDs on the public album and cover but preserves written titles and captions", async () => {
+    const category = { id: "one", name: "默", slug: "默", status: "PUBLISHED" };
+    const id = "e72210ce093d628241ed7392672abc";
+    const imageUrl = `https://photos.example/admin-images/123-uuid-${id}.jpg`;
+    getPhotoCategoryBySlugMock.mockResolvedValue(category);
+    listPhotoCategoriesMock.mockResolvedValue([category]);
+    listPublishedPhotosMock.mockResolvedValue([
+      { categoryId: "one", title: id, imageUrl, caption: "街头" },
+      { categoryId: "one", title: "路过", imageUrl },
+      { categoryId: "one", title: id, imageUrl: "/other.jpg" },
+    ]);
+    const album = await getPublicPhotoAlbumBySlug("默");
+    expect(album.photos.map(photo => photo.title)).toEqual(["", "路过", id]);
+    expect(album.photos[0].caption).toBe("街头");
+    expect((await getPublicPhotoAlbums())[0].fallbackCoverTitle).toBe("默");
+  });
+
   it("retries public album loading after a transient Prisma connection error", async () => {
     listPhotoCategoriesMock
       .mockRejectedValueOnce(createPrismaConnectionError())

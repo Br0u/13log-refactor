@@ -1,3 +1,5 @@
+import { decodedImage } from "./decodedImage";
+
 const IMAGE_SELECTOR = [
   ".post-single .post-content .post-figure__image",
   ".post-single .post-content img",
@@ -125,7 +127,7 @@ export function initImageZoom() {
   }
 
   function openOverlay(image) {
-    closeOverlay();
+    if (overlay) return;
     lastActiveElement = document.activeElement;
     lockPageScroll();
 
@@ -146,10 +148,23 @@ export function initImageZoom() {
 
     const previewImage = document.createElement("img");
     previewImage.className = "image-lightbox__image";
-    previewImage.src = image.classList.contains("photo-album-image")
-      ? image.src
-      : image.currentSrc || image.getAttribute("src") || "";
+    previewImage.src = image.currentSrc || image.getAttribute("src") || "";
     previewImage.alt = image.getAttribute("alt") || "";
+
+    if (image.classList.contains("photo-album-image") && previewImage.src !== image.src) {
+      if (image.naturalHeight) {
+        const ratio = image.naturalWidth / image.naturalHeight;
+        previewImage.style.width = `min(92vw, ${88 * ratio}vh)`;
+      }
+      decodedImage(image.src).then((original) => {
+        if (!previewImage.isConnected) return;
+        original.className = previewImage.className;
+        original.alt = previewImage.alt;
+        previewImage.replaceWith(original);
+      }).catch(() => {
+        // The selected preview stays usable if the full-size request fails.
+      });
+    }
 
     dialog.appendChild(closeButton);
     dialog.appendChild(previewImage);

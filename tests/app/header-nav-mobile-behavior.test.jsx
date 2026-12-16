@@ -64,6 +64,9 @@ describe("HeaderNav mobile visibility", () => {
   it("renders only Posts, About and Photos in the primary navigation", () => {
     const { getAllByRole } = render(<HeaderNav />);
 
+    for (const link of getAllByRole("link")) {
+      expect(link.querySelector("svg.site-nav-icon .pencil-accent")).not.toBeNull();
+    }
     expect(getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual([
       "/posts", "/about", "/photos",
     ]);

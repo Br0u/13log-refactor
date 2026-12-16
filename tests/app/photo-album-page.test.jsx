@@ -38,8 +38,8 @@ vi.mock("../../lib/public-photos", () => ({
             },
             {
               id: "photo-2",
-              title: "Station bench",
-              caption: "",
+              title: "",
+              caption: "Station bench",
               imageUrl: "/images/gallery/travel-bench.jpg",
             },
           ],
@@ -59,6 +59,11 @@ describe("photo album page", () => {
     expect(markup).toContain("blog-layout blog-layout--photo-album");
     expect(markup).toContain("blog-rail blog-rail--detail");
     expect(markup).toContain("返回 Photos");
+    expect(markup).toContain('class="photo-album-page__back"');
+    expect(markup).toContain("<title>My little world</title>");
+    expect(markup).toContain('class="photo-album-caption__page"><span>02</span> / 02');
+    expect(markup).toContain('class="photo-album-caption__body">Station bench');
+    expect(markup).not.toContain("<span>01</span> / 02");
     expect(markup).toContain("世界は　ただ通り過ぎていく");
     expect(markup).toContain("車窗之外，世界剛好經過。");
     expect(markup).toContain("photo-album-stream");

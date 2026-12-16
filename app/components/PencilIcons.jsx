@@ -1,9 +1,9 @@
 import React from "react";
 
 // Keep the shortcut drawings legible at 20px with a second, lighter pencil line.
-export function ShortcutIcon({ name }) {
+export function ShortcutIcon({ name, className = "button-icon" }) {
   return (
-    <svg className="button-icon" aria-hidden="true" viewBox="0 0 28 28" width="24" height="24"
+    <svg className={className} aria-hidden="true" viewBox="0 0 28 28" width="24" height="24"
       fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
       {name === "book" && (
         <>
@@ -28,6 +28,15 @@ export function ShortcutIcon({ name }) {
           <path d="M21 11l1.2-.2" className="pencil-accent" strokeWidth="2.6" />
         </>
       )}
+    </svg>
+  );
+}
+
+export function PencilBackArrow() {
+  return (
+    <svg aria-hidden="true" width="26" height="14" viewBox="0 0 29 14" fill="none" stroke="currentColor" strokeLinecap="round">
+      <path d="M26 8Q13 6 3 8M10 2 2 8l7 4" strokeWidth="1.5" />
+      <path d="M26 9Q14 7 6 9" opacity=".5" />
     </svg>
   );
 }
