@@ -1,8 +1,19 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
+import pencil from "../../public/images/home/black-cat-pencil.webp";
+
+// Each moving part uses a different rectangle of the same double-resolution drawing.
+function PencilLayer({ crop: [left, top, width, height], x, y }) {
+  return (
+    <svg x={x} y={y} width={width} height={height} overflow="hidden">
+      <use href="#cat-pencil" x={-left} y={-top} />
+    </svg>
+  );
+}
 
 export default function HomeAvatar() {
+  const [ready, setReady] = useState(false);
   return (
     <button
       type="button"
@@ -13,83 +24,72 @@ export default function HomeAvatar() {
     >
       <svg viewBox="0 0 344 344" aria-hidden="true" strokeLinecap="round" strokeLinejoin="round">
         <defs>
-          <radialGradient id="cat-fur" cx="67%" cy="19%" r="77%">
-            <stop stopColor="#484544" />
-            <stop offset=".58" stopColor="#2b2a2c" />
-            <stop offset="1" stopColor="#1b1a1e" />
-          </radialGradient>
+          <image
+            id="cat-pencil"
+            href={pencil.src}
+            width="344"
+            height="478"
+            onLoad={() => setReady(true)}
+            ref={image => {
+              // A cached sheet may finish loading before hydration attaches onLoad.
+              if (!ready) image?.decode?.().then(() => setReady(true)).catch(() => {});
+            }}
+          />
           <linearGradient id="cat-amber" x2="0" y2="1">
-            <stop stopColor="#b97937" />
-            <stop offset="1" stopColor="#ffdf95" />
+            <stop stopColor="#6c381e" />
+            <stop offset=".48" stopColor="#d7924a" />
+            <stop offset="1" stopColor="#ffe3a2" />
           </linearGradient>
-          <pattern id="cat-pencil" width="13" height="17" patternUnits="userSpaceOnUse">
-            <path d="M-1 13 9 0M4 15l7-10m-3 13 6-9M0 5l3-5" stroke="#f4e6ca" strokeWidth=".7" opacity=".12" />
-          </pattern>
-          <path id="cat-lids" d="M137 104q16-1 31 1-18 17-31-1Zm57 1q13-2 27-1-11 18-27 1Z" />
+          <path id="cat-lids" d="M155 96q17-4 39 4-18 16-39-4Zm62 6q11-7 25-4-10 16-25 4Z" />
           <clipPath id="cat-gaze">
-            <use href="#cat-lids" />
+            <use className="avatar-eyes" href="#cat-lids" />
           </clipPath>
         </defs>
 
-        {/* The books stay in view while the cat is out. */}
-        <g className="avatar-books" stroke="#403737" strokeWidth="2">
-          <path d="M44 312q113 12 255-1m-221 8 188-2m-44 6 57-4M29 308l60 4" fill="none" opacity=".48" />
-          <path d="M271 283 66 285q-9 10 0 22l206 2q15-12-1-26" fill="#e6d4b3" />
-          <path d="M62 281q104-3 211-1c21 0 19 33-2 32l-212-2 2-5 208 2c14 1 13-22 1-22l-209 1Z" fill="#637974" />
-          <path d="M72 293l87-2m-92 9 141 1m-36-7 93-2m-56 5h49m-175 0h25" opacity=".4" strokeWidth="1" />
-          <path d="m101 295 19-1-4 33-8-9-12 7Z" fill="#bc5539" />
-          <path d="m88 264 174-4q-6 10-1 19l-174 5q-14-10 1-20" fill="#f2e2c2" />
-          <path d="m267 257-177 3c-22 0-20 29-1 28l179-5-1-5-177 5c-13 1-12-18 0-18l177-4Z" fill="#ad593f" />
-          <path d="m90 271 107-3m-96 10 153-4m-73-2 74-5" opacity=".45" strokeWidth="1" />
+        <g className="avatar-books">
+          <PencilLayer crop={[0, 380, 344, 98]} x={0} y={246} />
         </g>
-
-        <g className="avatar-cat" transform="translate(13 0)" fill="url(#cat-fur)">
+        <g className="avatar-cat" visibility={ready ? "visible" : "hidden"}>
+          <path d="M82 263q68-14 171-5-30 6-171 5" fill="#32251d" opacity=".64" />
+          <path d="M87 264l152-4m-134 5 67-2m-54-1 124-3" stroke="#211d1a" opacity=".5" />
           <g className="avatar-tail">
-            <path d="M142 258C80 269 39 238 57 196c8-19 35-23 26-44-4-11-18-10-19-21-2-14 21-12 33 4 23 32-9 50-17 69-9 24 14 39 62 35Z" />
-            <path d="M68 127c24-4 40 33 19 54m-3-4 9-17m-23 34q-31 51 37 61m-45-32 8 13" stroke="#efe0c4" opacity=".32" fill="none" />
+            <PencilLayer crop={[186, 100, 112, 106]} x={32} y={164} />
+            <g className="avatar-tail-tip">
+              <PencilLayer crop={[186, 208, 96, 97]} x={24} y={111} />
+            </g>
           </g>
           <g className="avatar-breath">
-            <path d="M152 125q-24 21-38 68c-22 12-29 62 7 66l92-1c28-4 27-36 5-59q-3-47-21-73Z" />
-            <path d="M114 194q21-13 31 17l-7-10q12 14 9 46l-32 6c-23-5-21-43-1-59" />
-            <path d="M123 180q-9 21-6 45l2-9 8 26 15 3-1-42-9-30Z" fill="url(#cat-pencil)" />
-            <path d="M149 204q4 14 3 40m29-31 1 32m28-42q4 19 1 40m-91-50q14-5 21 14m-34 25 7 10-2-7 8 8" fill="none" stroke="#807771" strokeWidth="1.6" opacity=".6" />
-            <path d="M136 146q38 19 71-6l3 10q-37 27-79 6Z" fill="#85362c" stroke="#652d23" strokeWidth="2" />
-            <path d="M140 153q-13 3-32 28l14-6-1 10q15-10 22-28Z" fill="#9e4133" stroke="#6d3226" strokeWidth="1.8" />
-            <path d="m119 174 17-17m12-2q31 11 57-6" fill="none" stroke="#c88761" strokeWidth="2" />
-            <path d="M136 145q-11 7-1 17l11-3-1-11Z" fill="#ba583f" stroke="#6d3226" strokeWidth="1.5" />
+            <PencilLayer crop={[0, 126, 184, 168]} x={80} y={104} />
+            <g className="avatar-ribbon">
+              <PencilLayer crop={[268, 307, 72, 72]} x={80} y={120} />
+            </g>
+            <PencilLayer crop={[0, 296, 120, 48]} x={116} y={120} />
           </g>
-          <path d="M119 256c-2-12 24-18 32-10 5-13 29-10 30 3 5-15 30-15 32 1q1 12-14 11l-65 2q-16 1-15-7" stroke="#16161a" strokeWidth="2" />
-          <path d="M152 247q-4 7-1 13m31-12q-3 6-1 12m-51-7-1 6m8-6v7m22-8-1 7m8-7v7m24-8-1 7m8-7v7" fill="none" stroke="#81766c" strokeWidth="1.5" opacity=".68" />
+          <PencilLayer crop={[124, 307, 120, 40]} x={128} y={228} />
 
-          <g className="avatar-head" transform="translate(23 -3) rotate(5 170 110) scale(.91 .94)">
+          <g className="avatar-head">
             <g className="avatar-ear">
-              <path d="M111 106q-14-34-3-71 3-7 12 1l38 34Z" fill="#2b292b" />
-              <path d="M117 88q-7-19-4-43l29 28Z" fill="#98665a" />
-              <path d="m114 60 8 18-2-14 12 11-3-9" fill="none" stroke="#e5b38c" strokeWidth="1.5" />
+              <PencilLayer crop={[176, 0, 80, 96]} x={110} y={0} />
             </g>
-            <path d="M184 63q32-41 39-39 10 1 6 66Z" fill="#353235" />
-            <path d="m198 63 23-27q4 11 0 43Z" fill="#a86d57" />
-            <path d="m207 63 9-13-4 14 8-7-2 12" fill="none" stroke="#f6c298" strokeWidth="1.5" />
-            <path id="cat-cheeks" d="M105 104Q107 69 156 59l-6-4 17 3-4-5 18 5q46-3 54 37l6 7-5-1 9 14-8-2 5 10-9-2q-15 31-58 36l-19 4 4-4q-36 0-51-21l-11 1 6-7-12-1 11-10-8 1Z" />
-            <use href="#cat-cheeks" fill="url(#cat-pencil)" />
-            <g fill="none" stroke="#e8d8bd">
-              <path d="m112 88 18-15-7 10 18-14m6 26 7-5m42-5 8-1m-80 51 8 5-4-5 10 5m82-66 8 12-1-6 6 13" opacity=".43" strokeWidth="1.5" />
-              <path d="M147 126q-26-7-58-1m59 6q-31-1-57 12m58-7-42 15m107-32q25-15 45-14m-43 19q29-9 48-5m-49 10 36 4" stroke="var(--cat-whisker)" strokeWidth="1.4" />
-            </g>
-            <g transform="rotate(-6 181 106)">
-              <g className="avatar-eyes">
-                <use href="#cat-lids" fill="url(#cat-amber)" stroke="#141316" strokeWidth="2.6" />
-                <g clipPath="url(#cat-gaze)">
-                  <g className="avatar-pupils" fill="#161518">
-                    <ellipse cx="157" cy="107" rx="3.2" ry="11" />
-                    <ellipse cx="211" cy="107" rx="3.2" ry="11" />
-                    <path d="M159 106h1m52 0h1" stroke="#fff5d3" strokeWidth="2.5" />
-                  </g>
-                </g>
+            <PencilLayer crop={[258, 0, 80, 96]} x={192} y={0} />
+            <PencilLayer crop={[0, 0, 176, 124]} x={96} y={36} />
+            <use className="avatar-eyes" href="#cat-lids" fill="none" stroke="#191516" strokeWidth="2.3" />
+            <g clipPath="url(#cat-gaze)">
+              <use href="#cat-lids" fill="url(#cat-amber)" />
+              <g className="avatar-pupils" fill="#191617">
+                <path d="M179 91q-7 8 1 17 5-11-1-17Zm53 2q-6 8 0 16 5-9 0-16Z" />
+                <path d="M182 99h1m50 2h1" stroke="#fff6dc" strokeWidth="2.4" />
               </g>
             </g>
-            <path d="M177 116q6-3 12-1l-5 5Z" fill="#ba8374" />
-            <path d="M184 120v4l-9 3m9-3 8 1" stroke="#c6b5a4" strokeWidth="1.5" fill="none" />
+            <path d="M155 96q17-4 39 4m23 2q11-7 25-4" stroke="#161313" strokeWidth="2.4" fill="none" />
+            <path d="M200 116q9-3 18 0l-8 7Z" fill="#563f38" stroke="#1b1717" strokeWidth="1.6" />
+            <path d="M202 116q5-2 11 0" stroke="#dfbca1" strokeWidth="1.3" fill="none" />
+            <path d="M210 122v5l-12 4m12-4 9 2" stroke="#161415" strokeWidth="2.1" fill="none" />
+            <path d="M188 116h.5m5 3h.5m-9 3h.5m41-6h.5m-4 3h.5m8 1h.5" stroke="#d1b490" opacity=".64" strokeWidth="1.35" />
+            <g className="avatar-whiskers" fill="none" stroke="var(--cat-whisker)">
+              <path d="M190 120Q151 108 98 124m92 0q-55-8-95 19m97-16q-44 2-76 30m107-37q25-5 54 3m-53 0q27 0 58 17m-59-14q22 5 42 25" />
+              <path d="M187 122q-50-9-84 9m84-4q-46 5-61 20m100-26q27-3 47 8m-86-40q-9-23-29-32m71 32q3-13 15-20" strokeWidth=".65" opacity=".75" />
+            </g>
           </g>
         </g>
       </svg>
