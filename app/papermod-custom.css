@@ -1465,11 +1465,11 @@ body.dark.list:has(.profile--atmosphere) .home-depth-background::after {
   width: min(21.5rem, 80vw);
   aspect-ratio: 1;
   margin-bottom: 0;
-  --cat-whisker: #928576;
+  --cat-whisker: #afa492;
   user-select: none;
 }
 
-.profile-avatar svg {
+.profile-avatar > svg {
   display: block;
   width: 100%;
   pointer-events: none;
@@ -1485,16 +1485,24 @@ body:has(.pixel-cat-layer) .avatar-cat {
   display: none;
 }
 
-.avatar-eyes { transform-origin: 181px 106px; }
-.avatar-ear { transform-origin: 123px 84px; }
-.avatar-tail { transform-origin: 127px 249px; }
-.avatar-breath { transform-origin: 175px 251px; }
+.avatar-eyes { transform-origin: 200px 106px; }
+.avatar-ear { transform-origin: 151px 74px; }
+.avatar-tail { transform-origin: 125px 249px; }
+.avatar-tail-tip { transform-origin: 73px 194px; }
+.avatar-breath { transform-origin: 188px 258px; }
+.avatar-ribbon { transform-origin: 139px 142px; }
+.avatar-head { transform-origin: 192px 142px; }
+.avatar-whiskers { transform-origin: 208px 122px; }
 
 @media (prefers-reduced-motion: no-preference) {
   .avatar-breath { animation: cat-breathe 4s ease-in-out infinite; }
   .avatar-eyes { animation: cat-blink 8s ease-in-out infinite; }
   .avatar-ear { animation: cat-listen 8s ease-in-out infinite; }
   .avatar-tail { animation: cat-swish 8s ease-in-out infinite; }
+  .avatar-tail-tip { animation: cat-curl 8s ease-in-out infinite; }
+  .avatar-ribbon { animation: cat-ribbon 4s ease-in-out infinite; }
+  .avatar-head { animation: cat-lift 8s ease-in-out infinite; }
+  .avatar-whiskers { animation: cat-whiskers 8s ease-in-out infinite; }
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
@@ -1503,23 +1511,45 @@ body:has(.pixel-cat-layer) .avatar-cat {
 }
 
 @keyframes cat-breathe {
-  50% { transform: scale(1.01, 1.02); }
+  44% { transform: scale(1.012, 1.022); }
 }
 
 @keyframes cat-blink {
-  0%, 30%, 39%, 100% { transform: none; }
-  33%, 35% { transform: scaleY(.075); }
+  0%, 29%, 37%, 86%, 90%, 100% { transform: none; }
+  31%, 33%, 87.5% { transform: scaleY(.01); }
 }
 
 @keyframes cat-listen {
-  0%, 68%, 75%, 100% { transform: none; }
-  71% { transform: rotate(-11deg); }
+  0%, 57%, 62%, 67%, 100% { transform: none; }
+  59% { transform: rotate(-12deg); }
+  64% { transform: rotate(-4deg); }
 }
 
 @keyframes cat-swish {
-  0%, 40%, 100% { transform: skewX(13deg); }
-  18% { transform: skewX(22deg); }
-  72% { transform: skewX(16deg); }
+  0%, 48%, 100% { transform: skewX(6deg); }
+  24% { transform: skewX(9deg); }
+  76% { transform: skewX(7deg); }
+}
+
+@keyframes cat-curl {
+  0%, 50%, 100% { transform: rotate(-6deg); }
+  29% { transform: rotate(-13deg); }
+  80% { transform: rotate(1deg); }
+}
+
+@keyframes cat-ribbon {
+  52% { transform: rotate(5deg); }
+}
+
+@keyframes cat-lift {
+  24% { transform: translateY(-2px) rotate(-1deg); }
+  48% { transform: translateY(1px); }
+  72% { transform: translateY(-2px) rotate(2deg); }
+}
+
+@keyframes cat-whiskers {
+  0%, 55%, 62%, 100% { transform: none; }
+  58% { transform: scaleY(.84); }
 }
 
 @media (max-width: 768px) {
