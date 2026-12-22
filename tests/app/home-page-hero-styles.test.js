@@ -9,15 +9,13 @@ describe("home page hero styles", () => {
     expect(source).not.toMatch(/href="\/(?:link|playzone)\/?"/);
   });
 
-  it("keeps a single responsive avatar with a daytime hover fallback", () => {
+  it("keeps the avatar responsive and hides the seated cat while it roams", () => {
     const stylesheet = fs.readFileSync(path.join(process.cwd(), "app/papermod-custom.css"), "utf8");
 
     expect(stylesheet).toMatch(/\.main \.profile\.profile--atmosphere \.profile_inner\s*\{[^}]*gap:\s*0\.36rem;/s);
-    expect(stylesheet).toMatch(/\.profile-avatar\s*\{[^}]*width:\s*min\(21\.5rem,\s*80vw\);[^}]*aspect-ratio:\s*1;[^}]*margin-bottom:\s*0;[^}]*--resting-cats:\s*var\(--avatar-day\);/s);
-    expect(stylesheet).toMatch(/body\.dark \.profile-avatar:not\(\[data-pose\]\),\s*\.profile-avatar\[data-pose="night"\]\s*\{[^}]*background-image:\s*var\(--avatar-night\);/s);
-    expect(stylesheet).toContain("--resting-cats: var(--avatar-day-hd)");
-    expect(stylesheet).toContain("var(--avatar-hover, var(--resting-cats))");
-    expect(stylesheet).toContain("background-image: var(--avatar-night-hd)");
+    expect(stylesheet).toMatch(/\.profile-avatar\s*\{[^}]*width:\s*min\(21\.5rem,\s*80vw\);[^}]*aspect-ratio:\s*1;[^}]*margin-bottom:\s*0;/s);
+    expect(stylesheet).toMatch(/body:has\(\.pixel-cat-layer\) \.avatar-cat\s*\{\s*display:\s*none;/);
+    expect(stylesheet).toMatch(/@media \(prefers-reduced-motion: no-preference\)\s*\{[^@]*animation: cat-blink/);
     expect(stylesheet).toMatch(/@media\s*\(max-width:\s*480px\)[\s\S]*\.profile-avatar\s*\{[^}]*width:\s*min\(14\.6rem,\s*70vw\);/s);
     expect(stylesheet).not.toContain("profile-avatar-scene");
     expect(stylesheet).not.toContain("profile-avatar-layer");
