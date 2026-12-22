@@ -15,7 +15,8 @@ describe("AboutGuestbook", () => {
     render(<AboutGuestbook />);
 
     expect(screen.queryByRole("heading", { name: "留言板" })).toBeNull();
-    expect(screen.getByText("留一言，见字如面。若盼回信，请留下邮箱。")).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "留一言，见字如面。" })).toBeTruthy();
+    expect(screen.getByText("若盼回信，请留下邮箱。")).toBeTruthy();
     expect(screen.getByAltText("").getAttribute("src")).toBe("/images/pencil/letter.svg");
     expect(screen.getByRole("textbox", { name: "内容" })).toBeTruthy();
     expect(screen.getByRole("textbox", { name: "昵称 / 邮箱" })).toBeTruthy();

@@ -40,11 +40,10 @@ export default function AboutGuestbook() {
   return (
     <section className="about-guestbook" aria-label="留一言">
       <div className="about-guestbook__header">
-        <p className="about-guestbook__copy">
-          留一言，见字如面。
-          <br />
-          若盼回信，请留下邮箱。
-        </p>
+        <div>
+          <h2>留一言，见字如面。</h2>
+          <p className="about-guestbook__copy">若盼回信，请留下邮箱。</p>
+        </div>
         <img className="pencil-art" src="/images/pencil/letter.svg" alt="" width="200" height="126" loading="lazy" />
       </div>
 
