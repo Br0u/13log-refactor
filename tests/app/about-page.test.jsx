@@ -4,7 +4,6 @@ import { renderToStaticMarkup } from 'react-dom/server';
 vi.mock('../../app/components/HtmlContent', () => ({ default: ({html}) => <div dangerouslySetInnerHTML={{__html: html}} /> }));
 vi.mock('../../components/ui/expand-map', () => ({ LocationMap: () => <div data-map>Toronto, Ontario</div> }));
 vi.mock('../../components/about/AboutGuestbook', () => ({ default: () => <section>Guestbook</section> }));
-vi.mock('../../components/about/AboutScroll', () => ({ default: ({children}) => <div>{children}</div> }));
 vi.mock('../../lib/content', () => ({ getAboutPage: () => ({content: 'About body.\n<!-- photos -->\nAbout blog.'}), renderMarkdown: async s => `<p>${s}</p>` }));
 vi.mock('../../lib/public-photos', () => ({
   getPublicPhotoAlbumBySlug: vi.fn(async () => ({
@@ -21,8 +20,14 @@ describe('About paper journal', () => {
     const html = renderToStaticMarkup(await AboutPage());
     expect(html).toContain('<h1');
     expect(html).toContain('Brou');
-    expect(html).toMatch(/<p><span>竹影潭下绿<\/span><span>荷花镜里香<\/span><span [^>]*aria-hidden="true">小记<\/span><\/p>/);
+    expect(html).toContain('这个人很懒，什么也没有留下');
+    expect(decodeURIComponent(html)).toContain('/pics/about/tx.jpg');
+    expect(html.indexOf('id="about-body"')).toBeLessThan(html.indexOf('<h1'));
+    expect(html).not.toContain('竹影潭下绿');
+    expect(html).not.toContain('data-atmosphere-frame="scroll"');
     expect(html).not.toContain('href="#about-body"');
+    expect(html).toContain('id="about-body"');
+    expect(html).not.toMatch(/<article[^>]*tabindex/i);
     for (const copy of ['关于 / ABOUT', '向下展卷', '一些关于我的事', '这一方小天地', '此刻所在', '见字如面 / A LETTER', '未完，待续。']) {
       expect(html).not.toContain(copy);
     }
@@ -32,8 +37,12 @@ describe('About paper journal', () => {
     expect(html.indexOf('About blog.')).toBeLessThan(html.indexOf('data-map'));
     expect(html.indexOf('data-map')).toBeLessThan(html.indexOf('Guestbook'));
     expect(html).toContain('href="/photos/random"');
-    expect(html).toContain('data-frame="wood"');
-    expect(html).toContain('data-frame="black"');
+    expect(html).toContain('data-format="wide"');
+    expect(html).toContain('data-format="group"');
+    expect(html).toContain('/images/about/diary/IMG_4256.webp');
+    expect(html).toContain('/images/about/diary/IMG_8441.webp');
+    expect(html).not.toContain('/images/about/diary/R0001640.webp');
+    expect(html).not.toContain('/images/gallery/');
     expect(html).toContain('loading="lazy"');
     expect(html).not.toContain('about-note-layout');
   });

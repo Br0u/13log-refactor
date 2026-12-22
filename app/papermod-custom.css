@@ -7792,37 +7792,8 @@ body.dark:has(.playzone-layout) .link-essay-entry:not(:last-child)::after {
   }
 }
 
-.location-map__pulse {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 4.25rem;
-  height: 4.25rem;
-  border-radius: 999px;
-  background: rgb(96 165 250 / 0.42);
-  opacity: 0.2;
-  transform: translate3d(-50%, -50%, 0) scale(0.72);
-  animation: location-map-pulse 2.4s ease-in-out infinite;
-  will-change: transform, opacity;
-}
-
 .home-atmosphere-layer[data-atmosphere-state="paused"] .home-atmosphere-particle {
   animation-play-state: paused;
-}
-
-@keyframes location-map-pulse {
-  50% {
-    opacity: 0.38;
-    transform: translate3d(-50%, -50%, 0) scale(1);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .location-map__pulse {
-    animation: none;
-    opacity: 0.28;
-    transform: translate3d(-50%, -50%, 0) scale(0.86);
-  }
 }
 
 /* Shared shell usability */
