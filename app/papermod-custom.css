@@ -1465,39 +1465,61 @@ body.dark.list:has(.profile--atmosphere) .home-depth-background::after {
   width: min(21.5rem, 80vw);
   aspect-ratio: 1;
   margin-bottom: 0;
-  --resting-cats: var(--avatar-day);
-  background-image: var(--resting-cats);
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: contain;
+  --cat-whisker: #928576;
   user-select: none;
+}
+
+.profile-avatar svg {
+  display: block;
+  width: 100%;
   pointer-events: none;
 }
 
-body.dark .profile-avatar:not([data-pose]),
-.profile-avatar[data-pose="night"] {
-  background-image: var(--avatar-night);
+body.dark .profile-avatar {
+  --cat-whisker: #d6be96;
+  filter: drop-shadow(0 0 6px #ffda934d);
 }
 
-@media (min-resolution: 2.1dppx), (min-width: 481px) and (min-resolution: 1.25dppx) {
-  .profile-avatar {
-    --resting-cats: var(--avatar-day-hd);
-  }
-
-  body.dark .profile-avatar:not([data-pose]),
-  .profile-avatar[data-pose="night"] {
-    background-image: var(--avatar-night-hd);
-  }
+/* The roaming cat takes over from the portrait until it gets home. */
+body:has(.pixel-cat-layer) .avatar-cat {
+  display: none;
 }
 
-body:not(.dark) .profile-avatar:not([data-pose="night"]):focus-visible {
-  background-image: var(--avatar-hover, var(--resting-cats));
+.avatar-eyes { transform-origin: 181px 106px; }
+.avatar-ear { transform-origin: 123px 84px; }
+.avatar-tail { transform-origin: 127px 249px; }
+.avatar-breath { transform-origin: 175px 251px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .avatar-breath { animation: cat-breathe 4s ease-in-out infinite; }
+  .avatar-eyes { animation: cat-blink 8s ease-in-out infinite; }
+  .avatar-ear { animation: cat-listen 8s ease-in-out infinite; }
+  .avatar-tail { animation: cat-swish 8s ease-in-out infinite; }
 }
 
-@media (hover: hover) and (pointer: fine) {
-  body:not(.dark) .profile-avatar:not([data-pose="night"]):hover {
-    background-image: var(--avatar-hover, var(--resting-cats));
-  }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .avatar-pupils { transition: transform 180ms cubic-bezier(.23, 1, .32, 1); }
+  .profile-avatar:hover .avatar-pupils { transform: translateX(-8px); }
+}
+
+@keyframes cat-breathe {
+  50% { transform: scale(1.01, 1.02); }
+}
+
+@keyframes cat-blink {
+  0%, 30%, 39%, 100% { transform: none; }
+  33%, 35% { transform: scaleY(.075); }
+}
+
+@keyframes cat-listen {
+  0%, 68%, 75%, 100% { transform: none; }
+  71% { transform: rotate(-11deg); }
+}
+
+@keyframes cat-swish {
+  0%, 40%, 100% { transform: skewX(13deg); }
+  18% { transform: skewX(22deg); }
+  72% { transform: skewX(16deg); }
 }
 
 @media (max-width: 768px) {

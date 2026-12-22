@@ -1,5 +1,4 @@
 ﻿import Link from "next/link";
-import { avatarImages, avatarPreload, largeAvatarQuery } from "./components/home-avatar-assets";
 import HomeAvatar from "./components/HomeAvatar";
 import SiteAtmosphere from "./components/SiteAtmosphere";
 import { ShortcutIcon } from "./components/PencilIcons";
@@ -7,19 +6,10 @@ import { Github, Instagram, Mail } from "lucide-react";
 
 export default function HomePage() {
   return (
-    <section
-      className="profile profile--atmosphere"
-      style={{
-        "--avatar-day": `url("${avatarImages.day.small}")`,
-        "--avatar-night": `url("${avatarImages.night.small}")`,
-        "--avatar-day-hd": `url("${avatarImages.day.large}")`,
-        "--avatar-night-hd": `url("${avatarImages.night.large}")`,
-      }}
-    >
-      <script async src={avatarPreload} />
+    <section className="profile profile--atmosphere">
       <SiteAtmosphere scene="home" placement="home" />
       <div className="profile_inner">
-        <HomeAvatar images={avatarImages} largeQuery={largeAvatarQuery} />
+        <HomeAvatar />
         <h1>花似伊，柳似伊</h1>
         <span className="profile-kicker">Books · Life</span>
         <div className="profile-links">

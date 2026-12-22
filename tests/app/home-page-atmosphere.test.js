@@ -1,6 +1,5 @@
 import fs from "node:fs";
 import path from "node:path";
-import sharp from "sharp";
 import { describe, expect, it } from "vitest";
 
 describe("home page atmosphere markup", () => {
@@ -12,7 +11,7 @@ describe("home page atmosphere markup", () => {
     );
     expect(source).toContain('className="profile profile--atmosphere"');
     expect(source).toContain('import HomeAvatar from "./components/HomeAvatar";');
-    expect(source).toContain("<HomeAvatar images={avatarImages} largeQuery={largeAvatarQuery} />");
+    expect(source).toContain("<HomeAvatar />");
     expect(source).toContain('<SiteAtmosphere scene="home" placement="home" />');
     expect(source).not.toContain("<HomeBackgroundDepth />");
     expect(source).not.toContain("<HomeAtmosphereLayer />");
@@ -31,14 +30,6 @@ describe("home page atmosphere markup", () => {
 
     expect(avatarSource).toContain('className="profile-avatar pixel-cat-summon"');
     expect(avatarSource).toContain('aria-label="叫小猫出门"');
-  });
-
-  it.each(["day", "hover", "night"])("keeps the %s cat illustration transparent", async (pose) => {
-    const image = sharp(`public/images/home/avatar-cats-pencil-${pose}.webp`);
-    expect(await image.metadata()).toMatchObject({ width: 720, height: 720, hasAlpha: true });
-    const alpha = await image.extractChannel("alpha").raw().toBuffer();
-    expect(alpha[0]).toBe(0);
-    expect(alpha[alpha.length - 1]).toBe(0);
   });
 
   it("keeps the site-native Photos shortcut", () => {
