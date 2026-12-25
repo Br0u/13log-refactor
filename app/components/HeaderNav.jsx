@@ -134,42 +134,35 @@ export default function HeaderNav() {
   const { reveal, state } = useMobileNavVisibility(pathname);
 
   return (
-    <>
-      <div
-        className="mobile-nav-scrim"
-        data-mobile-nav-state={state}
-        aria-hidden="true"
-      />
-      <ul
-        id="menu"
-        aria-label="Primary"
-        data-mobile-nav-state={state}
-        onFocusCapture={reveal}
-        onPointerDownCapture={reveal}
-      >
-        {NAV_ITEMS.map((item) => {
-          const active = isActive(pathname, item.href);
-          const Icon = NAV_ICONS[item.href];
+    <ul
+      id="menu"
+      aria-label="Primary"
+      data-mobile-nav-state={state}
+      onFocusCapture={reveal}
+      onPointerDownCapture={reveal}
+    >
+      {NAV_ITEMS.map((item) => {
+        const active = isActive(pathname, item.href);
+        const Icon = NAV_ICONS[item.href];
 
-          return (
-            <li key={item.href}>
-              <Link
-                href={item.href}
-                prefetch={false}
-                className={active ? "active" : undefined}
-                aria-current={active ? "page" : undefined}
-              >
-                {usePencilIcons ? (
-                  <ShortcutIcon name={item.icon} className="site-nav-icon" />
-                ) : (
-                  <Icon className="site-nav-icon" aria-hidden="true" size={22} strokeWidth={1.8} />
-                )}
-                <span>{item.label}</span>
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
-    </>
+        return (
+          <li key={item.href}>
+            <Link
+              href={item.href}
+              prefetch={false}
+              className={active ? "active" : undefined}
+              aria-current={active ? "page" : undefined}
+            >
+              {usePencilIcons ? (
+                <ShortcutIcon name={item.icon} className="site-nav-icon" />
+              ) : (
+                <Icon className="site-nav-icon" aria-hidden="true" size={22} strokeWidth={1.8} />
+              )}
+              <span>{item.label}</span>
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
