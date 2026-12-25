@@ -31,13 +31,17 @@ describe("mobile surface styles", () => {
     expect(mobile).toMatch(/\.footer\s*\{[^}]*padding-bottom:[^;]*var\(--mobile-nav-space\)/);
   });
 
-  it("covers the bottom safe area and fades the fixed navigation without blocking content", () => {
+  it("keeps shading inside the floating menu and only pins it for keyboard focus", () => {
     const stylesheet = fs.readFileSync(path.join(process.cwd(), "app/papermod-custom.css"), "utf8");
     const layoutSource = fs.readFileSync(path.join(process.cwd(), "app/layout.js"), "utf8");
 
-    expect(stylesheet).toMatch(/\.mobile-nav-scrim\s*\{[^}]*position:\s*fixed;[^}]*bottom:\s*0;[^}]*pointer-events:\s*none;/s);
-    expect(stylesheet).toMatch(/#menu\[data-mobile-nav-state="hidden"\]\s*\{[^}]*opacity:\s*0;[^}]*transform:\s*translate3d\([^}]*pointer-events:\s*none;/s);
-    expect(stylesheet).toMatch(/@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{[\s\S]*#menu,[\s\S]*\.mobile-nav-scrim\s*\{[^}]*transition:\s*none;/s);
+    const menus = stylesheet.matchAll(/#menu\s*\{[^}]*position:\s*fixed;[^}]*box-shadow:\s*([^;]+);/g);
+    for (const [, shadow] of menus) {
+      expect(shadow).toMatch(/^inset [^,]*rgba\([^)]+\)$/);
+    }
+    expect(stylesheet).not.toContain(".mobile-nav-scrim");
+    expect(stylesheet).toMatch(/#menu\[data-mobile-nav-state="hidden"\]:not\(:has\(:focus-visible\)\)\s*\{[^}]*opacity:\s*0;[^}]*transform:\s*translate3d\([^}]*pointer-events:\s*none;/s);
+    expect(stylesheet).toMatch(/@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{\s*#menu\s*\{[^}]*transition:\s*none/);
     expect(layoutSource).toContain('viewportFit: "cover"');
   });
 

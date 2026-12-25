@@ -73,13 +73,12 @@ describe("HeaderNav mobile visibility", () => {
     ]);
   });
 
-  it("fades out while scrolling down and returns while scrolling up", () => {
+  it("fades only the menu while scrolling, without covering the bottom safe area", () => {
     const { container } = render(<HeaderNav />);
     const menu = container.querySelector("#menu");
-    const scrim = container.querySelector(".mobile-nav-scrim");
 
+    expect(container.querySelector(".mobile-nav-scrim")).toBeNull();
     expect(menu?.dataset.mobileNavState).toBe("visible");
-    expect(scrim?.dataset.mobileNavState).toBe("visible");
 
     act(() => {
       setScrollY(220);
@@ -88,7 +87,6 @@ describe("HeaderNav mobile visibility", () => {
     });
 
     expect(menu?.dataset.mobileNavState).toBe("hidden");
-    expect(scrim?.dataset.mobileNavState).toBe("hidden");
 
     act(() => {
       setScrollY(180);
@@ -97,7 +95,6 @@ describe("HeaderNav mobile visibility", () => {
     });
 
     expect(menu?.dataset.mobileNavState).toBe("visible");
-    expect(scrim?.dataset.mobileNavState).toBe("visible");
   });
 
   it("keeps the navigation visible for reduced-motion users", () => {
