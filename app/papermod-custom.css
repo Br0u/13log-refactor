@@ -909,6 +909,10 @@ body > .header {
   border-bottom: 1px solid color-mix(in srgb, var(--border) 72%, transparent);
 }
 
+.top-link svg {
+  display: none;
+}
+
 .top-link:hover,
 .top-link:focus-visible {
   color: var(--primary);
@@ -5660,6 +5664,22 @@ body.dark:has(.playzone-layout) .link-essay-entry:not(:last-child)::after {
     height: 1.2rem;
   }
 
+  body:has(.blog-layout--post-detail) .top-link {
+    right: 0;
+    bottom: max(34px, env(safe-area-inset-bottom));
+    transform: none;
+  }
+
+  body:has(.blog-layout--post-detail) .top-link__label {
+    display: none;
+  }
+
+  body:has(.blog-layout--post-detail) .top-link svg {
+    display: block;
+    /* Keep the arrow in the page margin without shrinking the touch target. */
+    transform: translateX(0.8rem) rotate(90deg);
+  }
+
   body:has(.blog-layout--posts-index, .blog-layout--post-detail, .blog-layout--photos-index) #menu a[aria-current="page"] .site-nav-icon {
     color: var(--pencil-color);
   }
@@ -7851,7 +7871,7 @@ body.dark:has(.playzone-layout) .link-essay-entry:not(:last-child)::after {
 /* Shared shell usability */
 .skip-link {
   position: fixed;
-  inset-block-start: 0.75rem;
+  inset-block-start: max(0.75rem, env(safe-area-inset-top));
   inset-inline-start: 0.75rem;
   z-index: 120;
   display: inline-flex;
@@ -7862,11 +7882,11 @@ body.dark:has(.playzone-layout) .link-essay-entry:not(:last-child)::after {
   background: var(--entry);
   color: var(--primary);
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--border) 82%, transparent), 0 8px 24px rgba(28, 24, 18, 0.14);
-  transform: translateY(calc(-100% - 1rem));
+  clip-path: inset(50%);
 }
 
 .skip-link:focus-visible {
-  transform: translateY(0);
+  clip-path: none;
 }
 
 #main-content {
