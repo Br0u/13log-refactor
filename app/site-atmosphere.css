@@ -21,6 +21,26 @@ body.list:has(main > .site-atmosphere, main > * > .site-atmosphere) {
 }
 
 @media (max-width: 960px) {
+  /* Safari exposes the page behind its toolbars past the fixed artwork. */
+  html:has(.blog-layout--post-detail) {
+    --post-edge: #c1bdb4;
+    background-color: var(--post-edge);
+  }
+
+  /* WebKit misses theme changes when both conditions share one :has(). */
+  html:has(.blog-layout--post-detail):has(body.dark) {
+    --post-edge: #111a25;
+  }
+
+  body.list:has(.blog-layout--post-detail) {
+    background-color: var(--post-edge);
+  }
+
+  .blog-layout--post-detail .site-atmosphere {
+    background-color: var(--post-edge);
+    mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent);
+  }
+
   .site-atmosphere[data-atmosphere-breakpoint="960"] {
     --atmosphere-still: var(--atmosphere-mobile-day);
   }

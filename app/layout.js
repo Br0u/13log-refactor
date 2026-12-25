@@ -5,7 +5,7 @@ import { getImageProps } from "next/image";
 import ClientEnhancements from "./components/ClientEnhancements";
 import SiteFonts from "./components/SiteFonts";
 import HeaderNav from "./components/HeaderNav";
-import { PencilThemeIcons } from "./components/PencilIcons";
+import { PencilBackArrow, PencilThemeIcons } from "./components/PencilIcons";
 import PixelCatLoader from "../components/pixel-cat/PixelCatLoader";
 import "../components/pixel-cat/pixel-cat.css";
 
@@ -136,6 +136,7 @@ export default function RootLayout({ children }) {
         </footer>
 
         <a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" className="top-link" id="top-link" accessKey="g">
+          <PencilBackArrow />
           <span className="top-link__label">top</span>
         </a>
 

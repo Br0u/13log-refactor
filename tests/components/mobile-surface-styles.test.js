@@ -4,6 +4,23 @@ import { describe, expect, it } from "vitest";
 import { mediaBlockContaining } from "../helpers/css-rules";
 
 describe("mobile surface styles", () => {
+  it("clips the skip link until keyboard focus even when the browser shows offscreen content", () => {
+    const stylesheet = fs.readFileSync(path.join(process.cwd(), "app/papermod-custom.css"), "utf8");
+
+    expect(stylesheet).toMatch(/\.skip-link\s*\{[^}]*clip-path:\s*inset\(50%\);/);
+    expect(stylesheet).toMatch(/\.skip-link:focus-visible\s*\{[^}]*clip-path:\s*none;/);
+  });
+
+  it("blends mobile article artwork into the same page color behind both toolbars", () => {
+    const stylesheet = fs.readFileSync(path.join(process.cwd(), "app/site-atmosphere.css"), "utf8");
+    const mobile = mediaBlockContaining(stylesheet, "max-width:\\s*960px", ".blog-layout--post-detail");
+
+    expect(mobile).toMatch(/html:has\(\.blog-layout--post-detail\)\s*\{[^}]*background-color:\s*var\(--post-edge\)/);
+    expect(mobile).toContain("html:has(.blog-layout--post-detail):has(body.dark)");
+    expect(mobile).toMatch(/body\.list:has\(\.blog-layout--post-detail\)\s*\{[^}]*background-color:\s*var\(--post-edge\)/);
+    expect(mobile).toMatch(/\.blog-layout--post-detail \.site-atmosphere\s*\{[^}]*mask-image:\s*linear-gradient\(transparent,[^;]+transparent\)/);
+  });
+
   it("covers the bottom safe area and fades the fixed navigation without blocking content", () => {
     const stylesheet = fs.readFileSync(path.join(process.cwd(), "app/papermod-custom.css"), "utf8");
     const layoutSource = fs.readFileSync(path.join(process.cwd(), "app/layout.js"), "utf8");
