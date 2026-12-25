@@ -13,9 +13,7 @@
   color: var(--ink);
   font-family: "Songti SC", "SimSun", "Noto Serif SC", serif;
 }
-.note::before { content: ""; position: fixed; inset: 0; background: linear-gradient(90deg, #ebede74d, #ebede7d9 30%, #ebede7d9 70%, #ebede74d), url("/images/backgrounds/about-ink-bg.webp") center / cover no-repeat; z-index: -2; pointer-events: none; }
 :global(.dark) .note { --paper: #202723; --mount: #3b463d; --ink: #e4e5da; --muted: #c5cec1; --error: #d8a18b; --control: #81907e; --accent: #bd8876; }
-:global(.dark) .note::before { background: linear-gradient(90deg, #20272320, #202723d6 30%, #202723d6 70%, #20272320), url("/images/backgrounds/about-night-ink-bg.webp") center / cover no-repeat; }
 :global(html):has(.note) { position: relative; }
 :global(.main):has(.note) { max-width: 1080px; }
 :global(.main):has(.note)::after { content: none; }
@@ -159,7 +157,6 @@
   .drawings { right: 2%; }
 }
 @media (max-width: 720px) {
-  :global(body):has(.note) :global(.top-link) { right: 0; }
   .diary { --row: 31px; --margin: clamp(23px, 6vw, 32px); padding-bottom: 20px; }
   .diary::before { top: 15px; }
   .intro { padding-top: 22px; min-height: calc(5 * var(--row)); flex-direction: column; align-items: flex-start; justify-content: center; gap: 10px; }
@@ -279,8 +276,6 @@
 }
 @media (max-width: 600px) {
   .note { padding: 26px 8px 32px; }
-  .note::before { background: linear-gradient(#ebede78c, #ebede7d9), url("/images/backgrounds/about-mobile-ink-bg.webp") center / cover no-repeat; }
-  :global(.dark) .note::before { background: linear-gradient(#20272388, #202723dd), url("/images/backgrounds/about-mobile-night-ink-bg.webp") center / cover no-repeat; }
   .photoNote { gap: 4px 12px; }
   .inkProgress { left: 2px; width: 5px; height: 120px; opacity: .5; }
 }

@@ -4179,10 +4179,6 @@ body:has(.blog-layout--post-detail) .page-toc-rail {
 @media (max-width: 720px) {
   .post-single { padding: 0.95rem 1rem 1.1rem; }
   .post-single .post-title { font-size: 1.7rem; }
-  .blog-layout--post-detail .post-single--blended::before {
-    inset-inline: -0.625rem;
-    mask-image: none;
-  }
 
   .post-single.post-single--blended { padding: 1.1rem 0.5rem 0.9rem; }
   .post-single--blended .post-content h2 { font-size: 1.375rem; }
@@ -5590,6 +5586,15 @@ body.dark:has(.playzone-layout) .link-essay-entry:not(:last-child)::after {
     gap: 1rem;
   }
 
+  .blog-layout--posts-index .blog-layout__main::before {
+    right: 0;
+  }
+
+  .blog-layout--post-detail .post-single--blended::before {
+    inset-inline: -0.625rem;
+    mask-image: none;
+  }
+
   body:has(.blog-layout--posts-index) #menu,
   body:has(.blog-layout--photos-index) #menu,
   body:has(.blog-layout--link-index:not(.playzone-layout)) #menu,
@@ -5664,20 +5669,24 @@ body.dark:has(.playzone-layout) .link-essay-entry:not(:last-child)::after {
     height: 1.2rem;
   }
 
-  body:has(.blog-layout--post-detail) .top-link {
-    right: 0;
-    bottom: max(34px, env(safe-area-inset-bottom));
+  .list .top-link {
+    right: env(safe-area-inset-right);
+    bottom: var(--mobile-nav-space, max(34px, env(safe-area-inset-bottom)));
     transform: none;
   }
 
-  body:has(.blog-layout--post-detail) .top-link__label {
+  .top-link__label {
     display: none;
   }
 
-  body:has(.blog-layout--post-detail) .top-link svg {
+  .top-link svg {
     display: block;
     /* Keep the arrow in the page margin without shrinking the touch target. */
     transform: translateX(0.8rem) rotate(90deg);
+  }
+
+  body:has(.blog-layout:not(.blog-layout--post-detail)) .top-link svg {
+    transform: translateX(1rem) rotate(90deg) scale(0.8);
   }
 
   body:has(.blog-layout--posts-index, .blog-layout--post-detail, .blog-layout--photos-index) #menu a[aria-current="page"] .site-nav-icon {
@@ -5713,11 +5722,13 @@ body.dark:has(.playzone-layout) .link-essay-entry:not(:last-child)::after {
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72);
   }
 
-  body:has(.blog-layout--posts-index) .main,
-  body:has(.blog-layout--photos-index) .main,
-  body:has(.blog-layout--link-index:not(.playzone-layout)) .main,
-  body:has(.playzone-layout) .main {
-    padding-bottom: calc(6.6rem + env(safe-area-inset-bottom));
+  body:has(.blog-layout--posts-index, .blog-layout--photos-index, .blog-layout--link-index) {
+    --mobile-nav-space: calc(6.6rem + env(safe-area-inset-bottom));
+  }
+
+  body:has(.blog-layout--posts-index, .blog-layout--photos-index, .blog-layout--link-index) .footer {
+    /* Leave the return control and the navigation below the last footer link. */
+    padding-bottom: calc(var(--mobile-nav-space) + 2.75rem);
   }
 
   body:has(.blog-layout--posts-index) .nav,
@@ -5944,10 +5955,6 @@ body.dark:has(.playzone-layout) .link-essay-entry:not(:last-child)::after {
 
   body.dark:has(.blog-layout--posts-index) .logo-switches {
     right: 0.82rem;
-  }
-
-  body.dark:has(.blog-layout--posts-index) .main {
-    padding-bottom: calc(6.6rem + env(safe-area-inset-bottom));
   }
 
   body.dark:has(.blog-layout--posts-index) .blog-rail {
@@ -6560,10 +6567,6 @@ body.dark:has(.playzone-layout) .link-essay-entry:not(:last-child)::after {
     box-shadow: inset 0 1px 0 rgba(207, 228, 255, 0.12);
   }
 
-  body.dark:has(.blog-layout--link-index:not(.playzone-layout)) .main {
-    padding-bottom: calc(6.6rem + env(safe-area-inset-bottom));
-  }
-
   body.dark:has(.blog-layout--link-index:not(.playzone-layout)) .main:has(.blog-layout--link-index:not(.playzone-layout)) {
     max-width: min(100%, calc(100vw - 1.25rem));
     padding-top: 0.45rem;
@@ -7022,10 +7025,6 @@ body.dark:has(.playzone-layout) .link-essay-entry:not(:last-child)::after {
     box-shadow: inset 0 1px 0 rgba(207, 228, 255, 0.12);
   }
 
-  body.dark:has(.playzone-layout) .main {
-    padding-bottom: calc(6.6rem + env(safe-area-inset-bottom));
-  }
-
   body.dark:has(.playzone-layout) .main:has(.playzone-layout) {
     max-width: min(100%, calc(100vw - 1.25rem));
     padding-top: 0.45rem;
@@ -7305,10 +7304,6 @@ body.dark:has(.playzone-layout) .link-essay-entry:not(:last-child)::after {
       radial-gradient(100% 100% at 50% 0%, rgba(126, 174, 238, 0.2), transparent 62%),
       rgba(20, 42, 70, 0.46);
     box-shadow: inset 0 1px 0 rgba(207, 228, 255, 0.12);
-  }
-
-  body.dark:has(.blog-layout--photos-index) .main {
-    padding-bottom: calc(6.6rem + env(safe-area-inset-bottom));
   }
 
   body.dark:has(.blog-layout--photos-index) .main:has(.blog-layout--photos-index) {
@@ -7796,14 +7791,13 @@ body.dark:has(.playzone-layout) .link-essay-entry:not(:last-child)::after {
     left: 0;
     z-index: 89;
     display: block;
-    height: calc(6.5rem + env(safe-area-inset-bottom));
+    height: var(--mobile-nav-space);
     pointer-events: none;
     background: linear-gradient(
       to bottom,
       transparent 0%,
-      color-mix(in srgb, var(--theme) 38%, transparent) 38%,
-      color-mix(in srgb, var(--theme) 88%, transparent) 76%,
-      var(--theme) 100%
+      color-mix(in srgb, var(--atmosphere-edge, var(--theme)) 74%, transparent) 65%,
+      transparent 100%
     );
     opacity: 1;
     transition: opacity 180ms ease;
