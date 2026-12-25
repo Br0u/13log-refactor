@@ -11,14 +11,24 @@ describe("mobile surface styles", () => {
     expect(stylesheet).toMatch(/\.skip-link:focus-visible\s*\{[^}]*clip-path:\s*none;/);
   });
 
-  it("blends mobile article artwork into the same page color behind both toolbars", () => {
+  it("blends every mobile scene into the page behind both toolbars in both themes", () => {
     const stylesheet = fs.readFileSync(path.join(process.cwd(), "app/site-atmosphere.css"), "utf8");
-    const mobile = mediaBlockContaining(stylesheet, "max-width:\\s*960px", ".blog-layout--post-detail");
+    const mobile = mediaBlockContaining(stylesheet, "max-width:\\s*960px", "--atmosphere-edge");
 
-    expect(mobile).toMatch(/html:has\(\.blog-layout--post-detail\)\s*\{[^}]*background-color:\s*var\(--post-edge\)/);
-    expect(mobile).toContain("html:has(.blog-layout--post-detail):has(body.dark)");
-    expect(mobile).toMatch(/body\.list:has\(\.blog-layout--post-detail\)\s*\{[^}]*background-color:\s*var\(--post-edge\)/);
-    expect(mobile).toMatch(/\.blog-layout--post-detail \.site-atmosphere\s*\{[^}]*mask-image:\s*linear-gradient\(transparent,[^;]+transparent\)/);
+    expect(mobile).toMatch(/html:has\(\.site-atmosphere\)\s*\{[^}]*--atmosphere-edge:\s*var\(--edge-day,/);
+    expect(mobile).toMatch(/html:has\(\.site-atmosphere\):has\(body.dark\)\s*\{[^}]*--atmosphere-edge:\s*var\(--edge-night,/);
+    expect(mobile).toMatch(/html:has\(\.site-atmosphere\),\s*body\.list:has\(\.site-atmosphere[^)]*\),\s*\.site-atmosphere\s*\{[^}]*background-color:\s*var\(--atmosphere-edge\)/);
+    expect(mobile).toMatch(/^\s*\.site-atmosphere\s*\{[^}]*mask-image:\s*linear-gradient\(transparent,[^;]+transparent\)/m);
+  });
+
+  it("keeps the mobile return arrow in the margin and the footer clear of fixed navigation", () => {
+    const stylesheet = fs.readFileSync(path.join(process.cwd(), "app/papermod-custom.css"), "utf8");
+    const mobile = mediaBlockContaining(stylesheet, "max-width:\\s*960px", ".top-link__label");
+
+    expect(mobile).toMatch(/^\s*\.top-link__label\s*\{\s*display:\s*none;/m);
+    expect(mobile).toMatch(/^\s*\.top-link svg\s*\{\s*display:\s*block;/m);
+    expect(mobile).toMatch(/\.list \.top-link\s*\{[^}]*bottom:\s*var\(--mobile-nav-space,/);
+    expect(mobile).toMatch(/\.footer\s*\{[^}]*padding-bottom:[^;]*var\(--mobile-nav-space\)/);
   });
 
   it("covers the bottom safe area and fades the fixed navigation without blocking content", () => {
